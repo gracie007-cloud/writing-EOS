@@ -276,3 +276,10 @@ def test_a_cell_may_list_several_models():
     assert [(s, m.name) for s, m in line][:2] == [("primary", "Gemini 4 Carbon"), ("primary", "Claude Fable 5.2")]
     music = [m.name for _, m in experts(wf.by_name["Music"], reg)]
     assert len(music) == len(set(music))
+
+
+def test_the_last_four_writers_have_checkers(W):
+    """Voice and Style Check judges the character interview and the proof corrections (voice kept, nothing
+    rewritten); Narration Check, on audio-reading models, judges the music and the sound effects."""
+    assert {"38.3", "NEW-05b"} <= set(W.by_name["Voice and Style Check"].judges)
+    assert {"NEW-24", "NEW-27", "NEW-28"} <= set(W.by_name["Narration Check"].judges)

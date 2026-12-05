@@ -62,7 +62,7 @@ def test_a_ready_component_still_says_what_it_lacks(rep):
     assert cover.state == "ready"
     assert cover.notes == ()
     interview = next(r for r in rep["components"] if r.name == "Character Interview")
-    assert "nothing checks its work" in interview.notes
+    assert interview.state == "ready" and interview.notes == ()      # Voice and Style Check now judges it
 
 
 def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep):
@@ -85,7 +85,7 @@ def test_open_items_are_named(rep, W):
     text = render(rep, W)
     assert not rep["jev_in_roster"] and "Jev (typesafe/jev-1.14) has no row in the roster" in text
     assert "Mature Fallback still open (2): Visual Consistency Check, Narration Check" in text
-    assert "Writers nothing checks (4): Character Interview, Proofread, Music, Sound Effects" in text
+    assert "Writers nothing checks" not in text            # every writer and media component has a checker
     # D33: text hands mature passages to the tier; the media components now have open models for them
     assert "No route for mature material" not in text
     assert ("Mature tier: 62 models, 64 routes (Featherless AI 62, OpenRouter 2), fitted to 212 subgenres · "

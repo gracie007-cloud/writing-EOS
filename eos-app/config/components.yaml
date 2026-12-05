@@ -1544,6 +1544,8 @@ components:
   - '35'
   - '37'
   - '38'
+  - '38.3'
+  - NEW-05b
   candidates:
     primary: GPT-6.1 Sol
     comparable: MiMo-V2.6-Pro (least-gap — not parity)
@@ -2009,6 +2011,8 @@ components:
   - script comparison
   judges:
   - NEW-24
+  - NEW-27
+  - NEW-28
   candidates:
     primary: Qwen3.8 Omni Flash
     comparable: MiMo V2.6 Flash

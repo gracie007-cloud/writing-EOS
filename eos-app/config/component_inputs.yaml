@@ -422,6 +422,8 @@ components:
     - '35'
     - '37'
     - '38'
+    - '38.3'
+    - NEW-05b
   '35':
     needs:
     - '33'
@@ -548,6 +550,8 @@ components:
     - script comparison
     judges:
     - NEW-24
+    - NEW-27
+    - NEW-28
   '42':
     needs:
     - '36.5'

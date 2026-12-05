@@ -64,3 +64,4 @@ This repository is **private** (since 2026-11-12): the harness, the worked examp
 
 - [Requirements and architecture](docs/WRITING_EOS_REQUIREMENTS_AND_ARCHITECTURE.md)
 - [Fixes implementation plan](docs/FIXES_IMPLEMENTATION_PLAN_2026-11-11.md): what the November 2026 audit found, what has been corrected, and what waits on the Author
+- [Narrative Components LLM identifier](docs/NARRATIVE_COMPONENTS_LLM_IDENTIFIER_2026-12-05.md): the Author's model picks for Character Interview, Proofread, Music and Sound Effects, and where Notion differs
