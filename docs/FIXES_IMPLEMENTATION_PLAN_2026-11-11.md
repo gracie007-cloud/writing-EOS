@@ -142,7 +142,7 @@ All of these were confirmed by running the router across all 123 components.
 - **Evidence.** For 111 of the 117 model-routed components, every expert is on a single provider; for 105 of them that provider is Concentrate AI. D22 promises a Fallback on a different provider.
 - **Cause.** The roster lists each model under one provider, and the registry keeps one route per model. Only 21 components have a third expert at all.
 - **Fix (mine).** A model may have more than one route. Roster rows for the same model on different providers are grouped as one model with an ordered list of routes. On an outage the router tries the model's next route before moving to the next expert. Run records name the route used.
-- **Fix (you).** Add a second-provider row for the workhorse models. Six were found on OpenRouter's model list on 18 October (Claude Fable 5.1, GPT-6.1 Sol, Gemini 4 Argon, Kimi K3, DeepSeek V4 Pro, Qwen 3.8 Max); GLM 5.3, GLM 5.3 Flash and MiMo 2.6 Pro need checking.
+- **Fix (you).** Add a second-provider row for the workhorse models. Five were found on OpenRouter's model list on 18 October (Claude Fable 5.1, GPT-6.1 Sol, Kimi K3, DeepSeek V4 Pro, Qwen 3.8 Max); GLM 5.3, GLM 5.3 Flash and MiMo 2.6 Pro need checking.
 - **Done when.** The readiness report shows how many components survive the loss of each provider, and Concentrate AI going down leaves none of the per-chapter components stopped.
 
 #### B3 · A mature book cannot be planned or written

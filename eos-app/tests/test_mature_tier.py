@@ -140,9 +140,6 @@ def test_the_catalogs_pair_each_model_with_a_comparable_and_a_fallback(R):
     haiku = named(R, "Claude Haiku 5.5", "Concentrate AI")
     assert haiku.fallback == "GPT-6 Luna"                               # the proprietary catalog (2026-11-25)
     # the Author's pairings of 2026-11-25: Kimi K3.1 is Kimi K3.1 Pro; Haiku's comparable is Nemotron Lightning 3.5
-    # Gemini 4 Argon shuts down 2026-12-15: its row now points at Neon and Carbon (2026-12-05)
-    argon = named(R, "Gemini 4 Argon", "Concentrate AI")
-    assert (argon.comparable, argon.fallback) == ("Gemini 4 Neon", "Gemini 4 Carbon")
     assert named(R, "Kimi K3.1 Pro Highspeed", "Concentrate AI").comparable == "Gemini 4 Neon"
     assert haiku.comparable == "Nemotron Lightning 3.5 30B A3B"
     assert named(R, "Kimi K3.1 Pro", "Concentrate AI").fallback == "Step 5 Preview"
@@ -177,7 +174,7 @@ def test_the_open_weight_catalog_adds_routes_and_ids_but_not_the_uncensored_mark
 def test_the_proprietary_catalog_adds_concentrate_routes_and_its_media_models(R):
     with open(PROPRIETARY, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == 69                                       # + Nemotron (2026-11-25), ElevenLabs SFX v3 (2026-11-27)
+    assert len(rows) == 68                                       # + Nemotron (2026-11-25), ElevenLabs SFX v3 (2026-11-27)
     for name in ("Claude Fable 5", "Claude Fable 5.2", "Gemini 4 Neon", "Kimi K3.1 Pro", "Qwen3.8 Omni Flash"):
         m = named(R, name, "Concentrate AI")
         assert m.frontier and not m.uncensored and m.genres

@@ -10,6 +10,7 @@ run's job, which waits on the Author's word and a spending cap (fixes plan, deci
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
@@ -29,17 +30,30 @@ def load_endpoints(path=ROUTING_PATH) -> dict:
     return {r: Endpoint(r, e.get("url"), e["key_env"]) for r, e in raw.items()}
 
 
+@lru_cache(maxsize=None)
+def _model_settings(path=ROUTING_PATH) -> dict:
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8")).get("model_settings") or {}
+
+
+def load_model_settings(path=ROUTING_PATH) -> dict:
+    """Extra body fields per Provider Model ID (routing.yaml, model_settings), such as a thinking level."""
+    return dict(_model_settings(path))
+
+
 def build_request(endpoint: Endpoint | None, route: str, model_id: str, prompt: str, temperature: float,
-                  max_tokens: int) -> dict:
-    """The request for one call. `problem` says why it could not be sent as it stands, or is None."""
+                  max_tokens: int, settings: dict | None = None) -> dict:
+    """The request for one call. `problem` says why it could not be sent as it stands, or is None. The model's
+    own settings from routing.yaml (model_settings) are added to the body."""
     problem = None
     if endpoint is None:
         problem = f"no endpoint is configured for the route {route!r} (routing.yaml, endpoints)"
     elif not endpoint.url:
         problem = f"the {route} endpoint has no URL yet (routing.yaml, endpoints)"
     key_env = endpoint.key_env if endpoint else f"{route.upper()}_API_KEY"
+    body = {"model": model_id, "messages": [{"role": "user", "content": prompt}],
+            "temperature": temperature, "max_tokens": max_tokens}
+    body.update((load_model_settings() if settings is None else settings).get(model_id, {}))
     return {"url": endpoint.url if endpoint else None,
             "headers": {"Authorization": f"Bearer ${{{key_env}}}", "Content-Type": "application/json"},
-            "body": {"model": model_id, "messages": [{"role": "user", "content": prompt}],
-                     "temperature": temperature, "max_tokens": max_tokens},
+            "body": body,
             "problem": problem}

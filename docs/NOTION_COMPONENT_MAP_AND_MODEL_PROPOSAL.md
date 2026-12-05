@@ -62,13 +62,13 @@ Source: Notion database **AI Agentic LLM** (49 rows with Registry Version v2, pl
 ## Part 2 · Proposed model for each component
 
 **How these were chosen, in this order:**
-1. A model already named in the v2 row (your current hypothesis), with Gemini 3.1 Pro read as Gemini 4 Argon.
+1. A model already named in the v2 row (your current hypothesis), with Gemini 3.1 Pro read as Gemini 4 Carbon.
 2. Otherwise, the pair you gave the matching older row (Orchestrator: proprietary / open-weight).
 3. Otherwise, the pair used for the same task type.
 
 Old fallbacks (Qwen3-235B, Llama 3.3 70B, DeepSeek-V3) are replaced with current models from your roster, as the row notes ask ("retest against current versions"). Every pick is checked against the judge rules: a checker never comes from a family that wrote what it checks (P8), and Claude and Qwen are not judges for the opening chapter test. **All of these are starting assignments for the bake-off to test, not results.** Only the QA critiques have test evidence so far (Gemini 4).
 
-Model IDs: Claude Fable 5.1 `anthropic/claude-fable-5.1` · GPT-6.1 Sol `openai/gpt-6.1-sol` · GPT-5.6 Sol `openai/gpt-5.6-sol` · Gemini 4 Argon `google/gemini-4-argon` · Qwen3.8 Max `qwen/qwen3.8-max-0902` · DeepSeek V4 Pro `deepseek/deepseek-v4-pro` · Kimi K3 `moonshotai/kimi-k3` · GLM 5.3 `z-ai/glm-5.3`.
+Model IDs: Claude Fable 5.1 `anthropic/claude-fable-5.1` · GPT-6.1 Sol `openai/gpt-6.1-sol` · GPT-5.6 Sol `openai/gpt-5.6-sol` · Qwen3.8 Max `qwen/qwen3.8-max-0902` · DeepSeek V4 Pro `deepseek/deepseek-v4-pro` · Kimi K3 `moonshotai/kimi-k3` · GLM 5.3 `z-ai/glm-5.3`.
 
 | Step | Component | Task type | Primary | Fallback (open-weight) | Source |
 |---|---|---|---|---|---|
@@ -85,29 +85,29 @@ Model IDs: Claude Fable 5.1 `anthropic/claude-fable-5.1` · GPT-6.1 Sol `openai/
 | 6.61 | Character Name Generator | Ideation | Claude Fable 5.1 | Qwen3.8 Max | Character team; checked by Gemini (row 16) |
 | 7 | Character Seed | Extraction | Claude Fable 5.1 | Qwen3.8 Max | Older row "Character Selector" |
 | 8 | Plot Pitch (Plot Blueprint) | Ideation | GPT-6.1 Sol | DeepSeek V4 Pro | Older rows "Story Pitch Generator", "Act Structure Recommender" |
-| 9 | Story Dossier | Synthesis | Gemini 4 Argon | Kimi K3 | Older row "Story Dossier Scope" |
-| 10 | Worldbuilding | Ideation | Gemini 4 Argon | Kimi K3 | Older row "Worldbuilding Selector" |
+| 9 | Story Dossier | Synthesis | Gemini 4 Neon | Kimi K3 | Older row "Story Dossier Scope" |
+| 10 | Worldbuilding | Ideation | Gemini 4 Neon | Kimi K3 | Older row "Worldbuilding Selector" |
 | 11 | Synopsis Deep Dive | Synthesis | GPT-6.1 Sol | DeepSeek V4 Pro | Older row "Synopsis Generator" |
 | 12 | Character Development | Ideation | Claude Fable 5.1 | Qwen3.8 Max | Older row "Fictional Character Refiner"; still to reconcile with the 13 team specs |
 | 13 | GANT 2.0 arc | Synthesis | GPT-6.1 Sol | DeepSeek V4 Pro | Older row "Act Structure Recommender" |
 | 14 | Cast & Structure | Extraction | GPT-6.1 Sol | DeepSeek V4 Pro | Older row "Act Structure Recommender" |
 | 15 | Literary Style Calibration | Extraction | Claude Fable 5.1 | Qwen3.8 Max | Older row "Literary Style Selector" |
-| 16–18.5 | Name, Emotional, Logic, Originality critiques | Verdict | **Gemini 4 Argon** (tested) | **Kimi K3** | v2 rows + protocol (Kimi K3 is the panel's first open-weight choice) |
-| 19 | Story Bible Lock | Synthesis | Gemini 4 Argon | Kimi K3 | Older row "Story Bible Generator". Its Canon Verifier must then come from another family |
+| 16–18.5 | Name, Emotional, Logic, Originality critiques | Verdict | **Gemini 4 Carbon** | **Kimi K3** | v2 rows + protocol (Kimi K3 is the panel's first open-weight choice) |
+| 19 | Story Bible Lock | Synthesis | Gemini 4 Neon | Kimi K3 | Older row "Story Bible Generator". Its Canon Verifier must then come from another family |
 | 20 | Outline Generator | Synthesis | GPT-6.1 Sol | DeepSeek V4 Pro | Older row "Outline Generator" |
-| 21 | Outline Audit | Verdict | **Gemini 4 Argon** (tested) | Kimi K3 | v2 row |
+| 21 | Outline Audit | Verdict | **Gemini 4 Carbon** | Kimi K3 | v2 row |
 | 22 | Plot Sliders | Extraction | GPT-6.1 Sol | DeepSeek V4 Pro | Same team as the outline |
 | 23 | Plot Selector | Extraction | GPT-5.6 Sol | DeepSeek V4 Pro | v2 primary; older row's fallback |
 | 24 | Character Selector (Chapter) | Extraction | Claude Fable 5.1 | Qwen3.8 Max | v2 primary; older row's fallback |
-| 25 | Worldbuilding Selector (Chapter) | Extraction | Gemini 4 Argon | Kimi K3 | v2 row |
+| 25 | Worldbuilding Selector (Chapter) | Extraction | Gemini 4 Neon | Kimi K3 | v2 row |
 | 26 | Wordcount Estimator | Code | — | — | No model |
 | 27 | Plot Scene Brief | Synthesis | GPT-5.6 Sol | DeepSeek V4 Pro | v2 primary; current fallback |
 | 28 | Character Scene Brief | Synthesis | Claude Fable 5.1 | Qwen3.8 Max | v2 row (Notion spec fallback) |
-| 29 | Worldbuilding Scene Brief | Synthesis | Gemini 4 Argon | Kimi K3 | v2 primary; current fallback |
+| 29 | Worldbuilding Scene Brief | Synthesis | Gemini 4 Neon | Kimi K3 | v2 primary; current fallback |
 | 30 | Chronology Check | Verdict | **GLM 5.3** | DeepSeek V4 Pro | **Changed.** The three briefs it checks come from OpenAI, Anthropic and Google, so the judge must be another family; GLM is also the cheapest. The router skips DeepSeek if DeepSeek wrote a brief |
 | 31 | Scene Brief Rewrite | Synthesis | Claude Fable 5.1 | Qwen3.8 Max | v2 primary; current fallback |
 | 32 | First Draft | Prose | Claude Fable 5.1 | Qwen3.8 Max | v2 primary; current fallback. Mature tier: custom abliterated (Hugging Face) |
-| 33 | Chronology Check 2 | Verdict | Gemini 4 Argon | Kimi K3 | v2 primary; current fallback. Mature drafts still unresolved (see below) |
+| 33 | Chronology Check 2 | Verdict | Gemini 4 Carbon | Kimi K3 | v2 primary; current fallback. Mature drafts still unresolved (see below) |
 | 34 | Style Check | Verdict | **GPT-6.1 Sol** | **GLM 5.3** | **Changed** to fix the judge conflict (Claude can't check Claude's draft), and to keep it a different family from Chronology Check 2 so the two checks don't share a blind spot |
 | 35 | Rewrite | Prose | Claude Fable 5.1 | Qwen3.8 Max | v2 primary; current fallback. Mature: custom abliterated |
 | 36 | Continuity Ledger Update | Extraction | GPT-6.1 Sol | DeepSeek V4 Pro | Extraction default |
@@ -146,22 +146,22 @@ The Story Blueprint screen on the canvas shows them, with a Story Dossier panel.
 | 8.1, 8.2 | Collision Analyst, Antagonist Role Spec | GPT-6.1 Sol / DeepSeek V4 Pro |
 | 10.1 | World Naming System Builder | Claude Fable 5.1 / Qwen3.8 Max |
 | 10.2 | Element Extractor | GPT-6.1 Sol / DeepSeek V4 Pro |
-| 10.3, 10.4 | Location Writer, World Rules Drafter | Gemini 4 Argon / Kimi K3 |
+| 10.3, 10.4 | Location Writer, World Rules Drafter | Gemini 4 Neon / Kimi K3 |
 | 10.5 | World Consistency Check | GPT-6.1 Sol / GLM 5.3 |
-| 13.1 | Ghost and Lie Confirmer | Gemini 4 Argon / Kimi K3 |
+| 13.1 | Ghost and Lie Confirmer | Gemini 4 Carbon / Kimi K3 |
 | 13.2–13.4 | Climax Outcome Matrix, Supporting Arcs, Oscillation Planner | GPT-6.1 Sol / DeepSeek V4 Pro |
 | 18.6 | Reference Audit | GLM 5.3 / DeepSeek V4 Pro |
 | 19.1, 19.2 | Secrets and Knowledge Builder, Rule Extractor | GPT-6.1 Sol / DeepSeek V4 Pro |
 | 19.3 | Canon Verifier | GPT-6.1 Sol / GLM 5.3 |
 | 19.4 | Canon Challenger | DeepSeek V4 Pro / GLM 5.3 |
 | 20.1, 20.2, 21.2 | Arc Beat Planner, Reveal Scheduler, Outline Rewrite | GPT-6.1 Sol / DeepSeek V4 Pro |
-| 21.1 | Outline Audit Scorecard | Gemini 4 Argon / Kimi K3 |
+| 21.1 | Outline Audit Scorecard | Gemini 4 Carbon / Kimi K3 |
 | 22.5 | Brief Writer (Chapter) | GPT-5.6 Sol / DeepSeek V4 Pro |
 | 22.6 | Recipe Builder | GPT-5.6 Luna / DeepSeek V4 Pro |
 | 27.5 | Character State Examiner (X1) | Claude Fable 5.1 / Qwen3.8 Max |
 | 36.5 | Summarizer and Canon Update | GPT-6.1 Sol / DeepSeek V4 Pro |
 | 38.1, 38.4 | Entity Classifier, Chat Extractor | GPT-5.6 Luna / DeepSeek V4 Pro |
-| 38.2 | Workshop Chat | Gemini 4 Argon / Kimi K3 |
+| 38.2 | Workshop Chat | Gemini 4 Neon / Kimi K3 |
 | 38.3 | Character Interview | Claude Fable 5.1 / Qwen3.8 Max (mature: custom abliterated) |
 | 38.5 | Brainstorm | GPT-6.1 Sol / DeepSeek V4 Pro |
 

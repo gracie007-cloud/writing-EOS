@@ -18,7 +18,6 @@ concentrate-ai-claude-sonnet-5-5: {input: 2.0, output: 10.0}   # Claude Sonnet 5
 concentrate-ai-gpt-6-luna: {input: 0.1, output: 0.5}   # GPT-6 Luna · concentrate.ai/models, 2026-11-25
 concentrate-ai-claude-haiku-5-5: {input: 0.1, output: 0.5}   # Claude Haiku 5.5 · concentrate.ai/models, 2026-11-25
 concentrate-ai-deepseek-v4-1-flash: {input: 0.07, output: 0.42}   # DeepSeek V4.1 Flash · concentrate.ai/models, 2026-11-25
-concentrate-ai-gemini-4-argon: {input: 2.0, output: 10.0}   # Gemini 4 Argon · concentrate.ai/models, 2026-11-25
 concentrate-ai-muse-wonder: {input: 4.0, output: 20.0}   # Muse Wonder · concentrate.ai/models, 2026-11-25
 concentrate-ai-qwen3-8-max: {input: 1.65, output: 4.95}   # Qwen3.8 Max · concentrate.ai/models, 2026-11-25
 concentrate-ai-hy4-preview: {input: 0.83, output: 2.5}   # Hunyuan Hy4 Preview · concentrate.ai/models, 2026-11-25

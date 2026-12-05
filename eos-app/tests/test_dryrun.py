@@ -113,6 +113,13 @@ def test_no_key_ever_reaches_a_prompt_a_request_or_a_record(run):
     assert req["headers"]["Authorization"] == "Bearer ${CONCENTRATE_API_KEY}"
 
 
+def test_gemini_4_neon_thinks_at_medium():
+    """Neon defaults to high thinking; the Author set it to medium (2026-12-05). Other models send no such field."""
+    ep = load_endpoints()["concentrate"]
+    assert build_request(ep, "concentrate", "gemini-4-neon", "hi", 0.2, 10)["body"]["reasoning_effort"] == "medium"
+    assert "reasoning_effort" not in build_request(ep, "concentrate", "gemini-4-carbon", "hi", 0.2, 10)["body"]
+
+
 def test_the_library_slice_is_chosen_for_the_book_and_stand_ins_are_marked(run):
     project, s = run
     pen = (project / "prompts" / "dry-run" / "06-premise_adapter.md").read_text(encoding="utf-8")

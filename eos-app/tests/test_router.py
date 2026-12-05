@@ -34,7 +34,7 @@ def test_the_registry_holds_every_roster_model_with_a_provider(R):
     # the roster, with the models the three Notion catalogs and the register add (D33)
     # the live roster of 2026-11-25 (418 rows); ElevenLabs is not in it, but the proprietary catalog adds SFX v3
     # 2026-12-05: twelve models of Oct-Dec 2026 from the catalogs (Concentrate AI 4, OpenRouter 7, Hugging Face 1)
-    assert Counter(m.provider for m in R.models) == {"Hugging Face": 253, "Featherless AI": 85, "Concentrate AI": 55,
+    assert Counter(m.provider for m in R.models) == {"Hugging Face": 253, "Featherless AI": 85, "Concentrate AI": 54,
                                                       "OpenRouter": 30, "Unsloth Desktop": 8, "Comfy Cloud": 15,
                                                       "ElevenLabs": 1}        # SFX v3, from the proprietary catalog (2026-11-27)
     assert {m.modality for m in R.models} == {"", "Image", "Video", "Speech", "Music", "Sound"}
@@ -87,7 +87,7 @@ def test_a_checker_steps_past_the_model_that_wrote_the_text(W, R, RT):
     canon = W.by_step["19.3"]                     # Canon Check: MiMo-V2.6 Pro, GPT-6.1 Sol, DeepSeek V4 Pro 0813
     assert [m.name for _, m in experts(canon, R)] == ["MiMo-V2.6 Pro", "GPT-6.1 Sol", "DeepSeek V4 Pro 0813"]
     assert choose_checker(canon, model(R, "MiMo-V2.6 Pro"), R, RT).name == "GPT-6.1 Sol"
-    assert choose_checker(canon, model(R, "Gemini 4 Argon"), R, RT).name == "MiMo-V2.6 Pro"
+    assert choose_checker(canon, model(R, "Gemini 4 Neon"), R, RT).name == "MiMo-V2.6 Pro"
 
 
 def test_mature_text_both_experts_refused_goes_to_venice(W, R, RT):
@@ -284,11 +284,3 @@ def test_the_last_four_writers_have_checkers(W):
     rewritten); Narration Check, on audio-reading models, judges the music and the sound effects."""
     assert {"38.3", "NEW-05b"} <= set(W.by_name["Voice and Style Check"].judges)
     assert {"NEW-24", "NEW-27", "NEW-28"} <= set(W.by_name["Narration Check"].judges)
-
-
-def test_no_component_is_assigned_gemini_4_argon(W):
-    """Gemini 4 Argon shuts down on 2026-12-15 (Author, 2026-12-05): checkers moved to Gemini 4 Carbon, writers and
-    planners to Gemini 4 Neon."""
-    assert not [c.name for c in W.components if "Argon" in str(c.candidates)]
-    assert W.by_name["Continuity Check"].candidates["primary"] == "Gemini 4 Carbon"
-    assert W.by_name["Story Bible Builder"].candidates["primary"] == "Gemini 4 Neon"

@@ -386,32 +386,6 @@ models:
   served_context: null
   register_id: ''
   same_as: ''
-- key: concentrate-ai-gemini-4-argon
-  name: Gemini 4 Argon
-  provider: Concentrate AI
-  model_id: gemini-4-argon
-  frontier: true
-  open_weights: false
-  uncensored: false
-  can_run_locally: false
-  comparable: Gemini 4 Neon
-  fallback: Gemini 4 Carbon
-  modality: ''
-  genres:
-  - General Literary Fiction
-  - Philosophical Fiction
-  - Hard Science Fiction
-  - Alternate History
-  - Historical Epic Drama
-  - Literary Mystery
-  genre_categories:
-  - B
-  - D
-  - G
-  fine_tune_base: false
-  served_context: null
-  register_id: ''
-  same_as: ''
 - key: concentrate-ai-kimi-k3
   name: Kimi K3
   provider: Concentrate AI

@@ -3,7 +3,7 @@
 2,2,38.5,Brainstorm,A · Intake,On demand,,"A tool, available from the start.",Ideation,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 3,3,1,Braindump Intake (chatbot + uploads),A · Intake,In sequence,,,Synthesis,Claude Fable 5.1,Kimi K3
 4,4,1.1,Narrative Note-Taker,A · Intake,Cross-cutting,,Takes notes throughout intake.,Synthesis,Claude Fable 5.1,Kimi K3
-5,5,NEW-03,Pre-Draft Research / Fact Base,A · Intake,In sequence,,Your own sources and uploads only; no web retrieval (D13 stands).,Synthesis,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+5,5,NEW-03,Pre-Draft Research / Fact Base,A · Intake,In sequence,,Your own sources and uploads only; no web retrieval (D13 stands).,Synthesis,Gemini 4 Neon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 6,6,2,Narrative Builder + Manuscript Type,A · Intake,In sequence,Author confirms manuscript type,,Extraction,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 7,7,4.1,Genre Analyst,A · Intake,In sequence,,Builds the genre pack the Triad pitches with.,Synthesis,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 8,8,3,"Pen Name, Genre and Literary Style (Triad)",A · Intake,In sequence,Author picks the pen name,,Ideation,Claude Fable 5.1,Kimi K3
@@ -24,7 +24,7 @@
 23,20,CD-04,Character Archetype Detector,D · Characters,In sequence,,,Verdict / Check,Claude Fable 5.1,Kimi K3
 24,21,CD-05,Character Type Classifier,D · Characters,In sequence,,,Extraction,Claude Fable 5.1,Kimi K3
 25,22,6.61,Character Name Generator (Creation Mode),D · Characters,In sequence,,Creation Mode only; now reads the naming system built at C.,Ideation,Claude Fable 5.1,Kimi K3
-26,23,16,Character Name Critique,D · Characters,In sequence,G2 · name,"Fires per character here and again cast-wide at the QA gate (one row, two firings).",Verdict / Check,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+26,23,16,Character Name Critique,D · Characters,In sequence,G2 · name,"Fires per character here and again cast-wide at the QA gate (one row, two firings).",Verdict / Check,Gemini 4 Carbon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 27,24,CD-08,Character Profile Builder,D · Characters,In sequence,,,Synthesis,Claude Fable 5.1,Kimi K3
 28,25,CD-08a,Mirror Map,D · Characters,In sequence,,,Synthesis,Claude Fable 5.1,Kimi K3
 29,26,CD-08b,Representation and Trope Check,D · Characters,In sequence,G4 · representation decision,"Two firings, as you ruled.",Verdict / Check,Claude Fable 5.1,Kimi K3
@@ -37,50 +37,50 @@
 36,35,8.1,Collision Analyst,E · Stage 1,In sequence,,MOVED before the Plot Blueprint Writer (audit Error 4).,Synthesis,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 37,33,8.2,Antagonist Role Spec,E · Stage 1,In sequence,,"Runs when the core needs a face (code decides, FR-DEV-17).",Synthesis,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 38,34,8,Plot Blueprint Writer,E · Stage 1,In sequence,,,Ideation,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
-39,36,18.5,Originality & Trope Critique,E · Stage 1,In sequence,,Trope audit here; reruns at the QA gate.,Verdict / Check,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+39,36,18.5,Originality & Trope Critique,E · Stage 1,In sequence,,Trope audit here; reruns at the QA gate.,Verdict / Check,Gemini 4 Carbon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 40,46,11,Synopsis Writer (Synopsis Deep Dive),E · Stage 1,In sequence,Author approves Plot Blueprint and synopsis,MOVED from 46. One-page synopsis here (§4.2 step 4); the full synopsis is written again at the QA gate.,Synthesis,Claude Opus 5.5,Kimi K3
 41,47,13,"GANT Converter (Character Arc, GANT 2.0)",F · Stage 2,In sequence,,,Synthesis,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
-42,48,13.1,Ghost and Lie Confirmer,F · Stage 2,In sequence,,,Verdict / Check,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+42,48,13.1,Ghost and Lie Confirmer,F · Stage 2,In sequence,,,Verdict / Check,Gemini 4 Carbon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 43,49,13.2,Climax Outcome Matrix,F · Stage 2,In sequence,,,Synthesis,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 44,50,13.3,Supporting Arcs,F · Stage 2,In sequence,,,Synthesis,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 45,51,13.4,Oscillation Planner,F · Stage 2,In sequence,Author approves arc and outcome,,Synthesis,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 46,52,14,Cast & Structure (Structure Fit Rater + Vacancy Mapper),G · Stage 3,In sequence,,A vacant function loops back to Character Creation (6.6).,Extraction,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 47,53,15,Style Calibrator (Literary Style Calibration),G · Stage 3,In sequence,"Author approves cast map, structure, style card",,Extraction,Claude Fable 5.1,Kimi K3
-48,37,10,Worldbuilding,H · World,In sequence,,MOVED after Stages 2–3 (audit Error 6; §4.2 step 7).,Ideation,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+48,37,10,Worldbuilding,H · World,In sequence,,MOVED after Stages 2–3 (audit Error 6; §4.2 step 7).,Ideation,Gemini 4 Carbon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 49,39,10.2,Element Extractor,H · World,In sequence,,,Extraction,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
-50,40,10.3,Location Writer,H · World,In sequence,,,Ideation,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
-51,41,10.4,World Rules Drafter,H · World,In sequence,,,Synthesis,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+50,40,10.3,Location Writer,H · World,In sequence,,,Ideation,Gemini 4 Neon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+51,41,10.4,World Rules Drafter,H · World,In sequence,,,Synthesis,Gemini 4 Neon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 52,42,10.5,World Consistency Check,H · World,In sequence,Author approves world elements,,Verdict / Check,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 53,43,NEW-04,Planned Master Timeline,H · World,In sequence,,"MOVED after arc, structure and world, which it depends on (audit Error 6).",Synthesis,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
-54,54,18,Logic Critique,I · QA and Bible,In sequence,,Name Critique (16) and Originality (18.5) rerun cast-wide alongside these.,Verdict / Check,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
-55,55,17,Emotional Critique,I · QA and Bible,In sequence,,,Verdict / Check,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
-56,56,18.6,Reference Audit,I · QA and Bible,In sequence,,,Verdict / Check,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+54,54,18,Logic Critique,I · QA and Bible,In sequence,,Name Critique (16) and Originality (18.5) rerun cast-wide alongside these.,Verdict / Check,Gemini 4 Carbon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+55,55,17,Emotional Critique,I · QA and Bible,In sequence,,,Verdict / Check,Gemini 4 Carbon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+56,56,18.6,Reference Audit,I · QA and Bible,In sequence,,,Verdict / Check,Gemini 4 Carbon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 57,57,19.1,Secrets and Knowledge Builder,I · QA and Bible,In sequence,,,Extraction,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 58,58,19.2,Rule Extractor,I · QA and Bible,In sequence,,,Extraction,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
-59,59,19,Bible Assembler,I · QA and Bible,In sequence,,RENAMED from 'Story Bible Lock (Bible Assembler)': the lock is your gate after 19.4 (audit Error 7).,Synthesis,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+59,59,19,Bible Assembler,I · QA and Bible,In sequence,,RENAMED from 'Story Bible Lock (Bible Assembler)': the lock is your gate after 19.4 (audit Error 7).,Synthesis,Gemini 4 Carbon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 60,62,NEW-01,Story-Bible / Canon Maintenance & Style-Sheet Creation,I · QA and Bible,In sequence,,Style sheet made here; maintenance reruns after every chapter lock.,Synthesis,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 61,60,19.3,Canon Verifier,I · QA and Bible,In sequence,,,Verdict / Check,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 62,61,19.4,Canon Challenger,I · QA and Bible,In sequence,Story Bible lock (Author),,Verdict / Check,Muse Wonder,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 63,63,20,Outline Generator (Narrative Outliner),J · Outline,In sequence,,,Synthesis,GPT-6 Astra,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 64,64,20.1,Arc Beat Planner,J · Outline,In sequence,,,Synthesis,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 65,65,20.2,Reveal Scheduler,J · Outline,In sequence,,,Synthesis,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
-66,67,21,Outline Emotional & Logic Audit,J · Outline,In sequence,,MOVED before the sliders (audit Error 8).,Verdict / Check,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+66,67,21,Outline Emotional & Logic Audit,J · Outline,In sequence,,MOVED before the sliders (audit Error 8).,Verdict / Check,Gemini 4 Carbon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 67,66,22,"Plot Sliders / Slider Setter (tension, dread, pacing)",J · Outline,In sequence,,Kept before the Scorecard (§4.2 step 9) so the Scorecard can score the sliders; reruns on any chapter the Outline Rewrite changes.,Extraction,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
-68,68,21.1,Outline Audit Scorecard,J · Outline,In sequence,,,Verdict / Check,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+68,68,21.1,Outline Audit Scorecard,J · Outline,In sequence,,,Verdict / Check,Gemini 4 Carbon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 69,69,21.2,Outline Rewrite,J · Outline,In sequence,Author approves the outline,,Synthesis,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 70,77,22.6,Recipe Builder,K · Chapters,On demand,Author approves the recipe,"MOVED before the chapter loop (audit Error 1). Builds a run recipe once, not per chapter.",Synthesis,GPT-6 Luna,GLM-5.3-Flash
 71,78,22.5,Brief Writer (Chapter),K · Chapters,Per chapter,,MOVED to the start of the chapter loop (audit Error 1; §4.5 #1).,Synthesis,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 72,70,23,Plot Selector,K · Chapters,Per chapter,,,Extraction,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 73,71,24,Character Selector (Chapter),K · Chapters,Per chapter,,,Extraction,Claude Fable 5.1,Kimi K3
-74,72,25,Worldbuilding Selector (Chapter),K · Chapters,Per chapter,,,Extraction,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+74,72,25,Worldbuilding Selector (Chapter),K · Chapters,Per chapter,,,Extraction,Gemini 4 Neon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 75,74,27,Plot Scene Brief,K · Chapters,Per chapter,,MOVED before X1 (§4.5 #5).,Synthesis,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
-76,76,29,Worldbuilding Scene Brief,K · Chapters,Per chapter,,MOVED before X1 (§4.5 #5).,Synthesis,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+76,76,29,Worldbuilding Scene Brief,K · Chapters,Per chapter,,MOVED before X1 (§4.5 #5).,Synthesis,Gemini 4 Neon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 77,73,27.5,Character State Examiner (X1),K · Chapters,Per chapter,,Reads the scene briefs (§4.5 #6).,Synthesis,Claude Fable 5.1,Kimi K3
 78,75,28,Character Scene Brief,K · Chapters,Per chapter,,,Synthesis,Claude Fable 5.1,Kimi K3
-79,79,30,Chronology Check,K · Chapters,Per chapter,,Gate: a contradiction goes back to the Brief Writer.,Verdict / Check,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+79,79,30,Chronology Check,K · Chapters,Per chapter,,Gate: a contradiction goes back to the Brief Writer.,Verdict / Check,Gemini 4 Carbon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 80,80,31,Scene Brief Rewrite,K · Chapters,Per chapter · only on a failed check,,"Runs only when 30 fails, then 30 again.",Synthesis,Claude Fable 5.1,Kimi K3
 81,81,32,First Draft,K · Chapters,Per chapter,,,Prose,Claude Fable 5.1,Kimi K3
-82,82,33,Chronology Check 2,K · Chapters,Per chapter,,,Verdict / Check,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+82,82,33,Chronology Check 2,K · Chapters,Per chapter,,,Verdict / Check,Gemini 4 Carbon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 83,83,34,Style Check,K · Chapters,Per chapter,,,Verdict / Check,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 84,84,35,Rewrite,K · Chapters,Per chapter · only on a failed check,,Back through 33–34 (max 2).,Prose,Claude Fable 5.1,Kimi K3
 85,87,37,Prose Refinement (seven levels),K · Chapters,Per chapter,,MOVED before the canon updates (audit Error 2; §4.5 #14).,Prose,Claude Fable 5.1,Kimi K3
@@ -88,10 +88,10 @@
 87,85,36,Continuity Ledger Update,K · Chapters,Per chapter,,MOVED after the chapter lock (audit Error 2; P1: only locked chapters enter canon).,Extraction,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 88,86,36.5,Summarizer and Canon Update,K · Chapters,Per chapter,,MOVED after the chapter lock (audit Error 2).,Synthesis,GPT-6.1 Sol,MiMo-V2.6-Pro (least-gap — not parity)
 89,89,38.1,Entity Classifier,L · Editor tools,On demand,,Runs on save in the Editor.,Extraction,GPT-6 Luna,GLM-5.3-Flash
-90,90,38.2,Workshop Chat,L · Editor tools,On demand,,,Synthesis,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+90,90,38.2,Workshop Chat,L · Editor tools,On demand,,,Synthesis,Gemini 4 Neon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 91,91,38.4,Chat Extractor,L · Editor tools,On demand,,,Extraction,GPT-6 Luna,GLM-5.3-Flash
 92,92,NEW-12,Sensitivity / Authenticity Reading,M · Finishing,In sequence,,,Verdict / Check,Muse Wonder,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
-93,93,NEW-06,Beta / Alpha Reader Management,M · Finishing,In sequence,,,Synthesis,Gemini 4 Argon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
+93,93,NEW-06,Beta / Alpha Reader Management,M · Finishing,In sequence,,,Synthesis,Gemini 4 Neon,None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)
 94,94,NEW-05a,Line & Copy Correction Pass (execution),M · Finishing,In sequence,,,Prose,Claude Fable 5.1,Kimi K3
 95,95,PROP-01,Chapter Assembly & Obsidian Export,M · Finishing,In sequence,,,No LLM (Code),Deterministic tooling — no LLM,
 96,96,NEW-07,Retail Formatting / Typesetting / ISBN / Front-&-Back Matter,M · Finishing,In sequence,,,Synthesis,Deterministic tooling — no LLM,

@@ -51,3 +51,8 @@ endpoints:
   openrouter: {url: "https://openrouter.ai/api/v1/chat/completions", key_env: OPENROUTER_API_KEY}
   featherless: {url: "https://api.featherless.ai/v1/chat/completions", key_env: FEATHERLESS_API_KEY}
   unsloth_desktop: {url: null, key_env: UNSLOTH_DESKTOP_API_KEY}   # local (D30); not in use while local work waits
+# Extra request-body fields for a model, keyed by its Provider Model ID. Added to every call to that model.
+model_settings:
+  # Neon thinks at "high" by default; the Author set it to medium (2026-12-05). Concentrate AI sets a
+  # model's thinking level with reasoning_effort (concentrate.ai/docs, chat completions, checked 2026-12-05).
+  gemini-4-neon: {reasoning_effort: medium}

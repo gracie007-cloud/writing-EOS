@@ -12,7 +12,6 @@ GPT-6 Luna,Concentrate AI,gpt-6-luna,Yes,No,No,No,GLM-5.3-Flash,GLM-5.3-Flash,,Y
 Claude Haiku 5.5,Concentrate AI,claude-haiku-5-5,Yes,No,No,No,Nemotron Lightning 3.5 30B A3B,,,Yes,No
 DeepSeek V4.1 Flash,Concentrate AI,deepseek-v4-1-flash,No,Yes,No,No,N/A,,,Yes,No
 GLM 5.3 Flash,Concentrate AI,glm-5.3-flash,No,Yes,No,No,DeepSeek V4.1-Flash 1017,None,,Yes,No
-Gemini 4 Argon,Concentrate AI,gemini-4-argon,Yes,No,No,No,None,None,,Yes,No
 Kimi K3,Concentrate AI,kimi-k3,No,Yes,No,No,MiMo-2.6-Pro,None,,Yes,No
 Muse Wonder,Concentrate AI,muse-wonder,Yes,No,No,No,None,None,,No,No
 Qwen 3.8 Max,Concentrate AI,qwen3.8-max,No,Yes,No,No,N/A,,,Yes,No

@@ -107,32 +107,3 @@ Muse Ember,No,Claude Haiku 5.5,GPT-6 Luna,No,"Category E: Humor / Satire / Slice
 Qwen4 35B A3B,Yes,Gemma 4 26B-A4B,Hy4 Flash,No,"Category B: High-End Literary Prose / Complex Drama / Poetry & Atmospheric Narrative, Category D: Speculative Fiction / Sci-Fi / Cyberpunk & LitRPG, Category G: Epic Fantasy / Wuxia/Xianxia / Historical Adventure & Mythic Sagas, Category E: Humor / Satire / Slice-of-Life / Cozy & Children's/Middle Grade","General Literary Fiction, Speculative Fiction, Dystopian Fiction, Alternate History, Wuxia Fantasy, Literary Mystery, Cozy Fiction, Slice-of-Life Fiction, Graphic Novel Scripting, Expository","Novel, Series, Novella, Short Story, Codex, Graphic Novel, Chapter Book, Essay","Image-Video-Text-to-Text","Apache 2.0 35B-A3B MoE (+20B N-gram + 2B MTP, 1M native ctx, toggleable reasoning, 0.30 per 1M). Runs locally on 24-32GB laptops (~18-25GB RAM w/ SSD N-gram offload); top AA Intelligence model under 150B total / 5B active.",Yes,Yes,"R.S. Rhys, Marcel Moreau, Ch'an Lee, H.J. Hakimi, Noelle Noir, Ellis Leigh, CeeCee Chestervale",No,OpenRouter / Hugging Face,qwen/qwen4-35b-a3b,Yes,Yes
 Qwen4-Max,No,MiniMax M4,Qwen4 35B A3B,No,"Category B: High-End Literary Prose / Complex Drama / Poetry & Atmospheric Narrative, Category G: Epic Fantasy / Wuxia/Xianxia / Historical Adventure & Mythic Sagas, Category F: Mystery / Noir Crime / Espionage & High-Stakes Thrillers, Category H: Nonfiction / Essays / Biography / Memoir / Travel & Self-Help","General Literary Fiction, Historical Epic Drama, East Asian Historical Fiction, Wuxia Fantasy, Xianxia Fantasy, Legal Thriller, Financial Thriller, Medical Thriller, Hard Science Fiction, Critical Essay, Historical Biography","Novel, Series, Trilogy, Essay, Biography, Book Proposal, Codex","Image-Text-to-Text","Alibaba closed flagship (2.4T backbone / 71B active + 328B N-gram embeddings, 1M ctx, ~118 t/s, 4.50 per 1M). Strong in long-horizon law/finance/science deliverables; trails US flagships on terminal coding & chart/video analysis.",No,No,"Ch'an Lee, H.J. Hakimi, Marcel Moreau, MJ Montrose, Christine Leigh, Beatrix Holm, Amos Trevelyan",Yes,Alibaba QwenCloud,qwen4-max,Yes,No
 ```
-
-
----
-
-## Gemini 4 Argon is deprecated: shutdown on 2026-12-15
-
-From the same Doc, re-read on 2026-12-05. After 2026-12-15, Google routes `gemini-4-argon` calls to `gemini-4-carbon` and bills them at Carbon's rates: $4.00 in and $20.00 out per 1M tokens. Carbon also spends more thinking tokens on complex prompts.
-
-### What the Doc recommends as replacements
-
-| Use | Replacement | Note |
-| :-- | :-- | :-- |
-| Same family, balanced and fast | Gemini 4 Neon | Neon defaults to `high` thinking where Argon used `medium`. Set `thinking_level: medium` to keep token spend down. |
-| Deep literary work and strict checking | Gemini 4 Carbon | This is Google's automatic redirect. |
-| High-volume drafting | Gemini 4 Hydrogen | |
-| Outside Google | GPT-6.2 Sol or Claude Fable 5.2 | |
-| Open-frontier value | MiniMax M4 or Kimi K3.1 Pro Highspeed | |
-| Legal drafting | GLM-5.3-FlashX-Legal or Claude Sonnet 5.5 | |
-
-### What was changed (the Author's ruling, 2026-12-05, Notion first, then the repo)
-
-Notion's Narrative Components database had 19 assignments to Gemini 4 Argon. All 19 now point at other models:
-
-- **Checkers go to Gemini 4 Carbon.** These are the 6 components where Argon was the primary model (steps 16, 18.5, 13.1, 21, 21.1 and 33) and the 4 where it was the comparable model (steps 18, 17, 18.6 and 30).
-- **Writers and planners go to Gemini 4 Neon.** These are steps NEW-03, 10, 10.3, 10.4, 19, 25, 29, 38.2 and NEW-06.
-- **The Argon row** stays in the catalog, marked DEPRECATED. Its comparable model is now Gemini 4 Neon and its fallback is Gemini 4 Carbon.
-- **The Kimi K3.1 Pro Highspeed row's comparable model** is now Gemini 4 Neon.
-
-Argon stays in the registry so that old runs can still be read. The app has no deprecation flag yet, so genre routing can still choose Argon until 2026-12-15. After that date, Google redirects any such call to Carbon.
