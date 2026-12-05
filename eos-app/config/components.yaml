@@ -79,8 +79,11 @@ components:
   needs: []
   category: Building Blocks
   candidates:
-    primary: GPT-6.1 Sol
-    comparable: MiMo-V2.6-Pro (least-gap — not parity)
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship plots)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3-48B-A4B-Savant-Commander-Distill-12X-Closed-Open-Heretic-Uncensored, DavidAU/Qwen3.5-40B-RoughHouse-Claude-4.6-Opus-Polar-Deckard-Uncensored-Heretic-Thinking,
+    DavidAU/ERNIE-4.5-37B-A3B-Thinking-Brainstorm20x
 - step: '1'
   name: Idea Intake
   database_name: Braindump Intake (chatbot + uploads)

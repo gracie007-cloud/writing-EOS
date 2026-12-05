@@ -124,8 +124,8 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert len(evaluators) == 21
     assert {c.step for c in evaluators if c.mature_fallback is None} == {"NEW-20", "NEW-25"}   # left open
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
-    # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker and the five brief writers carry a Mature Fallback too
-    assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {"1", "1.1", "22.5", "27", "28",
+    # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Brainstorm and the five brief writers carry a Mature Fallback too
+    assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {"1", "1.1", "22.5", "27", "28", "38.5",
                                                                                            "29", "31"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
@@ -152,6 +152,19 @@ def test_idea_intake_follows_the_braindump_engine(W, R, RT):
     dark = writer_models(intake, R, RT, mature=True)
     assert [m.name for m in dark] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
     assert all(mature_ok(m, RT) for m in dark)
+
+
+def test_brainstorm_follows_the_brainstorming_engine(W, R, RT):
+    # Restructured Brainstorming Engine (the Author, 2026-12-05): controlled lateral divergence is the line
+    bs = W.by_step["38.5"]
+    assert [m.name for m in writer_models(bs, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                          "GLM-5.4"]
+    # its dark lane names no model the tier may call: the 48B and 40B are Hugging Face fine-tune bases, and the
+    # ERNIE 4.5 37B Brainstorm20x is not in the Abliterated & Uncensored catalog (D36); the book's mature tier writes
+    lane = R.resolve_all(bs.mature_fallback)
+    assert len(lane) == 3 and not any(mature_ok(m, RT) for m in lane)
+    dark = writer_models(bs, R, RT, mature=True, genre="Gothic Fiction")
+    assert dark and all(mature_ok(m, RT) for m in dark)
 
 
 def test_note_taker_sync_follows_the_note_taker(W, R, RT):
