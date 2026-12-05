@@ -10183,7 +10183,7 @@ models:
   uncensored: false
   can_run_locally: true
   comparable: Muse Ember
-  fallback: DeepSeek V4.1 Flash 1017
+  fallback: Qwen4 35B A3B
   modality: ''
   genres:
   - Contemporary Fiction
@@ -10213,7 +10213,7 @@ models:
   uncensored: false
   can_run_locally: false
   comparable: DeepSeek V4.1 Flash 1017
-  fallback: MiniMax-M3
+  fallback: Hy4 Flash
   modality: ''
   genres:
   - Cyberpunk
@@ -10593,7 +10593,7 @@ models:
   uncensored: false
   can_run_locally: false
   comparable: MiniMax M4
-  fallback: GLM-5.3
+  fallback: Hy4
   modality: ''
   genres:
   - Hard Science Fiction
@@ -10656,7 +10656,7 @@ models:
   open_weights: false
   uncensored: false
   can_run_locally: false
-  comparable: MiniMax M4
+  comparable: Gemini 4 Neon
   fallback: GPT-6.1 Sol
   modality: ''
   genres:
