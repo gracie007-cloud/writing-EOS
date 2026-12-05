@@ -114,7 +114,8 @@ def test_unslopnemo_on_openrouter_is_one_model_with_its_featherless_route(R, RT)
     orr = named(R, "TheDrummer: UnslopNemo 12B", "OpenRouter")
     fl = named(R, "TheDrummer/UnslopNemo-12B-v4.1", "Featherless AI")
     assert orr.ident == fl.ident and orr.model_id == "thedrummer/unslopnemo-12b"
-    assert mature_ok(orr, RT) and mature_ok(fl, RT)
+    # the mature catalog lists the OpenRouter route only, and the tier draws from that catalog only (2026-12-05)
+    assert mature_ok(orr, RT) and not mature_ok(fl, RT)
     assert not named(R, "TheDrummer/UnslopNemo-12B-v4", "Featherless AI").uncensored   # only v4.1 is in the tier
 
 
@@ -156,9 +157,20 @@ def test_the_corrected_qwen3_vl_row_is_the_32b_model_featherless_serves(R):
 
 def test_readiness_sizes_the_mature_tier(W, R, RT):
     rep = report(W, R, RT)
-    assert rep["mature_models"] == 62 and dict(rep["mature_tier"]) == {"Featherless AI": 62, "OpenRouter": 2}
+    assert rep["mature_models"] == 62 and dict(rep["mature_tier"]) == {"Featherless AI": 61, "OpenRouter": 2}
     assert "Sonar Deep Research" not in {m.name for m in tier_models(R, RT)}       # not uncensored in Notion
     assert rep["fine_tune_bases"] == 40
+
+
+def test_the_mature_tier_draws_only_from_the_abliterated_and_uncensored_catalog(R, RT):
+    # the Author, 2026-12-05: every mature-tier route is one the catalog lists, by provider and model ID
+    with open(MATURE, encoding="utf-8-sig", newline="") as f:
+        listed = {(r["Provider"].strip(), r["Provider Model ID"].strip()) for r in csv.DictReader(f)}
+    tier = [m for m in R.models if mature_ok(m, RT)]
+    assert len(tier) == 63 and all((m.provider, m.model_id) in listed for m in tier)
+    # the roster's Uncensored box alone no longer admits a model
+    roster_only = named(R, "DavidAU/ERNIE-21B-A3B-GLM-4.7-Flash-Thinking", "Featherless AI")
+    assert roster_only.uncensored and not roster_only.mature_catalog and not mature_ok(roster_only, RT)
 
 
 def test_the_open_weight_catalog_adds_routes_and_ids_but_not_the_uncensored_mark(R):

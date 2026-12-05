@@ -79,6 +79,8 @@ class Model:
     served_context: int | None = None   # tokens the provider serves (register); size every request to this
     register_id: str = ""     # W01 to W77, C01 to C10
     same_as: str = ""         # the roster name of the model this row is another route to
+    mature_catalog: bool = False   # a route the catalog Abliterated & Uncensored Models lists (provider and model):
+                                   # the only models the mature tier draws from (the Author, 2026-12-05)
 
     @property
     def ident(self) -> str:
@@ -240,7 +242,7 @@ def _roster(rows: list, problems: list) -> list:
             "uncensored": _yes(r.get("Uncensored Model")), "can_run_locally": _yes(r.get("Can Run Locally")),
             "comparable": _cell(r, "Comparable Equivalent Model"), "fallback": _cell(r, "Fallback Model"),
             "modality": _cell(r, "Modality"), "genres": [], "genre_categories": [],
-            "fine_tune_base": False, "served_context": None, "register_id": "", "same_as": "",
+            "fine_tune_base": False, "served_context": None, "register_id": "", "same_as": "", "mature_catalog": False,
         })
     return models
 
@@ -306,7 +308,8 @@ def _named(cell) -> str:
 def _catalog(models: list, rows: list, problems: list, *, uncensored: bool, source: str,
              media_source: bool = False) -> None:
     """Fold a Notion catalog in. Its genre tags and categories join the model's; a route it names that the roster
-    lacks is added; an ID the roster left empty is filled. The mature catalog also marks every model uncensored.
+    lacks is added; an ID the roster left empty is filled. The mature catalog also marks every model uncensored, and
+    marks the route it lists as the mature catalog's: the mature tier draws from those routes only (2026-12-05).
     A Hugging Face row not served through Inference Providers is a fine-tune base (never called). A media row that
     matches no roster row is reported, not added: media models are named per workflow and need the Author's ID. The
     proprietary catalog is the exception (`media_source`): the Author keeps every media model there (2026-11-25), so its
@@ -334,7 +337,8 @@ def _catalog(models: list, rows: list, problems: list, *, uncensored: bool, sour
                    "can_run_locally": _yes(r.get("Can Run Locally")),
                    "comparable": _cell(r, "Comparable Equivalent Model"), "fallback": _cell(r, "Fallback Model"),
                    "modality": media, "genres": [], "genre_categories": [], "fine_tune_base": False,
-                   "served_context": None, "register_id": "", "same_as": ""}
+                   "served_context": None, "register_id": "", "same_as": "",
+                   "mature_catalog": False}
             models.append(new)
             mine.append(new)
         comparable, fallback = _named(r.get("Comparable Equivalent Model")), _named(r.get("Fallback Model"))
@@ -349,6 +353,7 @@ def _catalog(models: list, rows: list, problems: list, *, uncensored: bool, sour
             m["genre_categories"] = _merge(m["genre_categories"], CATEGORY.findall(r.get("Genre Category") or ""))
             if m["provider"] == provider:
                 m["fine_tune_base"] = m["fine_tune_base"] or base
+                m["mature_catalog"] = m["mature_catalog"] or uncensored     # the route the mature catalog lists
                 if not m["model_id"] and mid:
                     m["model_id"] = mid
                     problems.append(f"{provider}: {m['name']!r} had no provider model ID; {mid!r} taken from the "

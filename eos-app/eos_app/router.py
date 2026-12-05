@@ -119,7 +119,11 @@ def lane_providers(c, routing: Routing, mature: bool = False) -> list:
 
 
 def mature_ok(model, routing: Routing) -> bool:
-    return model.uncensored and model.provider in routing.mature_writer_providers and not model.fine_tune_base
+    """May write mature text: a route the catalog Abliterated & Uncensored Models lists (the mature tier draws from that
+    database only, the Author 2026-12-05), on a mature-writer provider, and served (not a fine-tune base). The roster's
+    Uncensored box alone, or a second route to a catalog model, is not enough."""
+    return (model.mature_catalog and model.uncensored and model.provider in routing.mature_writer_providers
+            and not model.fine_tune_base)
 
 
 def genre_writers(reg: Registry, genre: str | None, pen_name: str | None = None) -> list:

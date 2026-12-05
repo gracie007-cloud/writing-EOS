@@ -32,9 +32,9 @@ lanes:
 
 # Mature content (P10, D33).
 mature:
-  # A writer of mature text must be uncensored (the roster's Uncensored box, or a row in the Abliterated &
-  # Uncensored Models catalog) and served by an inference provider or an aggregator: the mature tier (the Author,
-  # 2026-11-25). Local models and Hugging Face GGUFs are not in it. A text component with no mature expert hands a
+  # A writer of mature text must be a route the Notion catalog Abliterated & Uncensored Models lists (provider and
+  # model ID; the tier draws from that database only, the Author 2026-12-05, D36) and served by an inference provider
+  # or an aggregator: the mature tier (the Author, 2026-11-25). Local models and Hugging Face GGUFs are not in it. A text component with no mature expert hands a
   # mature passage to the mature tier for the book's pen name and subgenre.
   # An evaluation component's own Mature Fallback (components.yaml) takes over when its experts refuse mature text.
   # A writing component's Mature Fallback is its dark lane (D34): its mature_ok models write mature text before the
