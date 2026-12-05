@@ -114,6 +114,16 @@ class Registry:
             hits = exact
         return hits[0]
 
+    def resolve_all(self, text: str | None) -> list:
+        """Every model a cell names, in the cell's order. A Narrative Components cell may list several, separated
+        by commas: 'Gemini 4 Carbon, Claude Fable 5.2'. A comma inside brackets belongs to a note, not a list."""
+        out = []
+        for part in split_cell(text):
+            m = self.resolve(part)
+            if m and m.ident not in {x.ident for x in out}:
+                out.append(m)
+        return out
+
     def routes(self, model) -> list:
         """Every roster row for this model: the model itself first, then the same model on its other providers
         (D22: when a provider is down, the router tries the model's next route before it changes model)."""
@@ -148,6 +158,19 @@ class Registry:
 
 def _norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]", "", str(s).lower())
+
+
+def split_cell(text: str | None) -> list:
+    """A model cell's entries: the cell split at each comma that is not inside brackets."""
+    parts, depth, cur = [], 0, ""
+    for ch in str(text or ""):
+        depth += (ch == "(") - (ch == ")")
+        if ch == "," and depth == 0:
+            parts.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    return [p.strip() for p in parts + [cur] if p.strip()]
 
 
 def candidate_name(text: str | None) -> str:

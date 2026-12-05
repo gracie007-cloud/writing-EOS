@@ -68,22 +68,30 @@ def route(model, routing: Routing) -> str:
 
 def experts(c, reg: Registry) -> list:
     """[(slot, model)] for a component: Primary, Comparable, then its Fallback (the component's own, or the
-    Primary's roster Fallback when that is empty) if it is another model."""
+    Primary's roster Fallback when that is empty), each model once. A cell that lists several models gives each
+    of them, in the cell's order, under that cell's slot."""
     cand = c.candidates or {}
     try:
-        line = [(s, m) for s in ("primary", "comparable") if (m := reg.resolve(cand.get(s)))]
+        line, seen = [], set()
+        for s in ("primary", "comparable"):
+            for m in reg.resolve_all(cand.get(s)):
+                if m.ident not in seen:
+                    seen.add(m.ident)
+                    line.append((s, m))
         if line:
             if cand.get("fallback"):
-                fb = reg.resolve(cand["fallback"])                           # the component's own
+                fbs = reg.resolve_all(cand["fallback"])                      # the component's own
             else:
                 try:
-                    fb = reg.resolve(line[0][1].fallback)                    # else the Primary's, from the catalogs
+                    fbs = [reg.resolve(line[0][1].fallback)]                 # else the Primary's, from the catalogs
                 except RegistryError:
-                    fb = None                       # a pairing the registry cannot name (reported by the build)
-                if fb and c.makes_media and fb.modality != c.modality:
-                    fb = None                       # the Primary's pairing makes another kind of media
-            if fb and fb.ident not in {m.ident for _, m in line}:
-                line.append(("fallback", fb))
+                    fbs = []                        # a pairing the registry cannot name (reported by the build)
+                if fbs and fbs[0] and c.makes_media and fbs[0].modality != c.modality:
+                    fbs = []                        # the Primary's pairing makes another kind of media
+            for fb in fbs:
+                if fb and fb.ident not in seen:
+                    seen.add(fb.ident)
+                    line.append(("fallback", fb))
     except RegistryError as e:
         raise RoutingError(f"{c.name}: {e}") from None
     return line

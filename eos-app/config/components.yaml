@@ -585,8 +585,8 @@ components:
   category: Prose Writing
   candidates:
     primary: Claude Fable 5.2
-    comparable: Kimi K3.1 Pro Highspeed
-    fallback: MiniMax-M3
+    comparable: Kimi K3.1 Pro Highspeed, Grok 4.7
+    fallback: MiniMax-M3, Gemma 4 26B-A4B
 - step: PROP-03
   name: Creative Reserve
   database_name: Creative Reserve / Name Parking Garage Filer
@@ -1845,9 +1845,9 @@ components:
   category: Prose Writing
   gate_after: Author signs off the proof
   candidates:
-    primary: Gemini 4 Carbon
-    comparable: Kimi K3.1 Pro
-    fallback: GPT-6.1 Sol
+    primary: Gemini 4 Carbon, Claude Fable 5.2
+    comparable: Kimi K3.1 Pro, Mistral Large 4
+    fallback: GPT-6.1 Sol, Pareto Latest
 - step: '40'
   name: Blurb
   database_name: Book Blurb
@@ -2042,9 +2042,9 @@ components:
   category: Sales & Marketing
   modality: Music
   candidates:
-    primary: Lyria 3 Pro Preview
-    comparable: 'MiniMax Music 3: Text to Music'
-    fallback: ACE-Step 1.5 Music Generation AIO
+    primary: 'Lyria 3 Pro Preview, MiniMax Music 3: Text to Music'
+    comparable: ACE-Step 1.5 Music Generation AIO
+    fallback: ACE-Step 1.5 Music Generation AIO, Lyria 3 Pro Preview
 - step: NEW-28
   name: Sound Effects
   database_name: Sound Effects
@@ -2059,9 +2059,9 @@ components:
   category: Sales & Marketing
   modality: Sound
   candidates:
-    primary: 'Stable Audio 2.5: Text to Audio'
-    comparable: 'Stability Audio 2.5: Audio Inpainting'
-    fallback: ElevenLabs SFX v3
+    primary: 'Stable Audio 2.5: Text to Audio, Stability Audio 2.5: Audio Inpainting'
+    comparable: ElevenLabs SFX v3 (external)
+    fallback: ElevenLabs SFX v3 (external)
 - step: NEW-26
   name: Trailer Video
   database_name: Trailer Video

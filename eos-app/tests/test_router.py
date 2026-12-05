@@ -263,3 +263,16 @@ def test_two_models_that_read_alike_are_told_apart_or_refused(R):
     assert R.resolve("command-a") is R.resolve("Command A")                                   # an exact provider ID
     with pytest.raises(RegistryError, match="could mean Command A or Command A\\+"):
         R.resolve("CommandA")
+
+
+def test_a_cell_may_list_several_models():
+    """Narrative Components cells can list more than one model ('Gemini 4 Carbon, Claude Fable 5.2'); each is an
+    expert under that cell's slot, in the cell's order, and a model named twice is used once."""
+    from eos_app.registry import split_cell
+    assert split_cell("Gemini 4 Carbon, Claude Fable 5.2") == ["Gemini 4 Carbon", "Claude Fable 5.2"]
+    assert split_cell("MiMo-V2.6-Pro (least-gap, not parity)") == ["MiMo-V2.6-Pro (least-gap, not parity)"]
+    wf, reg = load_components(), load_models()
+    line = experts(wf.by_name["Proofread"], reg)
+    assert [(s, m.name) for s, m in line][:2] == [("primary", "Gemini 4 Carbon"), ("primary", "Claude Fable 5.2")]
+    music = [m.name for _, m in experts(wf.by_name["Music"], reg)]
+    assert len(music) == len(set(music))
