@@ -37,6 +37,8 @@ mature:
   # 2026-11-25). Local models and Hugging Face GGUFs are not in it. A text component with no mature expert hands a
   # mature passage to the mature tier for the book's pen name and subgenre.
   # An evaluation component's own Mature Fallback (components.yaml) takes over when its experts refuse mature text.
+  # A writing component's Mature Fallback is its dark lane (D34): its mature_ok models write mature text before the
+  # mature tier is asked.
   writer_providers: [Featherless AI, OpenRouter]
   # Mature media: only open-weight models on these providers. Comfy's terms ban only illegal content; fal.ai's ban
   # sexually explicit content and OpenRouter defers to models that refuse it (checked 2026-10-22).

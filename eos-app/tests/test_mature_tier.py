@@ -90,7 +90,9 @@ def test_prose_writers_come_from_the_catalogs_genre_tags_not_the_register(W, R, 
     tagged = {m.name for m in R.for_genre(GENRE)}
     got = [m.name for m in writer_models(draft, R, RT, genre=GENRE, pen_name="any pen name")]
     assert got[0] in tagged and not R.fits                               # no pen-name source until a correct one exists
-    assert got.index("Claude Fable 5.1") > max(got.index(n) for n in got if n in tagged)   # experts stay behind
+    own = {m.name for _, m in experts(draft, R)}       # Claude Fable 5.2 is itself tagged for some subgenres
+    last_tuned = max(got.index(n) for n in got if n in tagged and n not in own)
+    assert all(got.index(n) > last_tuned for n in own if n in got)                # experts stay behind
 
 
 def test_mature_prose_uses_only_the_tier_never_the_stand_ins(W, R, RT):

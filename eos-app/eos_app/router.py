@@ -16,8 +16,9 @@ never called for that lane.
 Checks the router enforces:
 - P8: an evaluation component never runs on the same model that wrote what it judges, whatever provider serves it.
 - P10, D33: mature text is written only by the mature tier: an uncensored model served by an inference provider or an
-  aggregator (Featherless AI, OpenRouter). A text component whose experts include none hands the mature passage to
-  the mature tier for the book's pen name and subgenre. Mature media only by an open model on Comfy Cloud, the one
+  aggregator (Featherless AI, OpenRouter). A text component whose experts include none tries its own Mature Fallback
+  (the Author's dark lane, 2026-12-05), keeping only the models that may write mature text, then hands the mature
+  passage to the mature tier for the book's pen name and subgenre. Mature media only by an open model on Comfy Cloud, the one
   media provider whose terms allow lawful mature content (fal.ai and OpenRouter don't), or Chatterbox on Featherless.
   An evaluation component tries its own experts first; if they refuse mature text, its Mature Fallback (a database
   column) takes over.
@@ -166,8 +167,9 @@ def writer_models(c, reg: Registry, routing: Routing, genre: str | None = None, 
         stand_ins = [m for m in with_routes(line, reg) if m.provider in routing.general_providers]
         return tuned + [m for m in stand_ins if m.key not in {t.key for t in tuned}]   # the safety net stays
     models = with_routes(line, reg)
-    if mature:
-        models = [m for m in models if mature_ok(m, routing)] or mature_tier(reg, routing, genre, pen_name)
+    if mature:     # its mature experts, then its own Mature Fallback (the Author's dark lane), then the mature tier
+        own = [m for m in models + with_routes(reg.resolve_all(c.mature_fallback), reg) if mature_ok(m, routing)]
+        models = own or mature_tier(reg, routing, genre, pen_name)
         if not models:
             raise RoutingError(f"{c.name}: mature text needs a mature-tier model: none of its experts is one, and "
                                f"none is fitted to {genre or 'the book (give its subgenre)'}")
@@ -225,7 +227,7 @@ def choose_checker(judge, writer, reg: Registry, routing: Routing, mature: bool 
         return f"{m.name} is refusing" if m.ident in said_no else unusable(m, down, down_providers)
 
     if mature and all(why_not(m) for m in tried):
-        extra = [reg.resolve(judge.mature_fallback)] if judge.mature_fallback else []
+        extra = list(reg.resolve_all(judge.mature_fallback))
         for ref in (writer.comparable, writer.fallback):              # the writer's own pairing, never itself
             try:
                 m = reg.resolve(ref)

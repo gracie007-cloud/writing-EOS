@@ -50,8 +50,8 @@ class Component:
     candidates: dict | None = None
     category: str = "Building Blocks"     # the database's Category: Building Blocks, Prose Writing, Sales & Marketing
     judges: list | None = None            # an evaluation component: the components whose output it judges (P8)
-    mature_fallback: str | None = None    # an evaluation component: the model for mature text its experts refuse;
-                                          # None on an evaluation component means the Author has left it open
+    mature_fallback: str | None = None    # the models for mature text its experts refuse or may not write (a cell
+                                          # may list several); None on an evaluation component: left open
     modality: str | None = None           # a media component: what it makes (Image, Video, Speech, Music, Sound)
     gate_when_run: bool = False           # its gate applies only when the component was run (an optional tool)
 
@@ -106,8 +106,8 @@ def validate(raw: dict) -> Workflow:
         for n in c.needs:
             if n not in steps:
                 raise OrderError(f"{c.name} needs step {n}, which is not in the registry")
-        if c.mature_fallback and not c.judges:
-            raise OrderError(f"{c.name}: only an evaluation component has a Mature Fallback")
+        if c.mature_fallback and c.modality:
+            raise OrderError(f"{c.name}: a media component has no Mature Fallback (mature media is P10, D33)")
         for n in c.judges or []:
             if n not in steps or n == c.step:
                 raise OrderError(f"{c.name} judges step {n}, which is not another component in the registry")

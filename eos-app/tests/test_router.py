@@ -7,7 +7,7 @@ import pytest
 
 from eos_app.registry import Registry, RegistryError, candidate_name, least_gap, load_models
 from eos_app.router import (checker_models, RoutingError, choose_checker, choose_writer, experts, load_routing, route,
-                            same_model_report, writer_models)
+                            mature_ok, same_model_report, writer_models)
 from eos_app.workflow import load_components
 
 
@@ -105,7 +105,7 @@ def test_mature_text_both_experts_refused_goes_to_venice(W, R, RT):
 def test_prose_writers_use_genre_fine_tunes_and_mature_text_needs_one(W, R, RT):
     draft = W.by_step["32"]
     assert draft.writes_prose and not W.by_step["33"].writes_prose
-    assert choose_writer(draft, R, RT, genre="Epistolary Cookery").name == "Claude Fable 5.1"   # nothing fitted: stand-in
+    assert choose_writer(draft, R, RT, genre="Epistolary Cookery").name == "Claude Fable 5.2"   # nothing fitted: stand-in
     with pytest.raises(RoutingError, match="no mature-tier model is fitted to Epistolary Cookery"):
         writer_models(draft, R, RT, genre="Epistolary Cookery", mature=True)
     tuned = replace(model(R, "DavidAU/Qwen3.6-27B-F451-AND-TRI-Polar-Ultra-Pro-Writer-Uncensored-Heretic"),
@@ -124,7 +124,29 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert len(evaluators) == 21
     assert {c.step for c in evaluators if c.mature_fallback is None} == {"NEW-20", "NEW-25"}   # left open
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
-    assert all(c.mature_fallback is None for c in W.components if not c.is_evaluation)
+    # the Author's dark lanes (2026-12-05): Note Taker and the five brief writers carry a Mature Fallback too
+    assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {"1.1", "22.5", "27", "28",
+                                                                                           "29", "31"}
+    assert not any(c.mature_fallback for c in W.components if c.makes_media)
+
+
+def test_a_writing_component_takes_mature_text_to_its_dark_lane(W, R, RT):
+    # Restructured Note-Taker and Brief Generator (the Author, 2026-12-05). The lane's first model is a Hugging Face
+    # fine-tune base, which the mature tier never calls, so the next models in the cell take the passage.
+    notes = [m.name for m in writer_models(W.by_step["1.1"], R, RT, mature=True)]
+    assert notes == ["DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking",
+                     "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    plan = writer_models(W.by_step["27"], R, RT, mature=True)
+    assert [m.name for m in plan] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP",
+                                      "DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking"]
+    assert all(mature_ok(m, RT) for m in plan) and {m.provider for m in plan} == {"Featherless AI"}
+    assert choose_writer(W.by_step["27"], R, RT).name == "GPT-6.2 Sol"            # ordinary text: its own experts
+
+
+def test_note_taker_sync_follows_the_note_taker(W, R, RT):
+    sync = W.by_step["1.2"]
+    assert sync.name == "Note Taker Sync" and sync.needs == ["1.1"] and sync.flow_order is None
+    assert [m.name for m in writer_models(sync, R, RT)] == ["GPT-6.2 Sol", "Muse Ember", "Hy4 Flash", "GLM-5.4"]
 
 
 def test_editing_tools_run_on_their_own_experts_not_the_genre_fine_tunes(W, R, RT):
@@ -236,9 +258,10 @@ def test_a_tagged_fine_tune_leads_and_the_components_experts_stay_as_the_safety_
                     genres=("Epistolary Cookery",))
     others = [m for m in R.models if m.ident != tuned.ident]                 # the same model on no other route
     reg = Registry(R.version, [tuned] + others, {m.key: m for m in [tuned] + others}, [])
-    assert [m.name for m in writer_models(draft, reg, RT, genre="Epistolary Cookery")] == [tuned.name, "Claude Fable 5.1",
-                                                                                              "Kimi K3"]
-    assert choose_writer(draft, reg, RT, genre="Epistolary Cookery", down={tuned.key}).name == "Claude Fable 5.1"
+    assert [m.name for m in writer_models(draft, reg, RT, genre="Epistolary Cookery")] == [tuned.name, "Claude Fable 5.2",
+                                                                                              "Qwen4-Max", "MiniMax M4",
+                                                                                              "Qwen4 35B A3B"]
+    assert choose_writer(draft, reg, RT, genre="Epistolary Cookery", down={tuned.key}).name == "Claude Fable 5.2"
     assert writer_models(draft, reg, RT, genre="Epistolary Cookery", mature=True) == [tuned]   # never the stand-ins
 
 

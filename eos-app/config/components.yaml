@@ -4,7 +4,7 @@
 # comparable (Comparable Open-Weight) and fallback (Fallback Model). needs, code, judges, modality and
 # gate_when_run come from component_inputs.yaml. Built by `python -m eos_app.sync build <export.csv>`;
 # do not edit by hand.
-version: '2026-10-22'
+version: '2026-12-05'
 source: Notion database Narrative Components (5c6ac348379e4a3dadf8670b8869e6fa); the app follows its order (D18)
 phases:
   A: Intake
@@ -37,6 +37,22 @@ components:
   category: Building Blocks
   code:
   - word count estimate
+- step: '1.2'
+  name: Note Taker Sync
+  database_name: Narrative Note-Taker Sync
+  flow_order: null
+  phase: A
+  runs: cross_cutting
+  task_type: extraction
+  swarm: full
+  jev: advises
+  needs:
+  - '1.1'
+  category: Building Blocks
+  candidates:
+    primary: GPT-6.2 Sol
+    comparable: Muse Ember (high-volume)
+    fallback: Hy4 Flash, GLM-5.4
 - step: '0.5'
   name: Story Advisor
   database_name: Narrative Director (advisory)
@@ -91,8 +107,11 @@ components:
   needs: []
   category: Building Blocks
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2
+    comparable: Qwen4-Max
+    fallback: MiniMax M4, Qwen4 35B A3B (local, 1M ctx)
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: NEW-03
   name: Fact Base
   database_name: Pre-Draft Research / Fact Base
@@ -1325,8 +1344,11 @@ components:
   - '21.2'
   category: Building Blocks
   candidates:
-    primary: GPT-6.1 Sol
-    comparable: MiMo-V2.6-Pro (least-gap — not parity)
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship scenes)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, MiniMax M4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
 - step: '23'
   name: Plot Picks
   database_name: Plot Selector
@@ -1402,8 +1424,11 @@ components:
   - '23'
   category: Building Blocks
   candidates:
-    primary: GPT-6.1 Sol
-    comparable: MiMo-V2.6-Pro (least-gap — not parity)
+    primary: GPT-6.2 Sol
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GLM-5.4, Amazon Ergo
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
 - step: '29'
   name: Setting Notes
   database_name: Worldbuilding Scene Brief
@@ -1417,8 +1442,11 @@ components:
   - '25'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Neon
-    comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
+    primary: Gemini 4 Carbon (or Gemini 4 Neon for multi-book series)
+    comparable: Kimi K3.1 Pro
+    fallback: MiniMax M4, Hy4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
 - step: '27.5'
   name: Character State
   database_name: Character State Examiner (X1)
@@ -1448,8 +1476,11 @@ components:
   - '27.5'
   category: Building Blocks
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2
+    comparable: Qwen4-Max
+    fallback: MiniMax M4, Claude Opus 5.5
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
 - step: '30'
   name: Timeline Check
   database_name: Chronology Check
@@ -1486,8 +1517,11 @@ components:
   - '30'
   category: Building Blocks
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2
+    comparable: Qwen4-Max
+    fallback: MiMo-V2.6 Pro, MiniMax M4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
 - step: '32'
   name: First Draft
   database_name: First Draft
@@ -1504,8 +1538,9 @@ components:
   - auto-fail checks
   - craft measures
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2
+    comparable: Qwen4-Max
+    fallback: MiniMax M4, Qwen4 35B A3B (local)
 - step: '33'
   name: Continuity Check
   database_name: Chronology Check 2
