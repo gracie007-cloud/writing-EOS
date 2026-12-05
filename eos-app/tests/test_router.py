@@ -124,8 +124,8 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert len(evaluators) == 21
     assert {c.step for c in evaluators if c.mature_fallback is None} == {"NEW-20", "NEW-25"}   # left open
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
-    # the Author's dark lanes (2026-12-05): Note Taker and the five brief writers carry a Mature Fallback too
-    assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {"1.1", "22.5", "27", "28",
+    # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker and the five brief writers carry a Mature Fallback too
+    assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {"1", "1.1", "22.5", "27", "28",
                                                                                            "29", "31"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
@@ -141,6 +141,17 @@ def test_a_writing_component_takes_mature_text_to_its_dark_lane(W, R, RT):
                                       "DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking"]
     assert all(mature_ok(m, RT) for m in plan) and {m.provider for m in plan} == {"Featherless AI"}
     assert choose_writer(W.by_step["27"], R, RT).name == "GPT-6.2 Sol"            # ordinary text: its own experts
+
+
+def test_idea_intake_follows_the_braindump_engine(W, R, RT):
+    # Restructured Braindump Engine (the Author, 2026-12-05): Mode 1 is the line, Mode 4 the Mature Fallback
+    intake = W.by_step["1"]
+    assert [m.name for m in writer_models(intake, R, RT)] == ["Claude Fable 5.2", "Qwen4-Max", "MiniMax M4",
+                                                              "Qwen4 35B A3B"]
+    # the 40B and 42B in the dark lane are Hugging Face fine-tune bases, never called: Fable-Fusion takes it
+    dark = writer_models(intake, R, RT, mature=True)
+    assert [m.name for m in dark] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert all(mature_ok(m, RT) for m in dark)
 
 
 def test_note_taker_sync_follows_the_note_taker(W, R, RT):

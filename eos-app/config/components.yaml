@@ -93,8 +93,11 @@ components:
   needs: []
   category: Building Blocks
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2
+    comparable: Qwen4-Max
+    fallback: MiniMax M4, Qwen4 35B A3B (local, 1M ctx)
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3-42B-A3B-Stranger-Thoughts-Deep20x-Abliterated-Uncensored,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: '1.1'
   name: Note Taker
   database_name: Narrative Note-Taker

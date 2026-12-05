@@ -89,7 +89,7 @@ def test_seven_prompts_three_gate_stops_and_nothing_sent(run):
 def test_the_models_come_from_the_router_on_concentrate_with_verified_endpoints(run):
     _, s = run
     calls = {step: c for step, _, c in s["steps"]}
-    assert calls["1"] == [("writer", "Claude Fable 5.1", "concentrate"), ("cross-check", "Kimi K3", "concentrate")]
+    assert calls["1"] == [("writer", "Claude Fable 5.2", "concentrate"), ("cross-check", "Qwen4-Max", "concentrate")]
     # Target Audience: GLM 5.3 Flash's catalog Fallback, MiMo V2.6 Flash, gives the Full tier its cross-check
     assert calls["NEW-13"] == [("writer", "GLM 5.3 Flash", "concentrate"), ("cross-check", "MiMo V2.6 Flash", "concentrate")]
     ep = load_endpoints()
