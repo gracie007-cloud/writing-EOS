@@ -60,8 +60,9 @@ def test_a_change_in_the_database_is_listed_in_plain_words(current, inputs, rows
     row(rows, "5")["Swarm Tier"] = "Light"
     new = sync.build(rows, inputs, version=current["version"])
     assert sync.differences(current, new) == [
-        "Story Pitch (5): candidates {'primary': 'GPT-6.1 Sol', 'comparable': 'MiMo-V2.6-Pro (least-gap — not parity)'} "
-        "→ {'primary': 'Claude Fable 5.1', 'comparable': 'MiMo-V2.6-Pro (least-gap — not parity)'}",
+        "Story Pitch (5): candidates {'primary': 'GPT-6.2 Sol (or GPT-6.2 Astra for flagship queries)', "
+        "'comparable': 'DeepSeek V4 Pro 0813', 'fallback': 'GPT-6.1 Sol, GLM-5.4'} "
+        "→ {'primary': 'Claude Fable 5.1', 'comparable': 'DeepSeek V4 Pro 0813', 'fallback': 'GPT-6.1 Sol, GLM-5.4'}",
         "Story Pitch (5): swarm 'full' → 'light'"]
 
 

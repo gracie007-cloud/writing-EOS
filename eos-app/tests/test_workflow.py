@@ -127,7 +127,7 @@ def test_audience_pitch_and_tropes_are_separate_components_on_their_own_models(W
 
     assert {"5", "NEW-13", "19"} <= set(tropes.needs)       # after the Story Bible lock: characters and world complete
     assert aud.candidates == {"primary": "GLM 5.3 Flash", "comparable": None}       # the Author chose the open model
-    assert tropes.candidates["primary"] == "Claude Fable 5.1" and pitch.candidates["primary"] == "GPT-6.1 Sol"
+    assert tropes.candidates["primary"] == "Claude Fable 5.1" and pitch.candidates["primary"].startswith("GPT-6.2 Sol")
 
 
 def test_the_reader_contract_comes_right_after_the_pen_name_and_feeds_the_intake(W):
