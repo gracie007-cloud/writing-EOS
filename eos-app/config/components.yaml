@@ -130,8 +130,9 @@ components:
   needs: []
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Neon
-    comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
+    primary: Gemini 4 Carbon (or Gemini 4 Neon for 1M unified runs)
+    comparable: Kimi K3.1 Pro
+    fallback: MiniMax M4, Hy4
 - step: '2'
   name: Story Setup
   database_name: Narrative Builder + Manuscript Type

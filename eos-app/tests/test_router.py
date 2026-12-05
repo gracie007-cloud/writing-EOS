@@ -167,6 +167,14 @@ def test_brainstorm_follows_the_brainstorming_engine(W, R, RT):
     assert dark and all(mature_ok(m, RT) for m in dark)
 
 
+def test_fact_base_follows_the_research_intelligence_engine(W, R, RT):
+    # Restructured Narrative Research Intelligence Engine (the Author, 2026-12-05): the KNOW lead is the line;
+    # the live-web lane (Sonar Deep Research) is not routed: no web research in version 1 (D13)
+    fb = W.by_step["NEW-03"]
+    assert [m.name for m in writer_models(fb, R, RT)] == ["Gemini 4 Carbon", "Kimi K3.1 Pro", "MiniMax M4", "Hy4"]
+    assert fb.mature_fallback is None and "Sonar Deep Research" not in {m.name for _, m in experts(fb, R)}
+
+
 def test_note_taker_sync_follows_the_note_taker(W, R, RT):
     sync = W.by_step["1.2"]
     assert sync.name == "Note Taker Sync" and sync.needs == ["1.1"] and sync.flow_order is None
