@@ -47,7 +47,7 @@ Here is the 3-part analysis and Notion-ready CSV for all **12 newly released (Oc
 * **Manuscript Format:** Novel, Series, Trilogy, Essay, Biography, Book Proposal, Codex
 * **Pen Name:** Ch'an Lee, H.J. Hakimi, Marcel Moreau, MJ Montrose, Christine Leigh, Beatrix Holm, Amos Trevelyan
 ### 6. `Muse Ember` *(Released Nov 9, 2026)*
-* **Overview:** Meta's smallest, most cost-efficient multimodal model (`muse-ember-1.0`, **1M context**, **512K max output**, Text + Image + Audio/Video inputs) at **$0.10 / 0.004 cached). Distilled from Muse Wonder Full; matches `Claude Haiku 5.5` at ~1/3rd the cost and beats `GPT-6 Luna` across all reasoning settings.
+* **Overview:** Meta's smallest, most cost-efficient multimodal model (`muse-ember`, **1M context**, **512K max output**, Text + Image + Audio/Video inputs) at **$0.10 / 0.004 cached). Distilled from Muse Wonder Full; matches `Claude Haiku 5.5` at ~1/3rd the cost and beats `GPT-6 Luna` across all reasoning settings.
 * **Suitability:** High-volume execution layer ("Muse Wonder plans, Muse Ember handles the volume")—ideal for long-document parsing, story-bible extraction, chapter books, cozy/slice-of-life drafting, and graphic-novel script formatting.
 * **Genre Category:** Category E; Category F; Category C; Category H
 * **Manuscript Format:** Short Story, Chapter Book, Codex, Comic Book, Graphic Novel, Book Proposal, Unfinished Manuscript
