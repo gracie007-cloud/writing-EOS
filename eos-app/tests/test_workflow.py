@@ -27,10 +27,10 @@ def raw():
 
 # ---------- the registry ----------
 
-def test_all_124_components_load(W):
-    assert len(W.components) == 124
-    assert len({c.step for c in W.components}) == 124
-    assert len({c.name for c in W.components}) == 124
+def test_all_125_components_load(W):
+    assert len(W.components) == 125
+    assert len({c.step for c in W.components}) == 125
+    assert len({c.name for c in W.components}) == 125
 
 
 def test_flow_order_is_1_to_122_and_word_count_has_none(W):

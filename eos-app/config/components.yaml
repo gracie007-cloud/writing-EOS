@@ -53,6 +53,21 @@ components:
     primary: GPT-6.2 Sol
     comparable: Muse Ember (high-volume)
     fallback: Hy4 Flash, GLM-5.4
+- step: NEW-03.1
+  name: Web Research
+  database_name: Live Web Discovery & Citation Verification
+  flow_order: null
+  phase: A
+  runs: cross_cutting
+  task_type: extraction
+  swarm: full
+  jev: advises
+  needs: []
+  category: Building Blocks
+  candidates:
+    primary: Sonar Deep Research
+    comparable: Gemini 4 Carbon (with live Search)
+    fallback: Kimi K3.1 Pro
 - step: '0.5'
   name: Story Advisor
   database_name: Narrative Director (advisory)

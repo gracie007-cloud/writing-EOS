@@ -80,8 +80,8 @@ elements:
 
   - id: research
     title: Research and References
-    holds: [notes from the Author's own sources, the influences behind the book (the Author's eyes only)]
-    filled_by: ["NEW-03", "18.6"]         # Fact Base (the Author's sources only, D13), Reference Check
+    holds: [notes from the Author's own sources and from cited web research, the influences behind the book (the Author's eyes only)]
+    filled_by: ["NEW-03", "NEW-03.1", "18.6"]   # Fact Base, Web Research (live web, D39), Reference Check
     sources: [{pool: story_pitches, fields: [scholarship_anchor]}, {pool: pen_names, fields: [literary_style, cinematic_style]}]
     registers: []
 

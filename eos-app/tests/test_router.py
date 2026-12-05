@@ -168,11 +168,22 @@ def test_brainstorm_follows_the_brainstorming_engine(W, R, RT):
 
 
 def test_fact_base_follows_the_research_intelligence_engine(W, R, RT):
-    # Restructured Narrative Research Intelligence Engine (the Author, 2026-12-05): the KNOW lead is the line;
-    # the live-web lane (Sonar Deep Research) is not routed: no web research in version 1 (D13)
+    # Restructured Narrative Research Intelligence Engine (the Author, 2026-12-05): the KNOW lead is the line
     fb = W.by_step["NEW-03"]
     assert [m.name for m in writer_models(fb, R, RT)] == ["Gemini 4 Carbon", "Kimi K3.1 Pro", "MiniMax M4", "Hy4"]
-    assert fb.mature_fallback is None and "Sonar Deep Research" not in {m.name for _, m in experts(fb, R)}
+    assert fb.mature_fallback is None
+
+
+def test_web_research_is_live_web_discovery_on_its_own(W, R, RT):
+    # the Author lifted D13's no-web rule for research (2026-12-05, D39): Layer 2 is a component of its own
+    web = W.by_step["NEW-03.1"]
+    assert web.name == "Web Research" and web.runs == "cross_cutting" and web.flow_order is None and web.needs == []
+    line = writer_models(web, R, RT)
+    assert [(m.name, m.provider) for m in line] == [("Sonar Deep Research", "OpenRouter"),
+                                                    ("Gemini 4 Carbon", "Concentrate AI"),
+                                                    ("Kimi K3.1 Pro", "Concentrate AI")]
+    # the search runs at the provider: the app's outbound calls stay on its model providers (§6.9)
+    assert {m.provider for m in line} <= set(RT.general_providers)
 
 
 def test_note_taker_sync_follows_the_note_taker(W, R, RT):
