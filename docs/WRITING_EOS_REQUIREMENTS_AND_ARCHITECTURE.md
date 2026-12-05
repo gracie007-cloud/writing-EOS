@@ -1055,7 +1055,7 @@ These are the candidates the bake-off harness tests against each other for a tas
 | Extraction | claude_fable_51 · gpt_sol · gemini4 · qwen_38_max · glm_53 · kimi_k3 · deepseek_v4_pro |
 | Synthesis | claude_fable_51 · gpt_sol · gemini4 · qwen_38_max |
 | Prose | claude_fable_51 · gpt_sol · gemini4 · qwen_38_max · glm_53 |
-| Verdict | gemini4 · kimi_k3 · glm_53 · deepseek_v4_pro · gpt_sol |
+| Verdict | kimi_k3 · glm_53 · deepseek_v4_pro · gpt_sol |
 | Mature prose | Not set in the harness yet. The app's mature tier is P10 and D33: uncensored models on Featherless AI and OpenRouter, fitted by pen name and subgenre. |
 
 Every OpenRouter model ID in the harness's `config/models.yaml` was confirmed against OpenRouter's model list on 2026-10-18, with live prices: `anthropic/claude-fable-5.1`, `openai/gpt-5.6-sol`, `qwen/qwen3.8-max-0902`, `z-ai/glm-5.3`, `deepseek/deepseek-v4-pro` and `moonshotai/kimi-k3`, plus the D8 additions `openai/gpt-5.6-luna`, `anthropic/claude-opus-5` and `openai/gpt-6.1-sol`. The harness still calls OpenRouter only.
