@@ -10004,6 +10004,35 @@ models:
   served_context: null
   register_id: ''
   same_as: ''
+- key: hugging-face-amazon-fmr-ergo
+  name: Amazon Ergo
+  provider: Hugging Face
+  model_id: Amazon-FMR/Ergo
+  frontier: true
+  open_weights: true
+  uncensored: false
+  can_run_locally: false
+  comparable: Kimi K3.1 Pro Highspeed
+  fallback: DeepSeek V4 Pro 0813
+  modality: ''
+  genres:
+  - Hard Science Fiction
+  - Cyberpunk
+  - Techno-Thriller
+  - Lit RPG/Gamelit
+  - Corporate Science Fiction
+  - Conspiracy Thriller
+  - Heist Fiction
+  - Expository
+  - Self-Help
+  genre_categories:
+  - D
+  - F
+  - H
+  fine_tune_base: false
+  served_context: null
+  register_id: ''
+  same_as: ''
 - key: featherless-ai-davidau-llama-3-3-8b-thinking-gemini-flash-11000x-128k
   name: DavidAU/Llama-3.3-8B-Thinking-Gemini-Flash-11000x-128k
   provider: Featherless AI
@@ -10106,6 +10135,188 @@ models:
   genre_categories:
   - D
   - F
+  fine_tune_base: false
+  served_context: null
+  register_id: ''
+  same_as: ''
+- key: openrouter-z-ai-glm-5-3-flashx-legal
+  name: GLM-5.3-FlashX-Legal
+  provider: OpenRouter
+  model_id: z-ai/glm-5.3-flashx-legal
+  frontier: false
+  open_weights: false
+  uncensored: false
+  can_run_locally: false
+  comparable: Claude Sonnet 5.5
+  fallback: Mistral Large 4
+  modality: ''
+  genres:
+  - Legal Thriller
+  - Courtroom Drama
+  - Legal Drama
+  - Historical Legal Drama
+  - Legal Social Commentary
+  - Financial Thriller
+  - Corporate Science Fiction
+  - Conspiracy Fiction
+  - Documentary Theatre
+  - Argumentative
+  genre_categories:
+  - F
+  - B
+  - H
+  fine_tune_base: false
+  served_context: null
+  register_id: ''
+  same_as: ''
+- key: openrouter-tencent-hy4
+  name: Hy4
+  provider: OpenRouter
+  model_id: tencent/Hy4
+  frontier: true
+  open_weights: true
+  uncensored: false
+  can_run_locally: false
+  comparable: MiniMax M4
+  fallback: Hy4 Flash
+  modality: ''
+  genres:
+  - Financial Thriller
+  - Corporate Science Fiction
+  - East Asian Historical Fiction
+  - Wuxia Fantasy
+  - Xianxia Fantasy
+  - Historical Epic Drama
+  - Hard Science Fiction
+  - Conspiracy Thriller
+  - Expository
+  - Historical Biography
+  genre_categories:
+  - F
+  - G
+  - D
+  - H
+  fine_tune_base: false
+  served_context: null
+  register_id: ''
+  same_as: ''
+- key: openrouter-tencent-hy4-flash
+  name: Hy4 Flash
+  provider: OpenRouter
+  model_id: tencent/Hy4-flash
+  frontier: true
+  open_weights: true
+  uncensored: false
+  can_run_locally: true
+  comparable: Muse Ember
+  fallback: DeepSeek V4.1 Flash 1017
+  modality: ''
+  genres:
+  - Contemporary Fiction
+  - Cozy Mystery
+  - East Asian Historical Fiction
+  - Wuxia Fantasy
+  - Mystery Thriller
+  - Expository
+  - Guidebook
+  - Self-Help
+  - Slice-of-Life Fiction
+  genre_categories:
+  - E
+  - H
+  - F
+  - G
+  fine_tune_base: false
+  served_context: null
+  register_id: ''
+  same_as: ''
+- key: openrouter-minimax-minimax-m3-1-flash
+  name: MiniMax M3.1 Flash
+  provider: OpenRouter
+  model_id: minimax/minimax-m3.1-flash
+  frontier: true
+  open_weights: true
+  uncensored: false
+  can_run_locally: false
+  comparable: DeepSeek V4.1 Flash 1017
+  fallback: MiniMax-M3
+  modality: ''
+  genres:
+  - Cyberpunk
+  - Techno-Thriller
+  - Hard Science Fiction
+  - Wuxia Fantasy
+  - Mystery Thriller
+  - Graphic Novel Scripting
+  - Contemporary Fiction
+  genre_categories:
+  - D
+  - F
+  - C
+  - G
+  fine_tune_base: false
+  served_context: null
+  register_id: ''
+  same_as: ''
+- key: openrouter-minimax-minimax-m4
+  name: MiniMax M4
+  provider: OpenRouter
+  model_id: minimax/minimax-m4
+  frontier: true
+  open_weights: true
+  uncensored: false
+  can_run_locally: false
+  comparable: Kimi K3.1 Pro
+  fallback: Hy4
+  modality: ''
+  genres:
+  - Financial Thriller
+  - Corporate Science Fiction
+  - Hard Science Fiction
+  - Space Opera
+  - Wuxia Fantasy
+  - Xianxia Fantasy
+  - East Asian Historical Fiction
+  - Multi-generational Saga
+  - Conspiracy Thriller
+  - Expository
+  - Historical Biography
+  genre_categories:
+  - F
+  - D
+  - G
+  - H
+  fine_tune_base: false
+  served_context: null
+  register_id: ''
+  same_as: ''
+- key: openrouter-qwen-qwen4-35b-a3b
+  name: Qwen4 35B A3B
+  provider: OpenRouter
+  model_id: qwen/qwen4-35b-a3b
+  frontier: true
+  open_weights: true
+  uncensored: false
+  can_run_locally: true
+  comparable: Gemma 4 26B-A4B
+  fallback: Hy4 Flash
+  modality: ''
+  genres:
+  - General Literary Fiction
+  - Speculative Fiction
+  - Dystopian Fiction
+  - Alternate History
+  - Wuxia Fantasy
+  - Literary Mystery
+  - Cozy Fiction
+  - Slice-of-Life Fiction
+  - Graphic Novel Scripting
+  - Expository
+  genre_categories:
+  - B
+  - D
+  - G
+  - E
   fine_tune_base: false
   served_context: null
   register_id: ''
@@ -10399,6 +10610,102 @@ models:
   served_context: null
   register_id: ''
   same_as: ''
+- key: openrouter-glm-5-4
+  name: GLM-5.4
+  provider: OpenRouter
+  model_id: glm-5.4
+  frontier: true
+  open_weights: false
+  uncensored: false
+  can_run_locally: false
+  comparable: MiniMax M4
+  fallback: GLM-5.3
+  modality: ''
+  genres:
+  - Hard Science Fiction
+  - Space Opera
+  - Cyberpunk
+  - Lit RPG/Gamelit
+  - Wuxia Fantasy
+  - Xianxia Fantasy
+  - Historical Epic Drama
+  - Philosophical Fiction
+  - Speculative Fiction
+  - Critical Essay
+  - Historical Biography
+  genre_categories:
+  - D
+  - G
+  - B
+  - H
+  fine_tune_base: false
+  served_context: null
+  register_id: ''
+  same_as: ''
+- key: concentrate-ai-gpt-6-2-astra
+  name: GPT-6.2 Astra
+  provider: Concentrate AI
+  model_id: gpt-6.2-astra
+  frontier: true
+  open_weights: false
+  uncensored: false
+  can_run_locally: false
+  comparable: Claude Fable 5.2
+  fallback: GPT-6.2 Sol
+  modality: ''
+  genres:
+  - General Literary Fiction
+  - Literary Realism
+  - Philosophical Fiction
+  - Hard Science Fiction
+  - Alternate History
+  - Historical Epic Drama
+  - Literary Mystery
+  - Literary Thriller
+  - Critical Essay
+  - Historical Biography
+  - Memoir
+  genre_categories:
+  - B
+  - D
+  - G
+  - H
+  fine_tune_base: false
+  served_context: null
+  register_id: ''
+  same_as: ''
+- key: concentrate-ai-gpt-6-2-sol
+  name: GPT-6.2 Sol
+  provider: Concentrate AI
+  model_id: gpt-6.2-sol
+  frontier: true
+  open_weights: false
+  uncensored: false
+  can_run_locally: false
+  comparable: MiniMax M4
+  fallback: GPT-6.1 Sol
+  modality: ''
+  genres:
+  - General Literary Fiction
+  - Hard Science Fiction
+  - Techno-Thriller
+  - Legal Thriller
+  - Conspiracy Fiction
+  - Mystery Thriller
+  - Contemporary Fiction
+  - Multi-generational Saga
+  - Essay
+  - Historical Biography
+  - Self-Help
+  genre_categories:
+  - B
+  - D
+  - F
+  - H
+  fine_tune_base: false
+  served_context: null
+  register_id: ''
+  same_as: ''
 - key: concentrate-ai-kimi-k3-1-pro
   name: Kimi K3.1 Pro
   provider: Concentrate AI
@@ -10450,6 +10757,37 @@ models:
   - F
   - D
   - G
+  fine_tune_base: false
+  served_context: null
+  register_id: ''
+  same_as: ''
+- key: concentrate-ai-meta-muse-ember-1-0
+  name: Muse Ember
+  provider: Concentrate AI
+  model_id: meta/muse-ember-1.0
+  frontier: true
+  open_weights: false
+  uncensored: false
+  can_run_locally: false
+  comparable: Claude Haiku 5.5
+  fallback: GPT-6 Luna
+  modality: ''
+  genres:
+  - Cozy Mystery
+  - Slice-of-Life Fiction
+  - Middle Grade
+  - Chapter Books
+  - Police Procedural
+  - Contemporary Fiction
+  - Graphic Novel Scripting
+  - Guidebook
+  - Expository
+  - Self-Help
+  genre_categories:
+  - E
+  - F
+  - C
+  - H
   fine_tune_base: false
   served_context: null
   register_id: ''
@@ -10520,6 +10858,38 @@ models:
   - C
   - D
   - E
+  fine_tune_base: false
+  served_context: null
+  register_id: ''
+  same_as: ''
+- key: concentrate-ai-qwen4-max
+  name: Qwen4-Max
+  provider: Concentrate AI
+  model_id: qwen4-max
+  frontier: true
+  open_weights: false
+  uncensored: false
+  can_run_locally: false
+  comparable: MiniMax M4
+  fallback: Qwen4 35B A3B
+  modality: ''
+  genres:
+  - General Literary Fiction
+  - Historical Epic Drama
+  - East Asian Historical Fiction
+  - Wuxia Fantasy
+  - Xianxia Fantasy
+  - Legal Thriller
+  - Financial Thriller
+  - Medical Thriller
+  - Hard Science Fiction
+  - Critical Essay
+  - Historical Biography
+  genre_categories:
+  - B
+  - G
+  - F
+  - H
   fine_tune_base: false
   served_context: null
   register_id: ''

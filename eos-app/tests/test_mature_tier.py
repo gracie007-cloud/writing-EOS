@@ -162,7 +162,7 @@ def test_readiness_sizes_the_mature_tier(W, R, RT):
 def test_the_open_weight_catalog_adds_routes_and_ids_but_not_the_uncensored_mark(R):
     with open(OPEN, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == 68
+    assert len(rows) == 75
     cydonia = named(R, "TheDrummer:Cydonia-24b-v4.1", "Featherless AI")
     assert cydonia.model_id == "TheDrummer/Cydonia-24B-v4.1" and not cydonia.fine_tune_base
     assert named(R, "Chatterbox", "Featherless AI").model_id == "ResembleAI/chatterbox"   # an empty ID filled
@@ -174,7 +174,7 @@ def test_the_open_weight_catalog_adds_routes_and_ids_but_not_the_uncensored_mark
 def test_the_proprietary_catalog_adds_concentrate_routes_and_its_media_models(R):
     with open(PROPRIETARY, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
-    assert len(rows) == 64                                       # + Nemotron (2026-11-25), ElevenLabs SFX v3 (2026-11-27)
+    assert len(rows) == 69                                       # + Nemotron (2026-11-25), ElevenLabs SFX v3 (2026-11-27)
     for name in ("Claude Fable 5", "Claude Fable 5.2", "Gemini 4 Neon", "Kimi K3.1 Pro", "Qwen3.8 Omni Flash"):
         m = named(R, name, "Concentrate AI")
         assert m.frontier and not m.uncensored and m.genres

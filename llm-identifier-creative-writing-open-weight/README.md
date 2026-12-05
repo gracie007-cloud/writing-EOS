@@ -1,10 +1,10 @@
 # LLM Identifier for Creative Writing (Open-Weight & Fine-Tuned Models)
 
-A structured, Notion-ready catalog of **68 unique open-weight base and fine-tuned models** evaluated for creative writing across manuscript formats, modalities, pen names, genre categories, and subgenres. Designed to populate the Notion database **"LLM Identifier for Creative Writing: Open-Weight & Fine-Tuned Models."** (The separate *Base Models for Fine-Tuning* database holds the fine-tune bases, such as W69.)
+A structured, Notion-ready catalog of **75 unique open-weight base and fine-tuned models** evaluated for creative writing across manuscript formats, modalities, pen names, genre categories, and subgenres. Designed to populate the Notion database **"LLM Identifier for Creative Writing: Open-Weight & Fine-Tuned Models."** (The separate *Base Models for Fine-Tuning* database holds the fine-tune bases, such as W69.)
 
 ## Dataset Overview
 
-* **Total Unique Models:** 68 (deduplicated from 88 raw rows; 19 duplicate rows and 1 blank trailing row removed)
+* **Total Unique Models:** 75 (68 deduplicated from 88 raw rows, 19 duplicate rows and 1 blank trailing row removed; seven Oct–Dec 2026 models added 2026-12-05)
 * **Composition:**
   * **43 Fine-Tuned Models:** 23 pre-mapped (typos fixed and standardized) + 20 researched from Hugging Face model cards and community discussions
   * **25 Open-Weight Base/Foundation Models:** 1 pre-mapped (`Command A`) + 24 mapped across text, vision, omni-modal, audio (TTS), and image-generation workflows
@@ -74,8 +74,8 @@ The registry build (`python -m eos_app.registry … --open <this file>`, see `eo
 | :--- | :--- | :--- |
 | Featherless AI | 25 | Called. A route the roster lacked is added (e.g. Cydonia 24B, Crimson Cafe 12B, Tiefighter 13B, Hathor 8B on Featherless). |
 | Concentrate AI | 13 | Already in the roster; genre tags added. |
-| OpenRouter | 8 | Already in the roster; genre tags added. |
-| Hugging Face | 20 | **Fine-tune bases**: "Via Inference Providers" is unticked, so they are recorded and never called. |
+| OpenRouter | 14 | 8 already in the roster; genre tags added. Six Oct–Dec 2026 models were added 2026-12-05: MiniMax M4, MiniMax M3.1 Flash, Hy4, Hy4 Flash, Qwen4 35B A3B and GLM-5.3-FlashX-Legal. |
+| Hugging Face | 21 | 20 **fine-tune bases**: "Via Inference Providers" is unticked, so they are recorded and never called. Amazon Ergo (`Amazon-FMR/Ergo`, added 2026-12-05) has it ticked, so it is called through Hugging Face's inference providers. |
 | Unsloth Desktop | 1 | Local; not used while local work waits. |
 | Comfy Cloud | 1 | Z-Image Turbo. Not added: its "Provider Model ID" reads like a workflow name, and the roster already lists Z-Image Turbo without an ID. Confirm the ID in the roster. |
 
