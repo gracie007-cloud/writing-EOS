@@ -68,6 +68,22 @@ components:
     primary: Sonar Deep Research
     comparable: Gemini 4 Carbon (with live Search)
     fallback: Kimi K3.1 Pro
+- step: '5.1'
+  name: Comp Check
+  database_name: Live Market Comp Verification
+  flow_order: null
+  phase: B
+  runs: on_demand
+  task_type: extraction
+  swarm: full
+  jev: advises
+  needs:
+  - '5'
+  category: Building Blocks
+  candidates:
+    primary: Sonar Deep Research
+    comparable: Gemini 4 Carbon (with live Search)
+    fallback: Kimi K3.1 Pro
 - step: '0.5'
   name: Story Advisor
   database_name: Narrative Director (advisory)

@@ -70,4 +70,7 @@ component_settings:
     gemini-4-carbon:
       endpoint: concentrate_responses
       tools: [{type: web_search, engine: {type: native}}]
-
+  '5.1':      # Comp Check (D41): the same live search as Web Research, for the Story Pitch Generator's comp lane
+    gemini-4-carbon:
+      endpoint: concentrate_responses
+      tools: [{type: web_search, engine: {type: native}}]

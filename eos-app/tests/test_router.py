@@ -182,6 +182,16 @@ def test_story_pitch_follows_the_story_pitch_generator(W, R, RT):
     assert all(mature_ok(m, RT) for m in dark)
 
 
+def test_comp_check_verifies_the_pitch_comps_live(W, R, RT):
+    # the Author switched on the Story Pitch Generator's live comp lane (2026-12-05, D41): its own component, on demand
+    cc = W.by_step["5.1"]
+    assert cc.name == "Comp Check" and cc.runs == "on_demand" and cc.flow_order is None and cc.needs == ["5"]
+    assert [(m.name, m.provider) for m in writer_models(cc, R, RT)] == [("Sonar Deep Research", "OpenRouter"),
+                                                                       ("Gemini 4 Carbon", "Concentrate AI"),
+                                                                       ("Kimi K3.1 Pro", "Concentrate AI")]
+    assert cc.mature_fallback is None
+
+
 def test_fact_base_follows_the_research_intelligence_engine(W, R, RT):
     # Restructured Narrative Research Intelligence Engine (the Author, 2026-12-05): the KNOW lead is the line
     fb = W.by_step["NEW-03"]
