@@ -33,9 +33,9 @@ def model(R, name):
 def test_the_registry_holds_every_roster_model_with_a_provider(R):
     # the roster, with the models the three Notion catalogs and the register add (D33)
     # the live roster of 2026-11-25 (418 rows); ElevenLabs is not in it, but the proprietary catalog adds SFX v3
-    # 2026-12-05: twelve models of Oct-Dec 2026 from the catalogs (Concentrate AI 4, OpenRouter 7, Hugging Face 1)
-    assert Counter(m.provider for m in R.models) == {"Hugging Face": 253, "Featherless AI": 85, "Concentrate AI": 54,
-                                                      "OpenRouter": 30, "Unsloth Desktop": 8, "Comfy Cloud": 15,
+    # 2026-12-05: twelve models of Oct-Dec 2026 from the catalogs, nine on Concentrate AI and three on OpenRouter
+    assert Counter(m.provider for m in R.models) == {"Hugging Face": 252, "Featherless AI": 85, "Concentrate AI": 59,
+                                                      "OpenRouter": 26, "Unsloth Desktop": 8, "Comfy Cloud": 15,
                                                       "ElevenLabs": 1}        # SFX v3, from the proprietary catalog (2026-11-27)
     assert {m.modality for m in R.models} == {"", "Image", "Video", "Speech", "Music", "Sound"}
     assert len({m.key for m in R.models}) == len(R.models)
@@ -284,3 +284,21 @@ def test_the_last_four_writers_have_checkers(W):
     rewritten); Narration Check, on audio-reading models, judges the music and the sound effects."""
     assert {"38.3", "NEW-05b"} <= set(W.by_name["Voice and Style Check"].judges)
     assert {"NEW-24", "NEW-27", "NEW-28"} <= set(W.by_name["Narration Check"].judges)
+
+
+
+NEW_MODELS = {   # the Author's assignment of 2026-12-05; IDs read from concentrate.ai/models and OpenRouter's list
+    "MiniMax M4": ("Concentrate AI", "minimax-m4"), "GLM-5.4": ("Concentrate AI", "glm-5.4"),
+    "GPT-6.2 Sol": ("Concentrate AI", "gpt-6.2-sol"), "GPT-6.2 Astra": ("Concentrate AI", "gpt-6.2-astra"),
+    "Qwen4-Max": ("Concentrate AI", "qwen4-max"), "Muse Ember": ("Concentrate AI", "muse-ember"),
+    "Hy4": ("Concentrate AI", "hy4"), "GLM-5.3-FlashX-Legal": ("Concentrate AI", "glm-5.3-flashx-legal"),
+    "MiniMax M3.1 Flash": ("Concentrate AI", "minimax-m3-1-flash"),
+    "Amazon Ergo": ("OpenRouter", "amazon/ergo-1.0"), "Qwen4 35B A3B": ("OpenRouter", "qwen/qwen4-35b-a3b"),
+    "Hy4 Flash": ("OpenRouter", "tencent/hy4-flash")}
+
+
+def test_the_oct_dec_2026_models_are_served_where_the_author_assigned_them(R, RT):
+    for name, (provider, model_id) in NEW_MODELS.items():
+        rows = [m for m in R.models if m.name == name]
+        assert [(m.provider, m.model_id) for m in rows] == [(provider, model_id)], name
+        assert route(rows[0], RT) == ("concentrate" if provider == "Concentrate AI" else "openrouter")

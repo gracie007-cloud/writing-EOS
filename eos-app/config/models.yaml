@@ -9978,10 +9978,10 @@ models:
   served_context: null
   register_id: ''
   same_as: ''
-- key: hugging-face-amazon-fmr-ergo
+- key: openrouter-amazon-ergo-1-0
   name: Amazon Ergo
-  provider: Hugging Face
-  model_id: Amazon-FMR/Ergo
+  provider: OpenRouter
+  model_id: amazon/ergo-1.0
   frontier: true
   open_weights: true
   uncensored: false
@@ -10113,10 +10113,10 @@ models:
   served_context: null
   register_id: ''
   same_as: ''
-- key: openrouter-z-ai-glm-5-3-flashx-legal
+- key: concentrate-ai-glm-5-3-flashx-legal
   name: GLM-5.3-FlashX-Legal
-  provider: OpenRouter
-  model_id: z-ai/glm-5.3-flashx-legal
+  provider: Concentrate AI
+  model_id: glm-5.3-flashx-legal
   frontier: false
   open_weights: false
   uncensored: false
@@ -10143,10 +10143,10 @@ models:
   served_context: null
   register_id: ''
   same_as: ''
-- key: openrouter-tencent-hy4
+- key: concentrate-ai-hy4
   name: Hy4
-  provider: OpenRouter
-  model_id: tencent/Hy4
+  provider: Concentrate AI
+  model_id: hy4
   frontier: true
   open_weights: true
   uncensored: false
@@ -10177,7 +10177,7 @@ models:
 - key: openrouter-tencent-hy4-flash
   name: Hy4 Flash
   provider: OpenRouter
-  model_id: tencent/Hy4-flash
+  model_id: tencent/hy4-flash
   frontier: true
   open_weights: true
   uncensored: false
@@ -10204,10 +10204,10 @@ models:
   served_context: null
   register_id: ''
   same_as: ''
-- key: openrouter-minimax-minimax-m3-1-flash
+- key: concentrate-ai-minimax-m3-1-flash
   name: MiniMax M3.1 Flash
-  provider: OpenRouter
-  model_id: minimax/minimax-m3.1-flash
+  provider: Concentrate AI
+  model_id: minimax-m3-1-flash
   frontier: true
   open_weights: true
   uncensored: false
@@ -10232,10 +10232,10 @@ models:
   served_context: null
   register_id: ''
   same_as: ''
-- key: openrouter-minimax-minimax-m4
+- key: concentrate-ai-minimax-m4
   name: MiniMax M4
-  provider: OpenRouter
-  model_id: minimax/minimax-m4
+  provider: Concentrate AI
+  model_id: minimax-m4
   frontier: true
   open_weights: true
   uncensored: false
@@ -10584,9 +10584,9 @@ models:
   served_context: null
   register_id: ''
   same_as: ''
-- key: openrouter-glm-5-4
+- key: concentrate-ai-glm-5-4
   name: GLM-5.4
-  provider: OpenRouter
+  provider: Concentrate AI
   model_id: glm-5.4
   frontier: true
   open_weights: false
@@ -10735,10 +10735,10 @@ models:
   served_context: null
   register_id: ''
   same_as: ''
-- key: concentrate-ai-meta-muse-ember-1-0
+- key: concentrate-ai-muse-ember
   name: Muse Ember
   provider: Concentrate AI
-  model_id: meta/muse-ember-1.0
+  model_id: muse-ember
   frontier: true
   open_weights: false
   uncensored: false

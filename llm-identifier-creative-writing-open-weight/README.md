@@ -73,9 +73,9 @@ The registry build (`python -m eos_app.registry … --open <this file>`, see `eo
 | Provider | Rows | In the app |
 | :--- | :--- | :--- |
 | Featherless AI | 25 | Called. A route the roster lacked is added (e.g. Cydonia 24B, Crimson Cafe 12B, Tiefighter 13B, Hathor 8B on Featherless). |
-| Concentrate AI | 13 | Already in the roster; genre tags added. |
-| OpenRouter | 14 | 8 already in the roster; genre tags added. Six Oct–Dec 2026 models were added 2026-12-05: MiniMax M4, MiniMax M3.1 Flash, Hy4, Hy4 Flash, Qwen4 35B A3B and GLM-5.3-FlashX-Legal. |
-| Hugging Face | 21 | 20 **fine-tune bases**: "Via Inference Providers" is unticked, so they are recorded and never called. Amazon Ergo (`Amazon-FMR/Ergo`, added 2026-12-05) has it ticked, so it is called through Hugging Face's inference providers. |
+| Concentrate AI | 17 | 13 already in the roster; genre tags added. Four Oct–Dec 2026 models were added 2026-12-05 and assigned to Concentrate AI by the Author: MiniMax M4 (`minimax-m4`), MiniMax M3.1 Flash (`minimax-m3-1-flash`), Hy4 (`hy4`) and GLM-5.3-FlashX-Legal (`glm-5.3-flashx-legal`). The IDs were read from concentrate.ai/models on 2026-12-05. |
+| OpenRouter | 11 | 8 already in the roster; genre tags added. Three Oct–Dec 2026 models were added 2026-12-05 and assigned to OpenRouter by the Author: Amazon Ergo (`amazon/ergo-1.0`), Qwen4 35B A3B (`qwen/qwen4-35b-a3b`) and Hy4 Flash (`tencent/hy4-flash`). The IDs were read from OpenRouter's model list on 2026-12-05. |
+| Hugging Face | 20 | **Fine-tune bases**: "Via Inference Providers" is unticked, so they are recorded and never called. |
 | Unsloth Desktop | 1 | Local; not used while local work waits. |
 | Comfy Cloud | 1 | Z-Image Turbo. Not added: its "Provider Model ID" reads like a workflow name, and the roster already lists Z-Image Turbo without an ID. Confirm the ID in the roster. |
 
