@@ -140,7 +140,8 @@ def dry_run(project, *, library_root, author: dict, author_paths=(), assumed: di
         planned = []
         for role, m, slot in calls:
             r = route(m, routing)
-            req = build_request(endpoints.get(r), r, m.model_id, built.text, agent.temperature, agent.max_tokens)
+            req = build_request(endpoints.get(r), r, m.model_id, built.text, agent.temperature, agent.max_tokens,
+                                step=c.step)
             cost = _cost(m, prices, worst, agent.max_tokens)
             rec = {"time": now.isoformat(), "mode": "dry_run", "status": "not sent", "step": c.step,
                    "component": c.name, "agent": agent.id, "call": role, "model": m.name, "model_key": m.key,

@@ -120,6 +120,23 @@ def test_gemini_4_neon_thinks_at_medium():
     assert "reasoning_effort" not in build_request(ep, "concentrate", "gemini-4-carbon", "hi", 0.2, 10)["body"]
 
 
+def test_web_research_turns_on_geminis_own_live_search():
+    """D39: Web Research's Gemini 4 Carbon call goes to Concentrate AI's Responses API with the web_search tool,
+    Google's own search. Fact Base's Gemini call, and every other component's, stays plain chat completions."""
+    ep = load_endpoints()["concentrate"]
+    web = build_request(ep, "concentrate", "gemini-4-carbon", "hi", 0.2, 10, step="NEW-03.1")
+    assert web["url"] == "https://api.concentrate.ai/v1/responses" and web["problem"] is None
+    assert web["body"] == {"model": "gemini-4-carbon", "input": [{"role": "user", "content": "hi"}],
+                           "temperature": 0.2, "max_output_tokens": 10,
+                           "tools": [{"type": "web_search", "engine": {"type": "native"}}]}
+    assert web["headers"]["Authorization"] == "Bearer ${CONCENTRATE_API_KEY}"
+    for step in ("NEW-03", None):
+        plain = build_request(ep, "concentrate", "gemini-4-carbon", "hi", 0.2, 10, step=step)
+        assert plain["url"].endswith("/chat/completions") and "tools" not in plain["body"]
+    kimi = build_request(ep, "concentrate", "kimi-k3-1-pro", "hi", 0.2, 10, step="NEW-03.1")
+    assert "tools" not in kimi["body"]                       # only Gemini was asked to search
+
+
 def test_the_library_slice_is_chosen_for_the_book_and_stand_ins_are_marked(run):
     project, s = run
     pen = (project / "prompts" / "dry-run" / "06-premise_adapter.md").read_text(encoding="utf-8")

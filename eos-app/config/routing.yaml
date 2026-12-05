@@ -53,8 +53,21 @@ endpoints:
   openrouter: {url: "https://openrouter.ai/api/v1/chat/completions", key_env: OPENROUTER_API_KEY}
   featherless: {url: "https://api.featherless.ai/v1/chat/completions", key_env: FEATHERLESS_API_KEY}
   unsloth_desktop: {url: null, key_env: UNSLOTH_DESKTOP_API_KEY}   # local (D30); not in use while local work waits
+  # Concentrate AI's Responses API: the call that can carry its built-in web search tool (D39).
+  concentrate_responses: {url: "https://api.concentrate.ai/v1/responses", key_env: CONCENTRATE_API_KEY, api: responses}
 # Extra request-body fields for a model, keyed by its Provider Model ID. Added to every call to that model.
 model_settings:
   # Neon thinks at "high" by default; the Author set it to medium (2026-12-05). Concentrate AI sets a
   # model's thinking level with reasoning_effort (concentrate.ai/docs, chat completions, checked 2026-12-05).
   gemini-4-neon: {reasoning_effort: medium}
+
+# Settings for one component's calls to one model, keyed by step, then Provider Model ID: the endpoint to call
+# instead of the route's own, and fields added to the body. They apply to that component only.
+component_settings:
+  NEW-03.1:   # Web Research (D39): Gemini 4 Carbon searches the web itself, with Google's own search. Concentrate AI
+              # turns it on with the web_search tool on its Responses API; engine native = the provider's search
+              # (concentrate.ai/docs, Web Search, checked 2026-12-05). Sonar Deep Research searches by design.
+    gemini-4-carbon:
+      endpoint: concentrate_responses
+      tools: [{type: web_search, engine: {type: native}}]
+
