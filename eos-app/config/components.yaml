@@ -105,7 +105,7 @@ components:
   needs: []
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Neon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
 - step: '2'
   name: Story Setup
@@ -470,7 +470,7 @@ components:
   judges:
   - '6.61'
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Carbon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
   mature_fallback: Venice Uncensored
 - step: CD-08
@@ -682,7 +682,7 @@ components:
   - '8'
   - '8.1'
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Carbon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
   mature_fallback: Venice Uncensored
 - step: '11'
@@ -734,7 +734,7 @@ components:
   - CD-03a
   - '13'
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Carbon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
   mature_fallback: Venice Uncensored
 - step: '13.2'
@@ -838,7 +838,7 @@ components:
   - '6'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Neon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
 - step: '10.2'
   name: World Elements
@@ -868,7 +868,7 @@ components:
   - '10'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Neon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
 - step: '10.4'
   name: World Rules
@@ -883,7 +883,7 @@ components:
   - '10'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Neon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
 - step: '10.5'
   name: World Check
@@ -1017,7 +1017,7 @@ components:
   - '10'
   candidates:
     primary: MiMo-V2.6-Pro (least-gap — not parity)
-    comparable: Gemini 4 Argon
+    comparable: Gemini 4 Carbon
     fallback: Kimi K3
   mature_fallback: Venice Uncensored
 - step: '17'
@@ -1041,7 +1041,7 @@ components:
   - '10'
   candidates:
     primary: MiMo-V2.6-Pro (least-gap — not parity)
-    comparable: Gemini 4 Argon
+    comparable: Gemini 4 Carbon
     fallback: Kimi K3
   mature_fallback: Venice Uncensored
 - step: '18.6'
@@ -1065,7 +1065,7 @@ components:
   - '10'
   candidates:
     primary: MiMo-V2.6-Pro (least-gap — not parity)
-    comparable: Gemini 4 Argon
+    comparable: Gemini 4 Carbon
     fallback: Kimi K3
   mature_fallback: Venice Uncensored
 - step: '19.1'
@@ -1117,7 +1117,7 @@ components:
   - '19.2'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Neon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
 - step: NEW-01
   name: Style Sheet and Canon Upkeep
@@ -1239,7 +1239,7 @@ components:
   - '20.1'
   - '20.2'
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Carbon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
   mature_fallback: Venice Uncensored
 - step: '22'
@@ -1276,7 +1276,7 @@ components:
   - '20.2'
   - '21.2'
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Carbon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
   mature_fallback: Venice Uncensored
 - step: '21.2'
@@ -1370,7 +1370,7 @@ components:
   - '22.5'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Neon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
 - step: NEW-14
   name: Fiction Tropes
@@ -1417,7 +1417,7 @@ components:
   - '25'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Neon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
 - step: '27.5'
   name: Character State
@@ -1470,7 +1470,7 @@ components:
   - '29'
   candidates:
     primary: MiMo-V2.6-Pro (least-gap — not parity)
-    comparable: Gemini 4 Argon
+    comparable: Gemini 4 Carbon
     fallback: Kimi K3
   mature_fallback: Venice Uncensored
 - step: '31'
@@ -1524,7 +1524,7 @@ components:
   - '37'
   - '38'
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Carbon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
   mature_fallback: Venice Uncensored
 - step: '34'
@@ -1663,7 +1663,7 @@ components:
   needs: []
   category: Sales & Marketing
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Neon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
 - step: '38.4'
   name: Chat to Notes
@@ -1767,7 +1767,7 @@ components:
   - '36.5'
   category: Sales & Marketing
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Neon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
 - step: NEW-05a
   name: Line and Copy Edit

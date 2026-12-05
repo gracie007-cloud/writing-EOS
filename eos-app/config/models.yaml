@@ -394,8 +394,8 @@ models:
   open_weights: false
   uncensored: false
   can_run_locally: false
-  comparable: Kimi K3.1 Pro
-  fallback: Kimi K3.1 Pro
+  comparable: Gemini 4 Neon
+  fallback: Gemini 4 Carbon
   modality: ''
   genres:
   - General Literary Fiction
@@ -10743,7 +10743,7 @@ models:
   open_weights: false
   uncensored: false
   can_run_locally: false
-  comparable: Muse Spark Open
+  comparable: Gemini 4 Neon
   fallback: Kimi K3.1 Pro
   modality: ''
   genres:

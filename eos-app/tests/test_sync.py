@@ -43,7 +43,7 @@ def test_the_export_uses_the_databases_own_columns_and_words(rows):
         "Step": "33", "Component": "Chronology Check 2", "App Name": "Continuity Check", "Flow Order": "87",
         "Phase": "K · Chapters", "Runs": "Per chapter", "Task Type": "Verdict / Check", "Swarm Tier": "Full",
         "Jev Model": "jev-1.14.0", "Author Gate After": "", "Category": "Prose Writing",
-        "Frontier Model": "Gemini 4 Argon",
+        "Frontier Model": "Gemini 4 Carbon",                  # was Gemini 4 Argon, retired 2026-12-15
         "Comparable Open-Weight": "None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)",
         "Fallback Model": "", "Mature Fallback": "Venice Uncensored"}
     assert row(rows, "PROP-02")["Frontier Model"] == "Deterministic tooling — no LLM"

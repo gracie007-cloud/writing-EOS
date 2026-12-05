@@ -284,3 +284,11 @@ def test_the_last_four_writers_have_checkers(W):
     rewritten); Narration Check, on audio-reading models, judges the music and the sound effects."""
     assert {"38.3", "NEW-05b"} <= set(W.by_name["Voice and Style Check"].judges)
     assert {"NEW-24", "NEW-27", "NEW-28"} <= set(W.by_name["Narration Check"].judges)
+
+
+def test_no_component_is_assigned_gemini_4_argon(W):
+    """Gemini 4 Argon shuts down on 2026-12-15 (Author, 2026-12-05): checkers moved to Gemini 4 Carbon, writers and
+    planners to Gemini 4 Neon."""
+    assert not [c.name for c in W.components if "Argon" in str(c.candidates)]
+    assert W.by_name["Continuity Check"].candidates["primary"] == "Gemini 4 Carbon"
+    assert W.by_name["Story Bible Builder"].candidates["primary"] == "Gemini 4 Neon"
