@@ -112,7 +112,7 @@ def test_first_steps(W):
 
 
 def test_next_steps_follow_inputs(W):
-    done, ok = {"1", "2", "4.1", "3", "4", "NEW-02", "3.5"}, {"2", "3", "3.5"}      # three gates approved
+    done, ok = {"1", "2", "4.1", "3", "4", "NEW-02", "3.5"}, {"2", "4.1", "3", "3.5"}      # four gates approved
     names = [c.name for c in next_to_run(W, done=done, approved=ok)]
     assert names[:2] == ["Fact Base", "Target Audience"]
     assert "Story Pitch" not in names                       # reads the Reader Contract
@@ -257,9 +257,10 @@ def test_the_whole_book_stops_at_every_gate(W):
     approved.add(lock.step)                                 # every chapter is locked
     run_book()
     assert all(c.step in done for c in W.ordered() if c.runs == "sequence")
-    assert len(stops) == len(book_gates) + len(chapters) == 20
+    assert len(stops) == len(book_gates) + len(chapters) == 21
     assert not any(s.startswith("Author runs") for s in stops)       # no step waits on an on-demand tool
-    assert stops[:3] == ["Author confirms manuscript type", "Author picks the pen name", "Author approves the adapted premise"]
+    assert stops[:4] == ["Author confirms manuscript type", "Author approves the genre", "Author picks the pen name",
+                         "Author approves the adapted premise"]
 
 
 def test_planning_runs_ahead_but_drafting_waits_for_the_previous_chapters_lock(W):

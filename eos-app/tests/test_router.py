@@ -222,8 +222,8 @@ def test_genre_pack_builder_follows_the_literary_genre_selector(W, R, RT):
     # its dark/uncensored genre audit lane: only Fable-Fusion on Featherless AI is callable and uncensored
     lane = R.resolve_all(gp.mature_fallback)
     assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
-    # no new gate: the Triad reads the genre and the author approves it at the pen-name gate
-    assert gp.gate_after is None and "4.1" in W.by_step["3"].needs and W.by_step["3"].gate_after
+    # the Author approves the genre at its own gate, before Pen Name and Style reads it (D48)
+    assert gp.gate_after == "Author approves the genre" and "4.1" in W.by_step["3"].needs
 
 
 def test_target_audience_has_a_live_comp_check_and_a_post_draft_recheck(W, R, RT):

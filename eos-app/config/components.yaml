@@ -224,6 +224,7 @@ components:
   needs:
   - '2'
   category: Building Blocks
+  gate_after: Author approves the genre
   candidates:
     primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship titles)
     comparable: DeepSeek V4 Pro 0813

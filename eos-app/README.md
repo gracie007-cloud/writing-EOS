@@ -192,15 +192,15 @@ sending anything**:
   subscription. The estimate is a worst case: every step at its full answer budget.
 
 It walks the slice in Flow Order, picks each component's models through the router (the Primary, and for the Full
-tier a second expert that cross-checks), and stops at each of the three gates: manuscript type, pen name, adapted
-premise. A dry run cannot take your decisions, so the genre path and pen name the later prompts read are stand-ins
+tier a second expert that cross-checks), and stops at each of the four gates: manuscript type, genre, pen name,
+adapted premise. A dry run cannot take your decisions, so the genre path and pen name the later prompts read are stand-ins
 you name on the command line, marked as such everywhere; earlier steps' outputs are placeholders.
 
 It writes into the project folder, which lives outside the app and is never committed (it names your library, D10):
 `runs/<date>/runs.jsonl` (one record per planned call, status "not sent"), `prompts/dry-run/NN-<agent>.md` (Show
 prompt with the requests) and `dry-run.html` (a card per step with Proceed and My alternative, and the gate stops).
 
-Today: 7 prompts, 11 planned calls on Concentrate AI, 3 gate stops. Target Audience runs on the restructured
+Today: 7 prompts, 11 planned calls on Concentrate AI, 4 gate stops. Target Audience runs on the restructured
 Target Audience Selector's line (GPT-6.2 Sol, cross-checked by DeepSeek V4 Pro 0813; decision D46), so nothing is
 left open before a live run except the spending cap (decision 6).
 

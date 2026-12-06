@@ -71,15 +71,15 @@ def test_an_input_the_component_may_not_have_is_refused(M):
     assert any("characters" in p for p in problems) and any("step 3" in p for p in problems)
 
 
-def test_seven_prompts_three_gate_stops_and_nothing_sent(run):
+def test_seven_prompts_four_gate_stops_and_nothing_sent(run):
     project, s = run
-    assert (s["prompts"], s["calls"], s["gate_stops"]) == (7, 11, 3)
+    assert (s["prompts"], s["calls"], s["gate_stops"]) == (7, 11, 4)
     events = json.loads((project / "dry-run.json").read_text(encoding="utf-8"))
     assert events["prompts"] == 7
     page = (project / "dry-run.html").read_text(encoding="utf-8")
     order = [h for h in __import__("re").findall(r"<h2>([^<]+)</h2>", page)]
     assert order == ["Idea Intake", "Story Setup", "Stop · Author confirms manuscript type", "Genre Pack Builder",
-                     "Pen Name and Style", "Stop · Author picks the pen name", "Target Audience", "Premise Adapter",
+                     "Stop · Author approves the genre",                      "Pen Name and Style", "Stop · Author picks the pen name", "Target Audience", "Premise Adapter",
                      "Stop · Author approves the adapted premise", "Story Pitch"]
     records = [json.loads(x) for f in (project / "runs").glob("*/runs.jsonl") for x in f.read_text().splitlines()]
     assert len(records) == 11 and {r["status"] for r in records} == {"not sent"}
