@@ -64,6 +64,15 @@ components:
   '5.1':
     needs:
     - '5'
+  '5.2':
+    needs:
+    - '5'
+  '5.3':
+    needs:
+    - '5'
+    judges:
+    - '5'
+    - '5.2'
   '6':
     needs:
     - '5'

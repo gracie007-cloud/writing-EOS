@@ -4,7 +4,7 @@
 # comparable (Comparable Open-Weight) and fallback (Fallback Model). needs, code, judges, modality and
 # gate_when_run come from component_inputs.yaml. Built by `python -m eos_app.sync build <export.csv>`;
 # do not edit by hand.
-version: '2026-12-05'
+version: '2026-12-06'
 source: Notion database Narrative Components (5c6ac348379e4a3dadf8670b8869e6fa); the app follows its order (D18)
 phases:
   A: Intake
@@ -84,6 +84,42 @@ components:
     primary: Sonar Deep Research
     comparable: Gemini 4 Carbon (with live Search)
     fallback: Kimi K3.1 Pro
+- step: '5.2'
+  name: Pitch Voice
+  database_name: Voice-Forward Pitch (Back-Cover Concept & Elevator Pitch)
+  flow_order: null
+  phase: B
+  runs: on_demand
+  task_type: ideation
+  swarm: full
+  jev: advises
+  needs:
+  - '5'
+  category: Building Blocks
+  candidates:
+    primary: Claude Fable 5.2 (or Claude Opus 5.5)
+    comparable: Qwen4-Max
+    fallback: MiniMax M4, MiMo-V2.6 Pro
+- step: '5.3'
+  name: Pitch Check
+  database_name: Pitch Integrity Audit
+  flow_order: null
+  phase: B
+  runs: on_demand
+  task_type: verdict
+  swarm: full
+  jev: settles
+  needs:
+  - '5'
+  category: Building Blocks
+  judges:
+  - '5'
+  - '5.2'
+  candidates:
+    primary: Gemini 4 Carbon (or Gemini 4 Neon)
+    comparable: Kimi K3.1 Pro
+    fallback: MiniMax M4, Hy4
+  mature_fallback: Venice Uncensored
 - step: '0.5'
   name: Story Advisor
   database_name: Narrative Director (advisory)
