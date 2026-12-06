@@ -127,9 +127,9 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup and the Genre Pack Builder (D48, D49)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
-        "1", "1.1", "2", "4.1", "5", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2"}
+        "1", "1.1", "2", "4.1", "5", "11", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -236,6 +236,15 @@ def test_story_setup_follows_the_manuscript_type_selector(W, R, RT):
                                       "Qwen4 35B A3B", "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
     assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
     assert ss.gate_after == "Author confirms manuscript type"
+
+
+def test_synopsis_follows_the_synopsis_generator(W, R, RT):
+    # Restructured Synopsis Generator (the Author, 2026-12-06, D50): the THINK Team Lead replaces Claude Opus 5.5
+    sy = W.by_step["11"]
+    assert [m.name for m in writer_models(sy, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol", "GLM-5.4"]
+    lane = R.resolve_all(sy.mature_fallback)
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert sy.gate_after == "Author approves Plot Blueprint and synopsis"
 
 
 def test_target_audience_has_a_live_comp_check_and_a_post_draft_recheck(W, R, RT):
