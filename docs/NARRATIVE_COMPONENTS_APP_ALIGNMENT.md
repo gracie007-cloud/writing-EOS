@@ -41,9 +41,9 @@ The engine needs one name per component. These eight differ:
 |---|---|
 | Story Pitch (Pitch Profile Builder) | Pitch Profile Builder |
 | Pen Name, Genre and Literary Style (Triad) | Pen Name Selector |
-| Chronology Check 2 | Continuity and Knowledge Check (§4.5 #11) |
-| Style Check | Style, Tone and Arc Check (§4.5 #12) |
-| Continuity Ledger Update | Character State Delta (§4.5 #16) |
+| Chronology Check 2 | Continuity and Knowledge Check (§4.5 #10) |
+| Style Check | Style, Tone and Arc Check (§4.5 #11) |
+| Continuity Ledger Update | Character State Delta (§4.5 #15) |
 | Plot Sliders / Slider Setter | Slider Setter |
 | Outline Generator (Narrative Outliner) | Narrative Outliner |
 | Cast & Structure (Structure Fit Rater + Vacancy Mapper) | two agents: Vacancy Mapper and Structure Fit Rater |
@@ -63,7 +63,7 @@ The **Step** number is the safest key between the two. Each agent's definition f
 - Pool Write (Character Development stage 12), and stage 00/13 (Fictional Characters Development: you plus code)
 
 **Two parts of the chapter pipeline:**
-- **Mature tier scenes** (§4.5 #10): a routing rule rather than a component. But the database has no column for which model writes mature scenes.
+- **Mature tier scenes** (§4.5 #9): a routing rule rather than a component. But the database has no column for which model writes mature scenes.
 - **The challenger:** the Continuity and Knowledge Check has a second checker from another model family (FR-CH-3). The database shows one model.
 
 ## 5. In the database, not defined in the app

@@ -4,7 +4,7 @@
 # comparable (Comparable Open-Weight) and fallback (Fallback Model). needs, code, judges, modality and
 # gate_when_run come from component_inputs.yaml. Built by `python -m eos_app.sync build <export.csv>`;
 # do not edit by hand.
-version: '2026-10-22'
+version: '2026-12-06'
 source: Notion database Narrative Components (5c6ac348379e4a3dadf8670b8869e6fa); the app follows its order (D18)
 phases:
   A: Intake
@@ -37,6 +37,85 @@ components:
   category: Building Blocks
   code:
   - word count estimate
+- step: '1.2'
+  name: Note Taker Sync
+  database_name: Narrative Note-Taker Sync
+  flow_order: null
+  phase: A
+  runs: cross_cutting
+  task_type: extraction
+  swarm: full
+  jev: advises
+  needs:
+  - '1.1'
+  category: Building Blocks
+  candidates:
+    primary: GPT-6.2 Sol
+    comparable: Muse Ember (high-volume)
+    fallback: Hy4 Flash, GLM-5.4
+- step: NEW-03.1
+  name: Web Research
+  database_name: Live Web Discovery & Citation Verification
+  flow_order: null
+  phase: A
+  runs: cross_cutting
+  task_type: extraction
+  swarm: full
+  jev: advises
+  needs: []
+  category: Building Blocks
+  candidates:
+    primary: Sonar Deep Research
+    comparable: Gemini 4 Carbon (with live Search)
+    fallback: Kimi K3.1 Pro
+- step: '5.1'
+  name: Comp Check
+  database_name: Live Market Comp Verification
+  flow_order: null
+  phase: B
+  runs: on_demand
+  task_type: extraction
+  swarm: full
+  jev: advises
+  needs:
+  - '5'
+  category: Building Blocks
+  candidates:
+    primary: Sonar Deep Research
+    comparable: Gemini 4 Carbon (with live Search)
+    fallback: Kimi K3.1 Pro
+- step: '5.2'
+  name: Pitch Voice
+  database_name: Voice-Forward Pitch (Back-Cover Concept & Elevator Pitch)
+  flow_order: null
+  phase: B
+  runs: on_demand
+  task_type: ideation
+  swarm: full
+  jev: advises
+  needs:
+  - '5'
+  category: Building Blocks
+  candidates:
+    primary: Claude Fable 5.2 (or Claude Opus 5.5)
+    comparable: Qwen4-Max
+    fallback: MiniMax M4, MiMo-V2.6 Pro
+- step: NEW-13.1
+  name: Audience Comp Check
+  database_name: Target Audience Live Comp Verification
+  flow_order: null
+  phase: A
+  runs: on_demand
+  task_type: extraction
+  swarm: full
+  jev: advises
+  needs:
+  - NEW-13
+  category: Building Blocks
+  candidates:
+    primary: Sonar Deep Research
+    comparable: Gemini 4 Carbon (with live Search)
+    fallback: Kimi K3.1 Pro
 - step: '0.5'
   name: Story Advisor
   database_name: Narrative Director (advisory)
@@ -63,8 +142,11 @@ components:
   needs: []
   category: Building Blocks
   candidates:
-    primary: GPT-6.1 Sol
-    comparable: MiMo-V2.6-Pro (least-gap — not parity)
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship plots)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3-48B-A4B-Savant-Commander-Distill-12X-Closed-Open-Heretic-Uncensored, DavidAU/Qwen3.5-40B-RoughHouse-Claude-4.6-Opus-Polar-Deckard-Uncensored-Heretic-Thinking,
+    DavidAU/ERNIE-4.5-37B-A3B-Thinking-Brainstorm20x
 - step: '1'
   name: Idea Intake
   database_name: Braindump Intake (chatbot + uploads)
@@ -77,8 +159,11 @@ components:
   needs: []
   category: Building Blocks
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2
+    comparable: Qwen4-Max
+    fallback: MiniMax M4, Qwen4 35B A3B (local, 1M ctx)
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3-42B-A3B-Stranger-Thoughts-Deep20x-Abliterated-Uncensored,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: '1.1'
   name: Note Taker
   database_name: Narrative Note-Taker
@@ -91,8 +176,11 @@ components:
   needs: []
   category: Building Blocks
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2
+    comparable: Qwen4-Max
+    fallback: MiniMax M4, Qwen4 35B A3B (local, 1M ctx)
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: NEW-03
   name: Fact Base
   database_name: Pre-Draft Research / Fact Base
@@ -105,8 +193,9 @@ components:
   needs: []
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Argon
-    comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
+    primary: Gemini 4 Carbon (or Gemini 4 Neon for 1M unified runs)
+    comparable: Kimi K3.1 Pro
+    fallback: MiniMax M4, Hy4
 - step: '2'
   name: Story Setup
   database_name: Narrative Builder + Manuscript Type
@@ -121,8 +210,10 @@ components:
   category: Building Blocks
   gate_after: Author confirms manuscript type
   candidates:
-    primary: GPT-6.1 Sol
-    comparable: MiMo-V2.6-Pro (least-gap — not parity)
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship titles)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: '4.1'
   name: Genre Pack Builder
   database_name: Genre Analyst
@@ -135,9 +226,13 @@ components:
   needs:
   - '2'
   category: Building Blocks
+  gate_after: Author approves the genre
   candidates:
-    primary: GPT-6.1 Sol
-    comparable: MiMo-V2.6-Pro (least-gap — not parity)
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship titles)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    Mistral Large 4
 - step: '3'
   name: Pen Name and Style
   database_name: Pen Name, Genre and Literary Style (Triad)
@@ -153,8 +248,9 @@ components:
   category: Building Blocks
   gate_after: Author picks the pen name
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2 (or Claude Opus 5.5 / Claude Sonnet 5.5)
+    comparable: Qwen4-Max
+    fallback: MiniMax M4, MiMo-V2.6 Pro
 - step: NEW-13
   name: Target Audience
   database_name: Target Audience Selector
@@ -170,8 +266,11 @@ components:
   - '4.1'
   category: Building Blocks
   candidates:
-    primary: GLM 5.3 Flash
-    comparable: null
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship titles)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    Mistral Large 4
 - step: '4'
   name: Genre Writing Guide
   database_name: Writing Guide Population (genre templates)
@@ -234,8 +333,11 @@ components:
   - '3.5'
   category: Building Blocks
   candidates:
-    primary: Claude Opus 5.5
-    comparable: Kimi K3
+    primary: Gemini 4 Carbon (or Gemini 4 Neon for a 1M unified series)
+    comparable: Kimi K3.1 Pro
+    fallback: MiniMax M4, Hy4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    Mistral Large 4
 - step: '5'
   name: Story Pitch
   database_name: Story Pitch (Pitch Profile Builder)
@@ -251,12 +353,35 @@ components:
   - NEW-13
   category: Building Blocks
   candidates:
-    primary: GPT-6.1 Sol
-    comparable: MiMo-V2.6-Pro (least-gap — not parity)
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship queries)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    Grok 4.7
+- step: '5.3'
+  name: Pitch Check
+  database_name: Pitch Integrity Audit
+  flow_order: 15
+  phase: B
+  runs: sequence
+  task_type: verdict
+  swarm: full
+  jev: settles
+  needs:
+  - '5'
+  category: Building Blocks
+  judges:
+  - '5'
+  - '5.2'
+  candidates:
+    primary: Gemini 4 Carbon (or Gemini 4 Neon)
+    comparable: Kimi K3.1 Pro
+    fallback: MiniMax M4, Hy4
+  mature_fallback: Venice Uncensored
 - step: '6'
   name: Conflict Scoring
   database_name: Conflict Fit Rater
-  flow_order: 15
+  flow_order: 16
   phase: B
   runs: sequence
   task_type: extraction
@@ -280,7 +405,7 @@ components:
 - step: '10.1'
   name: Naming Rules
   database_name: World Naming System Builder
-  flow_order: 16
+  flow_order: 17
   phase: C
   runs: sequence
   task_type: ideation
@@ -299,7 +424,7 @@ components:
 - step: '3.6'
   name: Cast Roles
   database_name: Role Extraction (placeholder characters)
-  flow_order: 17
+  flow_order: 18
   phase: D
   runs: sequence
   task_type: extraction
@@ -314,7 +439,7 @@ components:
 - step: '12'
   name: Character Team Lead
   database_name: Character Development (team lead)
-  flow_order: 18
+  flow_order: 19
   phase: D
   runs: sequence
   task_type: ideation
@@ -329,7 +454,7 @@ components:
 - step: '6.5'
   name: Character Pool Match
   database_name: Character Pool Match
-  flow_order: 19
+  flow_order: 20
   phase: D
   runs: sequence
   task_type: extraction
@@ -346,7 +471,7 @@ components:
 - step: CD-02
   name: Role Requirements
   database_name: Evidence or Role Requirements
-  flow_order: 20
+  flow_order: 21
   phase: D
   runs: sequence
   task_type: extraction
@@ -361,7 +486,7 @@ components:
 - step: '6.6'
   name: New Character
   database_name: Character Creation
-  flow_order: 21
+  flow_order: 22
   phase: D
   runs: sequence
   task_type: ideation
@@ -376,7 +501,7 @@ components:
 - step: CD-03a
   name: Inner Life
   database_name: Psychological Structure Architect
-  flow_order: 22
+  flow_order: 23
   phase: D
   runs: sequence
   task_type: synthesis
@@ -391,7 +516,7 @@ components:
 - step: CD-03b
   name: Personality Type
   database_name: Personality Type Identifier
-  flow_order: 23
+  flow_order: 24
   phase: D
   runs: sequence
   task_type: extraction
@@ -406,7 +531,7 @@ components:
 - step: CD-04
   name: Archetype Check
   database_name: Character Archetype Detector
-  flow_order: 24
+  flow_order: 25
   phase: D
   runs: sequence
   task_type: verdict
@@ -425,7 +550,7 @@ components:
 - step: CD-05
   name: Character Type
   database_name: Character Type Classifier
-  flow_order: 25
+  flow_order: 26
   phase: D
   runs: sequence
   task_type: extraction
@@ -440,7 +565,7 @@ components:
 - step: '6.61'
   name: Name Ideas
   database_name: Character Name Generator (Creation Mode)
-  flow_order: 26
+  flow_order: 27
   phase: D
   runs: sequence
   task_type: ideation
@@ -456,7 +581,7 @@ components:
 - step: '16'
   name: Name Check
   database_name: Character Name Critique
-  flow_order: 27
+  flow_order: 28
   phase: D
   runs: sequence
   task_type: verdict
@@ -470,13 +595,13 @@ components:
   judges:
   - '6.61'
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Carbon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
   mature_fallback: Venice Uncensored
 - step: CD-08
   name: Character Profile
   database_name: Character Profile Builder
-  flow_order: 28
+  flow_order: 29
   phase: D
   runs: sequence
   task_type: synthesis
@@ -491,7 +616,7 @@ components:
 - step: CD-08a
   name: Mirror Map
   database_name: Mirror Map
-  flow_order: 29
+  flow_order: 30
   phase: D
   runs: sequence
   task_type: synthesis
@@ -506,7 +631,7 @@ components:
 - step: CD-08b
   name: Representation Check
   database_name: Representation and Trope Check
-  flow_order: 30
+  flow_order: 31
   phase: D
   runs: sequence
   task_type: verdict
@@ -526,7 +651,7 @@ components:
 - step: CD-09
   name: Character Sheet
   database_name: Character Sheet Generator
-  flow_order: 31
+  flow_order: 32
   phase: D
   runs: sequence
   task_type: synthesis
@@ -541,7 +666,7 @@ components:
 - step: CD-10
   name: Character Voice Guide
   database_name: Character Style Bible
-  flow_order: 32
+  flow_order: 33
   phase: D
   runs: sequence
   task_type: synthesis
@@ -556,7 +681,7 @@ components:
 - step: CD-11
   name: Character Polish
   database_name: Fictional Character Refiner
-  flow_order: 33
+  flow_order: 34
   phase: D
   runs: sequence
   task_type: prose_verdict
@@ -574,7 +699,7 @@ components:
 - step: '38.3'
   name: Character Interview
   database_name: Character Interview
-  flow_order: 34
+  flow_order: 35
   phase: D
   runs: on_demand
   task_type: prose
@@ -584,12 +709,13 @@ components:
   - CD-11
   category: Prose Writing
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2
+    comparable: Kimi K3.1 Pro Highspeed, Grok 4.7
+    fallback: MiniMax-M3, Gemma 4 26B-A4B
 - step: PROP-03
   name: Creative Reserve
   database_name: Creative Reserve / Name Parking Garage Filer
-  flow_order: 35
+  flow_order: 36
   phase: D
   runs: cross_cutting
   task_type: code
@@ -600,7 +726,7 @@ components:
 - step: '7'
   name: Character Seeds
   database_name: Character Seed Recorder
-  flow_order: 36
+  flow_order: 37
   phase: E
   runs: sequence
   task_type: extraction
@@ -616,7 +742,7 @@ components:
 - step: '8.1'
   name: Point of Impact
   database_name: Collision Analyst
-  flow_order: 37
+  flow_order: 38
   phase: E
   runs: sequence
   task_type: synthesis
@@ -632,7 +758,7 @@ components:
 - step: '8.2'
   name: Antagonist Role
   database_name: Antagonist Role Spec
-  flow_order: 38
+  flow_order: 39
   phase: E
   runs: sequence
   task_type: synthesis
@@ -649,7 +775,7 @@ components:
 - step: '8'
   name: Plot Blueprint
   database_name: Plot Blueprint Writer
-  flow_order: 39
+  flow_order: 40
   phase: E
   runs: sequence
   task_type: ideation
@@ -668,7 +794,7 @@ components:
 - step: '18.5'
   name: Originality Check
   database_name: Originality & Trope Critique
-  flow_order: 40
+  flow_order: 41
   phase: E
   runs: sequence
   task_type: verdict
@@ -681,13 +807,13 @@ components:
   - '8'
   - '8.1'
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Carbon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
   mature_fallback: Venice Uncensored
 - step: '11'
   name: Synopsis
   database_name: Synopsis Writer (Synopsis Deep Dive)
-  flow_order: 41
+  flow_order: 42
   phase: E
   runs: sequence
   task_type: synthesis
@@ -698,12 +824,15 @@ components:
   category: Building Blocks
   gate_after: Author approves Plot Blueprint and synopsis
   candidates:
-    primary: Claude Opus 5.5
-    comparable: Kimi K3
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship titles)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    Mistral Large 4
 - step: '13'
   name: Character Arc
   database_name: GANT Converter (Character Arc, GANT 2.0)
-  flow_order: 42
+  flow_order: 43
   phase: F
   runs: sequence
   task_type: synthesis
@@ -720,7 +849,7 @@ components:
 - step: '13.1'
   name: Ghost and Lie Check
   database_name: Ghost and Lie Confirmer
-  flow_order: 43
+  flow_order: 44
   phase: F
   runs: sequence
   task_type: verdict
@@ -733,13 +862,13 @@ components:
   - CD-03a
   - '13'
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Carbon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
   mature_fallback: Venice Uncensored
 - step: '13.2'
   name: Ending Type
   database_name: Climax Outcome Matrix
-  flow_order: 44
+  flow_order: 45
   phase: F
   runs: sequence
   task_type: synthesis
@@ -756,7 +885,7 @@ components:
 - step: '13.3'
   name: Supporting Arcs
   database_name: Supporting Arcs
-  flow_order: 45
+  flow_order: 46
   phase: F
   runs: sequence
   task_type: synthesis
@@ -771,7 +900,7 @@ components:
 - step: '13.4'
   name: Arc Setbacks
   database_name: Oscillation Planner
-  flow_order: 46
+  flow_order: 47
   phase: F
   runs: sequence
   task_type: synthesis
@@ -787,10 +916,10 @@ components:
   candidates:
     primary: GPT-6.1 Sol
     comparable: MiMo-V2.6-Pro (least-gap — not parity)
-- step: '14'
-  name: Cast and Structure
-  database_name: Cast & Structure (Structure Fit Rater + Vacancy Mapper)
-  flow_order: 47
+- step: '23'
+  name: Plot Selector
+  database_name: Plot Selector
+  flow_order: 48
   phase: G
   runs: sequence
   task_type: extraction
@@ -802,6 +931,26 @@ components:
   code:
   - structure fit totals
   - Kishotenketsu flag
+  candidates:
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship arcs)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3-48B-A4B-Savant-Commander-Distill-12X-Closed-Open-Heretic-Uncensored,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
+- step: '14'
+  name: Cast Map
+  database_name: Cast Map (Vacancy Mapper)
+  flow_order: 49
+  phase: G
+  runs: sequence
+  task_type: extraction
+  swarm: full
+  jev: settles
+  needs:
+  - '13.4'
+  - '23'
+  category: Building Blocks
+  code:
   - vacancy rule
   candidates:
     primary: GPT-6.1 Sol
@@ -809,7 +958,7 @@ components:
 - step: '15'
   name: Style Card
   database_name: Style Calibrator (Literary Style Calibration)
-  flow_order: 48
+  flow_order: 50
   phase: G
   runs: sequence
   task_type: extraction
@@ -826,7 +975,7 @@ components:
 - step: '10'
   name: Worldbuilding
   database_name: Worldbuilding
-  flow_order: 49
+  flow_order: 51
   phase: H
   runs: sequence
   task_type: ideation
@@ -837,12 +986,12 @@ components:
   - '6'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Neon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
 - step: '10.2'
   name: World Elements
   database_name: Element Extractor
-  flow_order: 50
+  flow_order: 52
   phase: H
   runs: sequence
   task_type: extraction
@@ -857,7 +1006,7 @@ components:
 - step: '10.3'
   name: Locations
   database_name: Location Writer
-  flow_order: 51
+  flow_order: 53
   phase: H
   runs: sequence
   task_type: ideation
@@ -867,12 +1016,12 @@ components:
   - '10'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Neon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
 - step: '10.4'
   name: World Rules
   database_name: World Rules Drafter
-  flow_order: 52
+  flow_order: 54
   phase: H
   runs: sequence
   task_type: synthesis
@@ -882,12 +1031,12 @@ components:
   - '10'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Neon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
 - step: '10.5'
   name: World Check
   database_name: World Consistency Check
-  flow_order: 53
+  flow_order: 55
   phase: H
   runs: sequence
   task_type: verdict
@@ -916,7 +1065,7 @@ components:
 - step: NEW-04
   name: Story Timeline
   database_name: Planned Master Timeline
-  flow_order: 54
+  flow_order: 56
   phase: H
   runs: sequence
   task_type: synthesis
@@ -935,7 +1084,7 @@ components:
 - step: NEW-18
   name: Visual References
   database_name: Visual References (Character Designs, Mood Boards, Locations)
-  flow_order: 55
+  flow_order: 57
   phase: H
   runs: sequence
   task_type: media
@@ -948,13 +1097,13 @@ components:
   gate_after: Author approves the reference sheets
   modality: Image
   candidates:
-    primary: FLUX.2
-    comparable: Qwen-Image
-    fallback: Z-Image Turbo
+    primary: FLUX.2 Pro
+    comparable: 'Qwen-Image: Text to Image'
+    fallback: Z-Image-Turbo Text to Image
 - step: NEW-19
   name: Map Maker
   database_name: Map Maker
-  flow_order: 56
+  flow_order: 58
   phase: H
   runs: sequence
   task_type: media
@@ -967,12 +1116,12 @@ components:
   modality: Image
   candidates:
     primary: Nano Banana Pro
-    comparable: Qwen-Image
-    fallback: Z-Image Turbo
+    comparable: 'Qwen-Image: Text to Image'
+    fallback: Z-Image-Turbo Text to Image
 - step: NEW-20
   name: Visual Consistency Check
   database_name: Visual Consistency Check
-  flow_order: 57
+  flow_order: 59
   phase: H
   runs: sequence
   task_type: verdict
@@ -990,62 +1139,11 @@ components:
   - NEW-26
   candidates:
     primary: Qwen3.8 Omni Flash
-    comparable: MiMo-V2-Omni
+    comparable: MiMo V2.6 Flash
     fallback: Nemotron 3 Nano Omni
 - step: '18'
   name: Logic Check
   database_name: Logic Critique
-  flow_order: 58
-  phase: I
-  runs: sequence
-  task_type: verdict
-  swarm: full
-  jev: settles
-  needs:
-  - '8'
-  - '13.4'
-  - '14'
-  - '10.5'
-  category: Building Blocks
-  judges:
-  - '8'
-  - '11'
-  - '13'
-  - '13.3'
-  - '14'
-  - '10'
-  candidates:
-    primary: MiMo-V2.6-Pro (least-gap — not parity)
-    comparable: Gemini 4 Argon
-    fallback: Kimi K3
-  mature_fallback: Venice Uncensored
-- step: '17'
-  name: Emotion Check
-  database_name: Emotional Critique
-  flow_order: 59
-  phase: I
-  runs: sequence
-  task_type: verdict
-  swarm: full
-  jev: settles
-  needs:
-  - '13.4'
-  category: Building Blocks
-  judges:
-  - '8'
-  - '11'
-  - '13'
-  - '13.3'
-  - '14'
-  - '10'
-  candidates:
-    primary: MiMo-V2.6-Pro (least-gap — not parity)
-    comparable: Gemini 4 Argon
-    fallback: Kimi K3
-  mature_fallback: Venice Uncensored
-- step: '18.6'
-  name: Reference Check
-  database_name: Reference Audit
   flow_order: 60
   phase: I
   runs: sequence
@@ -1053,6 +1151,9 @@ components:
   swarm: full
   jev: settles
   needs:
+  - '8'
+  - '13.4'
+  - '14'
   - '10.5'
   category: Building Blocks
   judges:
@@ -1064,13 +1165,61 @@ components:
   - '10'
   candidates:
     primary: MiMo-V2.6-Pro (least-gap — not parity)
-    comparable: Gemini 4 Argon
+    comparable: Gemini 4 Carbon
+    fallback: Kimi K3
+  mature_fallback: Venice Uncensored
+- step: '17'
+  name: Emotion Check
+  database_name: Emotional Critique
+  flow_order: 61
+  phase: I
+  runs: sequence
+  task_type: verdict
+  swarm: full
+  jev: settles
+  needs:
+  - '13.4'
+  category: Building Blocks
+  judges:
+  - '8'
+  - '11'
+  - '13'
+  - '13.3'
+  - '14'
+  - '10'
+  candidates:
+    primary: MiMo-V2.6-Pro (least-gap — not parity)
+    comparable: Gemini 4 Carbon
+    fallback: Kimi K3
+  mature_fallback: Venice Uncensored
+- step: '18.6'
+  name: Reference Check
+  database_name: Reference Audit
+  flow_order: 62
+  phase: I
+  runs: sequence
+  task_type: verdict
+  swarm: full
+  jev: settles
+  needs:
+  - '10.5'
+  category: Building Blocks
+  judges:
+  - '8'
+  - '11'
+  - '13'
+  - '13.3'
+  - '14'
+  - '10'
+  candidates:
+    primary: MiMo-V2.6-Pro (least-gap — not parity)
+    comparable: Gemini 4 Carbon
     fallback: Kimi K3
   mature_fallback: Venice Uncensored
 - step: '19.1'
   name: Secrets and Who Knows
   database_name: Secrets and Knowledge Builder
-  flow_order: 61
+  flow_order: 63
   phase: I
   runs: sequence
   task_type: extraction
@@ -1086,7 +1235,7 @@ components:
 - step: '19.2'
   name: Story Rules
   database_name: Rule Extractor
-  flow_order: 62
+  flow_order: 64
   phase: I
   runs: sequence
   task_type: extraction
@@ -1101,7 +1250,7 @@ components:
 - step: '19'
   name: Story Bible Builder
   database_name: Bible Assembler
-  flow_order: 63
+  flow_order: 65
   phase: I
   runs: sequence
   task_type: synthesis
@@ -1116,12 +1265,15 @@ components:
   - '19.2'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Argon
-    comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
+    primary: Gemini 4 Neon (or Gemini 4 Carbon for strict scope)
+    comparable: Kimi K3.1 Pro
+    fallback: Muse Wonder, MiniMax M4
+  mature_fallback: DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Qwen4 35B A3B, DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking,
+    Mistral Large 4
 - step: NEW-01
   name: Style Sheet and Canon Upkeep
   database_name: Story-Bible / Canon Maintenance & Style-Sheet Creation
-  flow_order: 64
+  flow_order: 66
   phase: I
   runs: sequence
   task_type: synthesis
@@ -1136,7 +1288,7 @@ components:
 - step: '19.3'
   name: Canon Check
   database_name: Canon Verifier
-  flow_order: 65
+  flow_order: 67
   phase: I
   runs: sequence
   task_type: verdict
@@ -1156,7 +1308,7 @@ components:
 - step: '19.4'
   name: Canon Second Opinion
   database_name: Canon Challenger
-  flow_order: 66
+  flow_order: 68
   phase: I
   runs: sequence
   task_type: verdict
@@ -1176,7 +1328,7 @@ components:
 - step: '20'
   name: Outline
   database_name: Outline Generator (Narrative Outliner)
-  flow_order: 67
+  flow_order: 69
   phase: J
   runs: sequence
   task_type: synthesis
@@ -1191,7 +1343,7 @@ components:
 - step: '20.1'
   name: Arc Beats
   database_name: Arc Beat Planner
-  flow_order: 68
+  flow_order: 70
   phase: J
   runs: sequence
   task_type: synthesis
@@ -1206,7 +1358,7 @@ components:
 - step: '20.2'
   name: Reveal Plan
   database_name: Reveal Scheduler
-  flow_order: 69
+  flow_order: 71
   phase: J
   runs: sequence
   task_type: synthesis
@@ -1223,7 +1375,7 @@ components:
 - step: '21'
   name: Outline Check
   database_name: Outline Emotional & Logic Audit
-  flow_order: 70
+  flow_order: 72
   phase: J
   runs: sequence
   task_type: verdict
@@ -1238,13 +1390,13 @@ components:
   - '20.1'
   - '20.2'
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Carbon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
   mature_fallback: Venice Uncensored
 - step: '22'
   name: Tension and Pace
   database_name: Plot Sliders / Slider Setter (tension, dread, pacing)
-  flow_order: 71
+  flow_order: 73
   phase: J
   runs: sequence
   task_type: extraction
@@ -1259,7 +1411,7 @@ components:
 - step: '21.1'
   name: Outline Scorecard
   database_name: Outline Audit Scorecard
-  flow_order: 72
+  flow_order: 74
   phase: J
   runs: sequence
   task_type: verdict
@@ -1275,13 +1427,13 @@ components:
   - '20.2'
   - '21.2'
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Carbon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
   mature_fallback: Venice Uncensored
 - step: '21.2'
   name: Outline Revision
   database_name: Outline Rewrite
-  flow_order: 73
+  flow_order: 75
   phase: J
   runs: sequence
   task_type: synthesis
@@ -1297,7 +1449,7 @@ components:
 - step: '22.6'
   name: Recipe Builder
   database_name: Recipe Builder
-  flow_order: 74
+  flow_order: 76
   phase: K
   runs: on_demand
   task_type: synthesis
@@ -1314,7 +1466,7 @@ components:
 - step: '22.5'
   name: Chapter Brief
   database_name: Brief Writer (Chapter)
-  flow_order: 75
+  flow_order: 77
   phase: K
   runs: per_chapter
   task_type: synthesis
@@ -1324,27 +1476,15 @@ components:
   - '21.2'
   category: Building Blocks
   candidates:
-    primary: GPT-6.1 Sol
-    comparable: MiMo-V2.6-Pro (least-gap — not parity)
-- step: '23'
-  name: Plot Picks
-  database_name: Plot Selector
-  flow_order: 76
-  phase: K
-  runs: per_chapter
-  task_type: extraction
-  swarm: full
-  jev: settles
-  needs:
-  - '22.5'
-  category: Building Blocks
-  candidates:
-    primary: GPT-6.1 Sol
-    comparable: MiMo-V2.6-Pro (least-gap — not parity)
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship scenes)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, MiniMax M4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
 - step: '24'
   name: Cast Picks
   database_name: Character Selector (Chapter)
-  flow_order: 77
+  flow_order: 78
   phase: K
   runs: per_chapter
   task_type: extraction
@@ -1359,7 +1499,7 @@ components:
 - step: '25'
   name: World Picks
   database_name: Worldbuilding Selector (Chapter)
-  flow_order: 78
+  flow_order: 79
   phase: K
   runs: per_chapter
   task_type: extraction
@@ -1369,12 +1509,12 @@ components:
   - '22.5'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Neon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
 - step: NEW-14
   name: Fiction Tropes
   database_name: Fiction Tropes Generator
-  flow_order: 79
+  flow_order: 80
   phase: K
   runs: sequence
   task_type: ideation
@@ -1391,22 +1531,25 @@ components:
 - step: '27'
   name: Scene Plan
   database_name: Plot Scene Brief
-  flow_order: 80
+  flow_order: 81
   phase: K
   runs: per_chapter
   task_type: synthesis
   swarm: light
   jev: advises
   needs:
-  - '23'
+  - '22.5'
   category: Building Blocks
   candidates:
-    primary: GPT-6.1 Sol
-    comparable: MiMo-V2.6-Pro (least-gap — not parity)
+    primary: GPT-6.2 Sol
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GLM-5.4, Amazon Ergo
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
 - step: '29'
   name: Setting Notes
   database_name: Worldbuilding Scene Brief
-  flow_order: 81
+  flow_order: 82
   phase: K
   runs: per_chapter
   task_type: synthesis
@@ -1416,12 +1559,15 @@ components:
   - '25'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Argon
-    comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
+    primary: Gemini 4 Carbon (or Gemini 4 Neon for multi-book series)
+    comparable: Kimi K3.1 Pro
+    fallback: MiniMax M4, Hy4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
 - step: '27.5'
   name: Character State
   database_name: Character State Examiner (X1)
-  flow_order: 82
+  flow_order: 83
   phase: K
   runs: per_chapter
   task_type: synthesis
@@ -1437,7 +1583,7 @@ components:
 - step: '28'
   name: Character Notes
   database_name: Character Scene Brief
-  flow_order: 83
+  flow_order: 84
   phase: K
   runs: per_chapter
   task_type: synthesis
@@ -1447,12 +1593,15 @@ components:
   - '27.5'
   category: Building Blocks
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2
+    comparable: Qwen4-Max
+    fallback: MiniMax M4, Claude Opus 5.5
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
 - step: '30'
   name: Timeline Check
   database_name: Chronology Check
-  flow_order: 84
+  flow_order: 85
   phase: K
   runs: per_chapter
   task_type: verdict
@@ -1469,13 +1618,13 @@ components:
   - '29'
   candidates:
     primary: MiMo-V2.6-Pro (least-gap — not parity)
-    comparable: Gemini 4 Argon
+    comparable: Gemini 4 Carbon
     fallback: Kimi K3
   mature_fallback: Venice Uncensored
 - step: '31'
   name: Scene Plan Fix
   database_name: Scene Brief Rewrite
-  flow_order: 85
+  flow_order: 86
   phase: K
   runs: on_failure
   task_type: synthesis
@@ -1485,12 +1634,15 @@ components:
   - '30'
   category: Building Blocks
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2
+    comparable: Qwen4-Max
+    fallback: MiMo-V2.6 Pro, MiniMax M4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
 - step: '32'
   name: First Draft
   database_name: First Draft
-  flow_order: 86
+  flow_order: 87
   phase: K
   runs: per_chapter
   task_type: prose
@@ -1503,32 +1655,12 @@ components:
   - auto-fail checks
   - craft measures
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2
+    comparable: Qwen4-Max
+    fallback: MiniMax M4, Qwen4 35B A3B (local)
 - step: '33'
   name: Continuity Check
   database_name: Chronology Check 2
-  flow_order: 87
-  phase: K
-  runs: per_chapter
-  task_type: verdict
-  swarm: full
-  jev: settles
-  needs:
-  - '32'
-  category: Prose Writing
-  judges:
-  - '32'
-  - '35'
-  - '37'
-  - '38'
-  candidates:
-    primary: Gemini 4 Argon
-    comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
-  mature_fallback: Venice Uncensored
-- step: '34'
-  name: Voice and Style Check
-  database_name: Style Check
   flow_order: 88
   phase: K
   runs: per_chapter
@@ -1544,13 +1676,36 @@ components:
   - '37'
   - '38'
   candidates:
+    primary: Gemini 4 Carbon
+    comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
+  mature_fallback: Venice Uncensored
+- step: '34'
+  name: Voice and Style Check
+  database_name: Style Check
+  flow_order: 89
+  phase: K
+  runs: per_chapter
+  task_type: verdict
+  swarm: full
+  jev: settles
+  needs:
+  - '32'
+  category: Prose Writing
+  judges:
+  - '32'
+  - '35'
+  - '37'
+  - '38'
+  - '38.3'
+  - NEW-05b
+  candidates:
     primary: GPT-6.1 Sol
     comparable: MiMo-V2.6-Pro (least-gap — not parity)
   mature_fallback: Venice Uncensored
 - step: '35'
   name: Rewrite
   database_name: Rewrite
-  flow_order: 89
+  flow_order: 90
   phase: K
   runs: on_failure
   task_type: prose
@@ -1569,7 +1724,7 @@ components:
 - step: '37'
   name: Polish
   database_name: Prose Refinement (seven levels)
-  flow_order: 90
+  flow_order: 91
   phase: K
   runs: per_chapter
   task_type: prose
@@ -1589,7 +1744,7 @@ components:
 - step: '38'
   name: Editing Tools
   database_name: Edit Actions (improve, expand, humanize, etc.)
-  flow_order: 91
+  flow_order: 92
   phase: K
   runs: on_demand
   task_type: prose
@@ -1607,7 +1762,7 @@ components:
 - step: '36'
   name: Character Changes Log
   database_name: Continuity Ledger Update
-  flow_order: 92
+  flow_order: 93
   phase: K
   runs: per_chapter
   task_type: extraction
@@ -1622,7 +1777,7 @@ components:
 - step: '36.5'
   name: Chapter Summary
   database_name: Summarizer and Canon Update
-  flow_order: 93
+  flow_order: 94
   phase: K
   runs: per_chapter
   task_type: synthesis
@@ -1637,7 +1792,7 @@ components:
 - step: '38.1'
   name: Name Sorter
   database_name: Entity Classifier
-  flow_order: 94
+  flow_order: 95
   phase: L
   runs: on_demand
   task_type: extraction
@@ -1651,7 +1806,7 @@ components:
 - step: '38.2'
   name: Workshop
   database_name: Workshop Chat
-  flow_order: 95
+  flow_order: 96
   phase: L
   runs: on_demand
   task_type: synthesis
@@ -1660,12 +1815,12 @@ components:
   needs: []
   category: Sales & Marketing
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Neon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
 - step: '38.4'
   name: Chat to Notes
   database_name: Chat Extractor
-  flow_order: 96
+  flow_order: 97
   phase: L
   runs: on_demand
   task_type: extraction
@@ -1679,7 +1834,7 @@ components:
 - step: NEW-15
   name: Proofreader
   database_name: Proofreader (Correctness & House-Style Consistency)
-  flow_order: 97
+  flow_order: 98
   phase: L
   runs: on_demand
   task_type: verdict
@@ -1697,7 +1852,7 @@ components:
 - step: NEW-16
   name: Self-Edit Reports
   database_name: Self-Edit Reports
-  flow_order: 98
+  flow_order: 99
   phase: L
   runs: on_demand
   task_type: code
@@ -1710,7 +1865,7 @@ components:
 - step: NEW-17
   name: Edit Coach
   database_name: Edit Coach
-  flow_order: 99
+  flow_order: 100
   phase: L
   runs: on_demand
   task_type: verdict
@@ -1729,10 +1884,28 @@ components:
     comparable: Claude Fable 5.1
     fallback: Qwen 3.8 Max
   mature_fallback: Venice Uncensored
+- step: NEW-13.2
+  name: Audience Re-check
+  database_name: Target Audience Selector (post-draft re-run)
+  flow_order: 101
+  phase: M
+  runs: sequence
+  task_type: extraction
+  swarm: full
+  jev: settles
+  needs:
+  - '36.5'
+  category: Building Blocks
+  candidates:
+    primary: Gemini 4 Carbon (or Gemini 4 Neon for multi-book series)
+    comparable: Kimi K3.1 Pro
+    fallback: MiniMax M4, Hy4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    Mistral Large 4
 - step: NEW-12
   name: Sensitivity Read
   database_name: Sensitivity / Authenticity Reading
-  flow_order: 100
+  flow_order: 102
   phase: M
   runs: sequence
   task_type: verdict
@@ -1754,7 +1927,7 @@ components:
 - step: NEW-06
   name: Beta Readers
   database_name: Beta / Alpha Reader Management
-  flow_order: 101
+  flow_order: 103
   phase: M
   runs: sequence
   task_type: synthesis
@@ -1764,12 +1937,12 @@ components:
   - '36.5'
   category: Sales & Marketing
   candidates:
-    primary: Gemini 4 Argon
+    primary: Gemini 4 Neon
     comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
 - step: NEW-05a
   name: Line and Copy Edit
   database_name: Line & Copy Correction Pass (execution)
-  flow_order: 102
+  flow_order: 104
   phase: M
   runs: sequence
   task_type: prose
@@ -1785,7 +1958,7 @@ components:
 - step: PROP-01
   name: Assemble and Export
   database_name: Chapter Assembly & Obsidian Export
-  flow_order: 103
+  flow_order: 105
   phase: M
   runs: sequence
   task_type: code
@@ -1800,7 +1973,7 @@ components:
 - step: NEW-21
   name: Interior Art
   database_name: Interior Art (Chapter Heads, Ornaments)
-  flow_order: 104
+  flow_order: 106
   phase: M
   runs: sequence
   task_type: media
@@ -1812,13 +1985,13 @@ components:
   category: Sales & Marketing
   modality: Image
   candidates:
-    primary: FLUX.2
-    comparable: Qwen-Image
-    fallback: Z-Image Turbo
+    primary: FLUX.2 Pro
+    comparable: 'Qwen-Image: Text to Image'
+    fallback: Z-Image-Turbo Text to Image
 - step: NEW-07
   name: Typesetting
   database_name: Retail Formatting / Typesetting / ISBN / Front-&-Back Matter
-  flow_order: 105
+  flow_order: 107
   phase: M
   runs: sequence
   task_type: code
@@ -1833,7 +2006,7 @@ components:
 - step: NEW-05b
   name: Proofread
   database_name: Proof Correction Pass (on typeset pages)
-  flow_order: 106
+  flow_order: 108
   phase: M
   runs: sequence
   task_type: prose
@@ -1844,12 +2017,13 @@ components:
   category: Prose Writing
   gate_after: Author signs off the proof
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Gemini 4 Carbon, Claude Fable 5.2
+    comparable: Kimi K3.1 Pro, Mistral Large 4
+    fallback: GPT-6.1 Sol, Pareto Latest
 - step: '40'
   name: Blurb
   database_name: Book Blurb
-  flow_order: 107
+  flow_order: 109
   phase: N
   runs: sequence
   task_type: ideation
@@ -1857,6 +2031,7 @@ components:
   jev: advises
   needs:
   - '36.5'
+  - NEW-13.2
   category: Sales & Marketing
   candidates:
     primary: Claude Fable 5.1
@@ -1864,7 +2039,7 @@ components:
 - step: NEW-09
   name: Agent Submission
   database_name: Query / Submission Synopsis & Pitch
-  flow_order: 108
+  flow_order: 110
   phase: N
   runs: on_demand
   task_type: ideation
@@ -1873,6 +2048,7 @@ components:
   needs:
   - '11'
   - '36.5'
+  - NEW-13.2
   category: Sales & Marketing
   candidates:
     primary: Claude Fable 5.1
@@ -1880,7 +2056,7 @@ components:
 - step: NEW-08
   name: Cover Brief
   database_name: Cover Brief
-  flow_order: 109
+  flow_order: 111
   phase: N
   runs: sequence
   task_type: ideation
@@ -1895,7 +2071,7 @@ components:
 - step: NEW-22
   name: Cover Art
   database_name: Cover Art
-  flow_order: 110
+  flow_order: 112
   phase: N
   runs: sequence
   task_type: media
@@ -1909,12 +2085,12 @@ components:
   modality: Image
   candidates:
     primary: GPT Image 2
-    comparable: Ideogram
-    fallback: Qwen-Image
+    comparable: 'Ideogram v4: Text to Image'
+    fallback: 'Qwen-Image: Text to Image'
 - step: NEW-10
   name: Launch Plan
   database_name: Author Bio / Platform / ARC / Pricing / Distribution
-  flow_order: 111
+  flow_order: 113
   phase: N
   runs: sequence
   task_type: synthesis
@@ -1929,7 +2105,7 @@ components:
 - step: '43'
   name: Marketing Copy
   database_name: Marketing, Promotion & Sales Copy
-  flow_order: 112
+  flow_order: 114
   phase: N
   runs: sequence
   task_type: ideation
@@ -1944,7 +2120,7 @@ components:
 - step: NEW-23
   name: Marketing Visuals
   database_name: Marketing Visuals
-  flow_order: 113
+  flow_order: 115
   phase: N
   runs: sequence
   task_type: media
@@ -1956,13 +2132,13 @@ components:
   category: Sales & Marketing
   modality: Image
   candidates:
-    primary: FLUX.2
-    comparable: Qwen-Image
-    fallback: Z-Image Turbo
+    primary: FLUX.2 Pro
+    comparable: 'Qwen-Image: Text to Image'
+    fallback: Z-Image-Turbo Text to Image
 - step: '41'
   name: Audiobook Script
   database_name: Audiobook Script
-  flow_order: 114
+  flow_order: 116
   phase: N
   runs: on_demand
   task_type: prose
@@ -1977,7 +2153,7 @@ components:
 - step: NEW-24
   name: Audiobook Narration
   database_name: Audiobook Narration
-  flow_order: 115
+  flow_order: 117
   phase: N
   runs: on_demand
   task_type: media
@@ -1988,13 +2164,13 @@ components:
   category: Sales & Marketing
   modality: Speech
   candidates:
-    primary: ElevenLabs v3
-    comparable: Gemini 3.1 Flash TTS
+    primary: Fish Audio S2 Pro
+    comparable: Gemini 3.1 Flash TTS Preview
     fallback: Chatterbox
 - step: NEW-25
   name: Narration Check
   database_name: Narration Check
-  flow_order: 116
+  flow_order: 118
   phase: N
   runs: on_demand
   task_type: verdict
@@ -2007,14 +2183,16 @@ components:
   - script comparison
   judges:
   - NEW-24
+  - NEW-27
+  - NEW-28
   candidates:
     primary: Qwen3.8 Omni Flash
-    comparable: MiMo-V2-Omni
+    comparable: MiMo V2.6 Flash
     fallback: Nemotron 3 Nano Omni
 - step: '42'
   name: Book Trailer
   database_name: Cinematic Storyboard & Trailer Script
-  flow_order: 117
+  flow_order: 119
   phase: N
   runs: on_demand
   task_type: ideation
@@ -2029,7 +2207,7 @@ components:
 - step: NEW-27
   name: Music
   database_name: Music
-  flow_order: 118
+  flow_order: 120
   phase: N
   runs: on_demand
   task_type: media
@@ -2040,13 +2218,13 @@ components:
   category: Sales & Marketing
   modality: Music
   candidates:
-    primary: Lyria 3 Pro
-    comparable: MiniMax Music 3
-    fallback: ACE-Step
+    primary: 'Lyria 3 Pro Preview, MiniMax Music 3: Text to Music'
+    comparable: ACE-Step 1.5 Music Generation AIO
+    fallback: ACE-Step 1.5 Music Generation AIO, Lyria 3 Pro Preview
 - step: NEW-28
   name: Sound Effects
   database_name: Sound Effects
-  flow_order: 119
+  flow_order: 121
   phase: N
   runs: on_demand
   task_type: media
@@ -2057,13 +2235,13 @@ components:
   category: Sales & Marketing
   modality: Sound
   candidates:
-    primary: ElevenLabs Sound Effects
-    comparable: Stable Audio Open
-    fallback: Stability Text To Audio
+    primary: 'Stable Audio 2.5: Text to Audio, Stability Audio 2.5: Audio Inpainting'
+    comparable: ElevenLabs SFX v3 (external)
+    fallback: ElevenLabs SFX v3 (external)
 - step: NEW-26
   name: Trailer Video
   database_name: Trailer Video
-  flow_order: 120
+  flow_order: 122
   phase: N
   runs: on_demand
   task_type: media
@@ -2076,13 +2254,13 @@ components:
   category: Sales & Marketing
   modality: Video
   candidates:
-    primary: Seedance 2.0
-    comparable: Wan 2.2
-    fallback: LTX-2
+    primary: 'Seedance 2.5: Text to Video'
+    comparable: 'Wan 3.0: Text to Video'
+    fallback: 'LTX-2.5: Text to Video'
 - step: NEW-29
   name: Trailer Assembly
   database_name: Trailer Assembly
-  flow_order: 121
+  flow_order: 123
   phase: N
   runs: on_demand
   task_type: code
@@ -2098,7 +2276,7 @@ components:
 - step: NEW-11
   name: Translations
   database_name: Translation & Other Derivatives
-  flow_order: 122
+  flow_order: 124
   phase: N
   runs: on_demand
   task_type: ideation

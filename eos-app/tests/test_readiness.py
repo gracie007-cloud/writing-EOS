@@ -35,22 +35,17 @@ def names(rep, state):
 
 
 def test_every_component_has_a_state(rep):
-    assert rep["counts"] == {"ready": 110, "degraded": 1, "blocked": 6, "code": 6}
+    assert rep["counts"] == {"ready": 124, "code": 6}
 
 
-def test_media_components_whose_models_have_no_id_are_blocked_with_the_reason(rep):
-    assert names(rep, "blocked") == ["Visual References", "Map Maker", "Interior Art", "Marketing Visuals",
-                                     "Sound Effects", "Trailer Video"]
-    sfx = next(r for r in rep["components"] if r.name == "Sound Effects")
-    assert sfx.reasons == ("ElevenLabs Sound Effects has no provider model ID yet",
-                           "Stable Audio Open has no provider model ID yet",
-                           "Stability Text To Audio has no provider model ID yet")
+def test_media_components_run_now_their_models_have_ids(rep):
+    # the media models carry Comfy Cloud and OpenRouter IDs from the proprietary catalog (2026-11-25)
+    assert names(rep, "blocked") == []
 
 
-def test_a_full_tier_component_with_one_expert_is_degraded(rep):
-    assert names(rep, "degraded") == ["Target Audience"]
-    aud = next(r for r in rep["components"] if r.name == "Target Audience")
-    assert aud.reasons == ("the Full tier cross-checks with a second expert, and it has one",)
+def test_nothing_is_degraded(rep):
+    # every Full-tier component has its second expert (Target Audience's came from a catalog pairing until D46)
+    assert names(rep, "degraded") == []
 
 
 def test_a_component_running_on_a_later_expert_is_degraded(W, R, RT):
@@ -65,29 +60,37 @@ def test_a_component_running_on_a_later_expert_is_degraded(W, R, RT):
 def test_a_ready_component_still_says_what_it_lacks(rep):
     cover = next(r for r in rep["components"] if r.name == "Cover Art")
     assert cover.state == "ready"
-    assert cover.notes == ("no provider model ID yet for Ideogram, Qwen-Image",
-                           "every expert is on OpenRouter: an outage there stops it",
-                           "no model may handle mature material")
+    assert cover.notes == ()
     interview = next(r for r in rep["components"] if r.name == "Character Interview")
-    assert "nothing checks its work" in interview.notes
+    assert interview.state == "ready" and interview.notes == ()      # Voice and Style Check now judges it
 
 
 def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep):
     stopped = rep["outage"]["Concentrate AI"]
     per_chapter = {c.step for c in chapter_loop(W)}
-    assert len(stopped) == 106 and sum(c.step in per_chapter for c in stopped) == 17
-    assert [len(rep["outage"][p]) for p in ("OpenRouter", "ElevenLabs", "Featherless AI", "Comfy Cloud")] == [4, 1, 0, 0]
+    # Idea Intake's local fallback (Qwen4 35B A3B on OpenRouter) keeps it running, and Audience Comp Check leads on
+    # OpenRouter (Sonar Deep Research): 103, not 105
+    assert len(stopped) == 103 and sum(c.step in per_chapter for c in stopped) == 14
+    assert [len(rep["outage"][p]) for p in ("OpenRouter", "Featherless AI", "Comfy Cloud")] == [0, 0, 5]
+    # media is called on Comfy Cloud first (the Author, 2026-11-25), so these have no expert elsewhere; Sound Effects
+    # falls back to ElevenLabs SFX v3 (the Author, 2026-11-27)
+    assert [c.name for c in rep["outage"]["Comfy Cloud"]] == ["Visual References", "Map Maker", "Interior Art",
+                                                              "Marketing Visuals", "Trailer Video"]
     # a second route for the two workhorse models keeps their components running
     twins = [replace(m, key=f"openrouter-{m.model_id}", provider="OpenRouter")
              for m in R.models if m.name in ("Claude Fable 5.1", "Kimi K3")]
     reg = Registry(R.version, R.models + twins, {m.key: m for m in R.models + twins}, [])
-    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) < 106 - 40
+    # (40 once Pen Name and Style moved to Claude Fable 5.2 / Qwen4-Max, D51; 39 once Story Dossier moved to Gemini 4 Carbon / Kimi K3.1 Pro, D53)
+    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 103 - 39
 
 
 def test_open_items_are_named(rep, W):
     text = render(rep, W)
     assert not rep["jev_in_roster"] and "Jev (typesafe/jev-1.14) has no row in the roster" in text
     assert "Mature Fallback still open (2): Visual Consistency Check, Narration Check" in text
-    assert "Writers nothing checks (3): Character Interview, Proofread, Music" in text
-    assert "No route for mature material (90)" in text
-    assert "Concentrate AI: 106 components (17 of them run in every chapter)" in text
+    assert "Writers nothing checks" not in text            # every writer and media component has a checker
+    # D33: text hands mature passages to the tier; the media components now have open models for them
+    assert "No route for mature material" not in text
+    assert ("Mature tier: 62 models, 63 routes (Featherless AI 61, OpenRouter 2), fitted to 212 subgenres · "
+            "40 fine-tune bases recorded, never called") in text
+    assert "Concentrate AI: 103 components (14 of them run in every chapter)" in text

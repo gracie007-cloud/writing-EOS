@@ -38,7 +38,7 @@ The owner is not a professional developer. When you finish a task:
 ## Commands (target)
 ```
 python -m eos_bakeoff run --step first_draft            # all candidate models, 3 runs each
-python -m eos_bakeoff run --step chronology_check --models gemini4,kimi_k3
+python -m eos_bakeoff run --step chronology_check --models kimi_k3,glm_53
 python -m eos_bakeoff score --step character_selector   # automatic scoring
 python -m eos_bakeoff sheet --step first_draft          # blind human review sheet
 python -m eos_bakeoff report                            # results table + CSV export

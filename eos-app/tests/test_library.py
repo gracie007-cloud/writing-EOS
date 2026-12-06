@@ -62,8 +62,10 @@ def test_pools_used_by_a_component(M):
     assert "Character Building (epithet words)" not in pools_used_by("6.61", M)["reads"]   # no reader until the Author names one
     assert pools_used_by("3", M) == {"reads": ["Pen Names Pool", "Narrative Genres Pool", "Content Levels"], "writes": []}
     assert pools_used_by("32", M) == {"reads": ["Content Levels"], "writes": []}
-    assert pools_used_by("14", M) == {"reads": ["Character Pool", "Conflict and Structure Map", "Themes in Literature"],
+    assert pools_used_by("14", M) == {"reads": ["Character Pool", "Themes in Literature"],
                                       "writes": []}                    # drafts the arc entry; the Story Bible finishes it
+    # the Plot Selector picks the structure from the map (the Author, 2026-12-06)
+    assert pools_used_by("23", M) == {"reads": ["Conflict and Structure Map", "Themes in Literature"], "writes": []}
     assert pools_used_by("19", M)["writes"] == ["Character Arc and Theme"]
     assert "Character Pool" in pools_used_by("10", M)["reads"]          # Worldbuilding takes the pool's setting cards
     assert pools_used_by("13.4", M) == {"reads": [], "writes": []}   # arc entries wait for the structure

@@ -6,8 +6,8 @@ from dataclasses import replace
 import pytest
 
 from eos_app.registry import Registry, RegistryError, candidate_name, least_gap, load_models
-from eos_app.router import (RoutingError, choose_checker, choose_writer, experts, load_routing, route,
-                            same_model_report, writer_models)
+from eos_app.router import (checker_models, RoutingError, choose_checker, choose_writer, experts, load_routing, route,
+                            mature_ok, same_model_report, writer_models)
 from eos_app.workflow import load_components
 
 
@@ -31,16 +31,20 @@ def model(R, name):
 
 
 def test_the_registry_holds_every_roster_model_with_a_provider(R):
-    assert Counter(m.provider for m in R.models) == {"Hugging Face": 153, "Featherless AI": 47, "Concentrate AI": 42,
-                                                      "OpenRouter": 25, "Unsloth Desktop": 7, "ElevenLabs": 3,
-                                                      "Comfy Cloud": 11}
-    assert {m.modality for m in R.models} == {"", "Image", "Video", "Speech", "Music", "Sound", "Speech-to-text"}
+    # the roster, with the models the three Notion catalogs and the register add (D33)
+    # the live roster of 2026-11-25 (418 rows); ElevenLabs is not in it, but the proprietary catalog adds SFX v3
+    # 2026-12-05: twelve models of Oct-Dec 2026 from the catalogs, nine on Concentrate AI and three on OpenRouter
+    assert Counter(m.provider for m in R.models) == {"Hugging Face": 252, "Featherless AI": 85, "Concentrate AI": 59,
+                                                      "OpenRouter": 26, "Unsloth Desktop": 8, "Comfy Cloud": 15,
+                                                      "ElevenLabs": 1}        # SFX v3, from the proprietary catalog (2026-11-27)
+    assert {m.modality for m in R.models} == {"", "Image", "Video", "Speech", "Music", "Sound"}
     assert len({m.key for m in R.models}) == len(R.models)
 
 
 def test_mistyped_roster_rows_are_reported_not_guessed(R):
-    assert sum("listed twice" in p for p in R.problems) == 5
-    assert sum("disagree" in p for p in R.problems) == 5
+    # corrected in Notion (2026-11-25): three rows that held another model's ID, and a duplicate row removed
+    assert sum("listed twice" in p for p in R.problems) == 0
+    assert sum("disagree" in p for p in R.problems) == 0
 
 
 @pytest.mark.parametrize("cell, name", [
@@ -54,7 +58,7 @@ def test_model_cells_are_read_without_their_notes(cell, name):
 
 
 def test_spellings_from_both_databases_resolve_to_one_model(R):
-    assert R.resolve("MiMo-V2.6-Pro (least-gap — not parity)") is R.resolve("MiMo-2.6-Pro") is model(R, "MiMo-2.6 Pro")
+    assert R.resolve("MiMo-V2.6-Pro (least-gap — not parity)") is R.resolve("MiMo-2.6-Pro") is model(R, "MiMo-V2.6 Pro")
     assert R.resolve("GLM-5.3-Flash") is model(R, "GLM 5.3 Flash")
     assert R.resolve("Kimi  K3") is model(R, "Kimi K3")
     assert least_gap("None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)")
@@ -68,7 +72,9 @@ def test_every_model_component_has_a_line_of_experts(W, R):
 
 def test_experts_run_primary_then_comparable(W, R):
     assert [(s, m.name) for s, m in experts(W.by_step["NEW-14"], R)] == [("primary", "Claude Fable 5.1"), ("comparable", "Kimi K3")]
-    assert [(s, m.name) for s, m in experts(W.by_step["NEW-13"], R)] == [("primary", "GLM 5.3 Flash")]   # open-weight primary
+    # a lone open-weight primary still gets its catalog pairing as the second expert
+    lone = replace(W.by_step["NEW-13"], candidates={"primary": "GLM 5.3 Flash", "comparable": None})
+    assert [(s, m.name) for s, m in experts(lone, R)] == [("primary", "GLM 5.3 Flash"), ("fallback", "MiMo V2.6 Flash")]
 
 
 def test_each_provider_has_its_route(R, RT):
@@ -79,10 +85,10 @@ def test_each_provider_has_its_route(R, RT):
 
 
 def test_a_checker_steps_past_the_model_that_wrote_the_text(W, R, RT):
-    canon = W.by_step["19.3"]                     # Canon Check: MiMo-2.6 Pro, GPT-6.1 Sol, DeepSeek V4 Pro 0813
-    assert [m.name for _, m in experts(canon, R)] == ["MiMo-2.6 Pro", "GPT-6.1 Sol", "DeepSeek V4 Pro 0813"]
-    assert choose_checker(canon, model(R, "MiMo-2.6 Pro"), R, RT).name == "GPT-6.1 Sol"
-    assert choose_checker(canon, model(R, "Gemini 4 Argon"), R, RT).name == "MiMo-2.6 Pro"
+    canon = W.by_step["19.3"]                     # Canon Check: MiMo-V2.6 Pro, GPT-6.1 Sol, DeepSeek V4 Pro 0813
+    assert [m.name for _, m in experts(canon, R)] == ["MiMo-V2.6 Pro", "GPT-6.1 Sol", "DeepSeek V4 Pro 0813"]
+    assert choose_checker(canon, model(R, "MiMo-V2.6 Pro"), R, RT).name == "GPT-6.1 Sol"
+    assert choose_checker(canon, model(R, "Gemini 4 Neon"), R, RT).name == "MiMo-V2.6 Pro"
 
 
 def test_mature_text_both_experts_refused_goes_to_venice(W, R, RT):
@@ -92,19 +98,21 @@ def test_mature_text_both_experts_refused_goes_to_venice(W, R, RT):
     assert choose_checker(cont, writer, R, RT, mature=True, refused=refused).name == "Venice Uncensored"
     with pytest.raises(RoutingError):                                # Venice is only for mature text
         choose_checker(cont, writer, R, RT, mature=False, refused=refused)
-    with pytest.raises(RoutingError):
-        choose_checker(cont, writer, R, RT, mature=True, refused=refused, down={model(R, "Venice Uncensored").key})
+    # with Venice down, the writer's own Comparable (an uncensored model on Featherless) judges it
+    other = choose_checker(cont, writer, R, RT, mature=True, refused=refused, down={model(R, "Venice Uncensored").key})
+    assert other.name == writer.comparable and other.ident != writer.ident
 
 
 def test_prose_writers_use_genre_fine_tunes_and_mature_text_needs_one(W, R, RT):
     draft = W.by_step["32"]
     assert draft.writes_prose and not W.by_step["33"].writes_prose
-    assert choose_writer(draft, R, RT, genre="Space Opera").name == "Claude Fable 5.1"      # nothing tagged yet: stand-in
-    with pytest.raises(RoutingError):
-        writer_models(draft, R, RT, genre="Space Opera", mature=True)
-    tuned = replace(model(R, "DavidAU/Qwen3.6-27B-F451-AND-TRI-Polar-Ultra-Pro-Writer-Uncensored-Heretic"), genre="Space Opera")
+    assert choose_writer(draft, R, RT, genre="Epistolary Cookery").name == "Claude Fable 5.2"   # nothing fitted: stand-in
+    with pytest.raises(RoutingError, match="no mature-tier model is fitted to Epistolary Cookery"):
+        writer_models(draft, R, RT, genre="Epistolary Cookery", mature=True)
+    tuned = replace(model(R, "DavidAU/Qwen3.6-27B-F451-AND-TRI-Polar-Ultra-Pro-Writer-Uncensored-Heretic"),
+                    genres=("Epistolary Cookery",))
     reg = Registry(R.version, [tuned] + R.models, {**R.by_key, tuned.key: tuned}, [])
-    pick = choose_writer(draft, reg, RT, genre="Space Opera", mature=True)
+    pick = choose_writer(draft, reg, RT, genre="Epistolary Cookery", mature=True)
     assert pick is tuned and route(pick, RT) == "featherless"
 
 
@@ -114,10 +122,228 @@ def test_no_checker_shares_its_primary_with_what_it_judges(W, R):
 
 def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     evaluators = [c for c in W.components if c.is_evaluation]
-    assert len(evaluators) == 21
+    assert len(evaluators) == 22
     assert {c.step for c in evaluators if c.mature_fallback is None} == {"NEW-20", "NEW-25"}   # left open
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
-    assert all(c.mature_fallback is None for c in W.components if not c.is_evaluation)
+    # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
+    # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54)
+    assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
+        "1", "1.1", "2", "4.1", "5", "9", "11", "19", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2"}
+    assert not any(c.mature_fallback for c in W.components if c.makes_media)
+
+
+def test_a_writing_component_takes_mature_text_to_its_dark_lane(W, R, RT):
+    # Restructured Note-Taker and Brief Generator (the Author, 2026-12-05). The lane's first model is a Hugging Face
+    # fine-tune base, which the mature tier never calls, so the next models in the cell take the passage.
+    notes = [m.name for m in writer_models(W.by_step["1.1"], R, RT, mature=True)]
+    assert notes[:2] == ["DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking",
+                     "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    plan = writer_models(W.by_step["27"], R, RT, mature=True)
+    assert [m.name for m in plan[:2]] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP",
+                                          "DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking"]
+    assert all(mature_ok(m, RT) for m in plan)
+    # then the 40B Deckard's own Fallback from the database (it is Hugging Face only), then the rest of the database
+    assert plan[2].name == "DavidAU/Qwen3.5-21B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking"
+    assert len(plan) == 3                       # no subgenre given, so no genre-fitted models join (D52)
+    assert choose_writer(W.by_step["27"], R, RT).name == "GPT-6.2 Sol"            # ordinary text: its own experts
+
+
+def test_idea_intake_follows_the_braindump_engine(W, R, RT):
+    # Restructured Braindump Engine (the Author, 2026-12-05): Mode 1 is the line, Mode 4 the Mature Fallback
+    intake = W.by_step["1"]
+    assert [m.name for m in writer_models(intake, R, RT)] == ["Claude Fable 5.2", "Qwen4-Max", "MiniMax M4",
+                                                              "Qwen4 35B A3B"]
+    # the 40B and 42B in the dark lane are Hugging Face fine-tune bases, never called: Fable-Fusion takes it
+    dark = writer_models(intake, R, RT, mature=True)
+    assert dark[0].name == "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"
+    assert all(mature_ok(m, RT) for m in dark)
+
+
+def test_brainstorm_follows_the_brainstorming_engine(W, R, RT):
+    # Restructured Brainstorming Engine (the Author, 2026-12-05): controlled lateral divergence is the line
+    bs = W.by_step["38.5"]
+    assert [m.name for m in writer_models(bs, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                          "GLM-5.4"]
+    # its dark lane names no model the tier may call: the 48B and 40B are Hugging Face fine-tune bases, and the
+    # ERNIE 4.5 37B Brainstorm20x is not in the Abliterated & Uncensored catalog (D36); the book's mature tier writes
+    lane = R.resolve_all(bs.mature_fallback)
+    assert len(lane) == 3 and not any(mature_ok(m, RT) for m in lane)
+    dark = writer_models(bs, R, RT, mature=True, genre="Gothic Fiction")
+    assert dark and all(mature_ok(m, RT) for m in dark)
+
+
+def test_story_pitch_follows_the_story_pitch_generator(W, R, RT):
+    # Restructured Story Pitch Generator (the Author, 2026-12-05): narrative extraction and structural pitches are the line
+    sp = W.by_step["5"]
+    assert [m.name for m in writer_models(sp, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                          "GLM-5.4"]
+    # its dark lane: the 40B Deckard is a Hugging Face fine-tune base and Grok 4.7 is not in the Abliterated &
+    # Uncensored catalog (D36), so Fable-Fusion on Featherless AI writes the mature pitch
+    lane = R.resolve_all(sp.mature_fallback)
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    dark = writer_models(sp, R, RT, mature=True)
+    assert dark[0].name == "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"
+    assert all(mature_ok(m, RT) for m in dark)
+
+
+def test_plot_selector_follows_the_plot_selector_page(W, R, RT):
+    # Restructured Plot Selector (the Author, 2026-12-06, D44): the THINK Team Lead is the line; the co-leads are recorded
+    pp = W.by_step["23"]
+    # it picks the book's plot structure once (the Author, 2026-12-06, D45): Structure Fit, after the arc, taken over
+    # from Cast and Structure, now Cast Map, which drafts the arc entries on the chosen structure's beats
+    cast = W.by_step["14"]
+    assert (pp.name, pp.phase, pp.runs, pp.needs) == ("Plot Selector", "G", "sequence", ["13.4"])
+    assert pp.flow_order == cast.flow_order - 1 and "23" in cast.needs and cast.name == "Cast Map"
+    assert pp.code == ["structure fit totals", "Kishotenketsu flag"] and cast.code == ["vacancy rule"]
+    assert pp.gate_after is None and "structure" in W.by_step["15"].gate_after      # the Author approves it there
+    assert [m.name for m in writer_models(pp, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                          "GLM-5.4"]
+    # its dark lane: the 40B Deckard and the 48B Savant-Commander are Hugging Face only, so Fable-Fusion on
+    # Featherless AI is the one the app can call
+    lane = R.resolve_all(pp.mature_fallback)
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    dark = writer_models(pp, R, RT, mature=True)
+    assert dark[0].name == "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"
+    assert all(mature_ok(m, RT) for m in dark)
+
+
+def test_target_audience_follows_the_target_audience_selector(W, R, RT):
+    # Restructured Target Audience Selector (the Author, 2026-12-06, D46): the THINK Team Lead replaces GLM 5.3 Flash
+    ta = W.by_step["NEW-13"]
+    assert [m.name for m in writer_models(ta, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol", "GLM-5.4"]
+    # its dark/explicit audit lane: the 40B Deckard is Hugging Face only and Mistral Large 4 is not uncensored, so
+    # Fable-Fusion on Featherless AI is the one the app calls
+    lane = R.resolve_all(ta.mature_fallback)
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+
+
+def test_genre_pack_builder_follows_the_literary_genre_selector(W, R, RT):
+    # Restructured Literary Genre Selector (the Author, 2026-12-06, D48): the THINK Primary Lead replaces GPT-6.1 Sol
+    gp = W.by_step["4.1"]
+    assert [m.name for m in writer_models(gp, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol", "GLM-5.4"]
+    # its dark/uncensored genre audit lane: only Fable-Fusion on Featherless AI is callable and uncensored
+    lane = R.resolve_all(gp.mature_fallback)
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    # the Author approves the genre at its own gate, before Pen Name and Style reads it (D48)
+    assert gp.gate_after == "Author approves the genre" and "4.1" in W.by_step["3"].needs
+
+
+def test_story_setup_follows_the_manuscript_type_selector(W, R, RT):
+    # Restructured Manuscript Type Selector (the Author, 2026-12-06, D49): the THINK Team Lead replaces GPT-6.1 Sol
+    ss = W.by_step["2"]
+    assert [m.name for m in writer_models(ss, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol", "GLM-5.4"]
+    # its dark format-architecture lane: the Deckard is Hugging Face only and Qwen4 35B A3B is clean, so Fable-Fusion
+    lane = R.resolve_all(ss.mature_fallback)
+    assert [m.name for m in lane] == ["DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking",
+                                      "Qwen4 35B A3B", "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert ss.gate_after == "Author confirms manuscript type"
+
+
+def test_synopsis_follows_the_synopsis_generator(W, R, RT):
+    # Restructured Synopsis Generator (the Author, 2026-12-06, D50): the THINK Team Lead replaces Claude Opus 5.5
+    sy = W.by_step["11"]
+    assert [m.name for m in writer_models(sy, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol", "GLM-5.4"]
+    lane = R.resolve_all(sy.mature_fallback)
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert sy.gate_after == "Author approves Plot Blueprint and synopsis"
+
+
+def test_pen_name_and_style_follows_the_pen_name_selector(W, R, RT):
+    # Restructured Pen Name Selector (the Author, 2026-12-06, D51): the EXPERIENCE Team Lead replaces Claude Fable 5.1
+    pn = W.by_step["3"]
+    assert [m.name for m in writer_models(pn, R, RT)] == ["Claude Fable 5.2", "Qwen4-Max", "MiniMax M4", "MiMo-V2.6 Pro"]
+    assert pn.mature_fallback is None and pn.gate_after == "Author picks the pen name"
+
+
+def test_story_dossier_follows_the_story_dossier_scope(W, R, RT):
+    # Restructured Story Dossier Scope (the Author, 2026-12-06, D53): the KNOW Team Lead replaces Claude Opus 5.5 / Kimi K3
+    sd = W.by_step["9"]
+    assert [m.name for m in writer_models(sd, R, RT)][:4] == ["Gemini 4 Carbon", "Kimi K3.1 Pro", "MiniMax M4", "Hy4"]
+    # its dark dossier lane: the Deckard is Hugging Face only and Qwen4 35B A3B is clean, so Fable-Fusion
+    lane = R.resolve_all(sd.mature_fallback)
+    assert [m.name for m in lane][:3] == ["DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking",
+                                          "Qwen4 35B A3B", "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert sd.gate_after is None and sd.runs == "cross_cutting"
+
+
+def test_story_bible_follows_the_story_bible_generator(W, R, RT):
+    # Restructured Story Bible Generator (the Author, 2026-12-06, D54): the KNOW Team Lead keeps Gemini 4 Neon and gains
+    # Kimi K3.1 Pro, Muse Wonder and MiniMax M4 in place of the least-gap MiMo-V2.6-Pro
+    sb = W.by_step["19"]
+    assert [m.name for m in writer_models(sb, R, RT)][:4] == ["Gemini 4 Neon", "Kimi K3.1 Pro", "Muse Wonder", "MiniMax M4"]
+    lane = R.resolve_all(sb.mature_fallback)
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    # the page's Author Final Canon Lock is the existing gate after the Canon Challenger
+    assert sb.gate_after is None and W.by_step["19.4"].gate_after == "Story Bible lock (Author)"
+
+
+def test_target_audience_has_a_live_comp_check_and_a_post_draft_recheck(W, R, RT):
+    # the Author switched on the Target Audience Selector's live comp lane and its re-run (2026-12-06, D47)
+    comps, recheck = W.by_step["NEW-13.1"], W.by_step["NEW-13.2"]
+    assert (comps.name, comps.runs, comps.flow_order, comps.needs) == ("Audience Comp Check", "on_demand", None, ["NEW-13"])
+    assert [(m.name, m.provider) for m in writer_models(comps, R, RT)] == [("Sonar Deep Research", "OpenRouter"),
+                                                                          ("Gemini 4 Carbon", "Concentrate AI"),
+                                                                          ("Kimi K3.1 Pro", "Concentrate AI")]
+    # the re-check runs on every book once the last chapter is summarized, first in Finishing, on the 1M-context lane
+    assert (recheck.name, recheck.runs, recheck.phase, recheck.needs) == ("Audience Re-check", "sequence", "M", ["36.5"])
+    assert recheck.flow_order == W.by_step["NEW-12"].flow_order - 1
+    assert [m.name for m in writer_models(recheck, R, RT)] == ["Gemini 4 Carbon", "Kimi K3.1 Pro", "MiniMax M4", "Hy4"]
+    # the sales family reads the updated Reader Contract
+    assert "NEW-13.2" in W.by_step["40"].needs and "NEW-13.2" in W.by_step["NEW-09"].needs
+    assert [m.name for m in R.resolve_all(recheck.mature_fallback) if mature_ok(m, RT)] == [
+        "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+
+
+def test_comp_check_verifies_the_pitch_comps_live(W, R, RT):
+    # the Author switched on the Story Pitch Generator's live comp lane (2026-12-05, D41): its own component, on demand
+    cc = W.by_step["5.1"]
+    assert cc.name == "Comp Check" and cc.runs == "on_demand" and cc.flow_order is None and cc.needs == ["5"]
+    assert [(m.name, m.provider) for m in writer_models(cc, R, RT)] == [("Sonar Deep Research", "OpenRouter"),
+                                                                       ("Gemini 4 Carbon", "Concentrate AI"),
+                                                                       ("Kimi K3.1 Pro", "Concentrate AI")]
+    assert cc.mature_fallback is None
+
+
+def test_pitch_voice_and_pitch_check_carry_the_pitch_generators_other_lanes(W, R, RT):
+    # the Author switched on the voice-forward lane and the integrity audit (2026-12-05, D42)
+    voice, check = W.by_step["5.2"], W.by_step["5.3"]
+    assert (voice.name, check.name) == ("Pitch Voice", "Pitch Check")
+    assert voice.runs == "on_demand" and voice.flow_order is None and voice.needs == ["5"]
+    # Pitch Check runs after every Story Pitch (the Author, 2026-12-06, D43): right after it, before Conflict Scoring
+    assert check.runs == "sequence" and check.needs == ["5"]
+    assert check.flow_order == W.by_step["5"].flow_order + 1 == W.by_step["6"].flow_order - 1
+    assert [m.name for m in writer_models(voice, R, RT)] == ["Claude Fable 5.2", "Qwen4-Max", "MiniMax M4", "MiMo-V2.6 Pro"]
+    assert voice.mature_fallback is None                       # mature pitches stay with Story Pitch's dark lane
+    assert check.judges == ["5", "5.2"] and check.mature_fallback == "Venice Uncensored"
+    assert [m.name for m in checker_models(check, R, RT)][:2] == ["Gemini 4 Carbon", "Kimi K3.1 Pro"]
+
+
+def test_fact_base_follows_the_research_intelligence_engine(W, R, RT):
+    # Restructured Narrative Research Intelligence Engine (the Author, 2026-12-05): the KNOW lead is the line
+    fb = W.by_step["NEW-03"]
+    assert [m.name for m in writer_models(fb, R, RT)] == ["Gemini 4 Carbon", "Kimi K3.1 Pro", "MiniMax M4", "Hy4"]
+    assert fb.mature_fallback is None
+
+
+def test_web_research_is_live_web_discovery_on_its_own(W, R, RT):
+    # the Author lifted D13's no-web rule for research (2026-12-05, D39): Layer 2 is a component of its own
+    web = W.by_step["NEW-03.1"]
+    assert web.name == "Web Research" and web.runs == "cross_cutting" and web.flow_order is None and web.needs == []
+    line = writer_models(web, R, RT)
+    assert [(m.name, m.provider) for m in line] == [("Sonar Deep Research", "OpenRouter"),
+                                                    ("Gemini 4 Carbon", "Concentrate AI"),
+                                                    ("Kimi K3.1 Pro", "Concentrate AI")]
+    # the search runs at the provider: the app's outbound calls stay on its model providers (§6.9)
+    assert {m.provider for m in line} <= set(RT.general_providers)
+
+
+def test_note_taker_sync_follows_the_note_taker(W, R, RT):
+    sync = W.by_step["1.2"]
+    assert sync.name == "Note Taker Sync" and sync.needs == ["1.1"] and sync.flow_order is None
+    assert [m.name for m in writer_models(sync, R, RT)] == ["GPT-6.2 Sol", "Muse Ember", "Hy4 Flash", "GLM-5.4"]
 
 
 def test_editing_tools_run_on_their_own_experts_not_the_genre_fine_tunes(W, R, RT):
@@ -130,34 +356,50 @@ def test_editing_tools_run_on_their_own_experts_not_the_genre_fine_tunes(W, R, R
 
 def test_media_components_use_media_models_through_their_providers(W, R, RT):
     cover, narration = W.by_step["NEW-22"], W.by_step["NEW-24"]
-    assert cover.makes_media and [m.name for m in writer_models(cover, R, RT)] == ["GPT Image 2", "Ideogram", "Qwen-Image"]
+    assert cover.makes_media and [m.name for m in writer_models(cover, R, RT)] == [
+        "GPT Image 2", "Ideogram v4: Text to Image", "Qwen-Image: Text to Image"]
     assert [route(m, RT) for m in writer_models(cover, R, RT)] == ["openrouter", "comfy_cloud", "comfy_cloud"]
-    assert [route(m, RT) for m in writer_models(narration, R, RT)] == ["elevenlabs", "openrouter", "featherless"]
+    # narration: Fish Audio S2 Pro, Gemini 3.1 Flash TTS Preview, Chatterbox (ElevenLabs left the roster)
+    assert [route(m, RT) for m in writer_models(narration, R, RT)] == ["openrouter", "openrouter", "featherless"]
 
 
 def test_mature_media_runs_only_on_open_models_on_comfy_cloud(W, R, RT):
-    assert [m.name for m in writer_models(W.by_step["NEW-26"], R, RT, mature=True)] == ["Wan 2.2", "LTX-2"]
-    assert [m.name for m in writer_models(W.by_step["NEW-22"], R, RT, mature=True)] == ["Qwen-Image"]
+    assert [m.name for m in writer_models(W.by_step["NEW-26"], R, RT, mature=True)] == [
+        "Wan 3.0: Text to Video", "LTX-2.5: Text to Video"]
+    assert [m.name for m in writer_models(W.by_step["NEW-22"], R, RT, mature=True)] == ["Qwen-Image: Text to Image"]
     assert [m.name for m in writer_models(W.by_step["NEW-24"], R, RT, mature=True)] == ["Chatterbox"]
-    assert [m.name for m in writer_models(W.by_step["NEW-18"], R, RT, mature=True)] == ["FLUX.2", "Qwen-Image", "Z-Image Turbo"]
+    assert [m.name for m in writer_models(W.by_step["NEW-18"], R, RT, mature=True)] == [
+        "Qwen-Image: Text to Image", "Z-Image-Turbo Text to Image"]           # FLUX.2 Pro is not open-weight
 
 
-def test_sound_effects_has_three_experts_and_mature_work_stays_on_the_open_one(W, R, RT):
+def test_sound_effects_leads_with_stable_audio_and_mature_work_stays_on_the_open_one(W, R, RT):
     sfx = W.by_step["NEW-28"]
-    assert [m.name for m in writer_models(sfx, R, RT)] == ["ElevenLabs Sound Effects", "Stable Audio Open", "Stability Text To Audio"]
-    assert [m.name for m in writer_models(sfx, R, RT, mature=True)] == ["Stable Audio Open"]
+    assert [m.name for m in writer_models(sfx, R, RT)] == ["Stable Audio 2.5: Text to Audio",
+                                                          "Stability Audio 2.5: Audio Inpainting",
+                                                          "ElevenLabs SFX v3"]   # the Fallback off Comfy Cloud
+    assert [m.name for m in writer_models(sfx, R, RT, mature=True)] == ["Stable Audio 2.5: Text to Audio"]
 
 
 def test_music_leads_with_lyria_and_keeps_an_open_model_for_mature_work(W, R, RT):
     music = W.by_step["NEW-27"]
-    assert [m.name for m in writer_models(music, R, RT)] == ["Lyria 3 Pro", "MiniMax Music 3", "ACE-Step"]
+    assert [m.name for m in writer_models(music, R, RT)] == ["Lyria 3 Pro Preview", "MiniMax Music 3: Text to Music",
+                                                            "ACE-Step 1.5 Music Generation AIO"]
     assert [route(m, RT) for m in writer_models(music, R, RT)] == ["openrouter", "comfy_cloud", "comfy_cloud"]
-    assert [m.name for m in writer_models(music, R, RT, mature=True)] == ["ACE-Step"]
+    assert [m.name for m in writer_models(music, R, RT, mature=True)] == ["ACE-Step 1.5 Music Generation AIO"]
 
 
-def test_media_checkers_run_on_omni_models(W, R):
+def test_media_checkers_run_on_omni_models(W, R, RT):
     for step in ("NEW-20", "NEW-25"):
-        assert [m.name for _, m in experts(W.by_step[step], R)] == ["Qwen3.8 Omni Flash", "MiMo-V2-Omni", "Nemotron 3 Nano Omni"]
+        assert [m.name for _, m in experts(W.by_step[step], R)] == ["Qwen3.8 Omni Flash", "MiMo V2.6 Flash", "Nemotron 3 Nano Omni"]
+        assert [m.provider for m in checker_models(W.by_step[step], R, RT)][:2] == ["Concentrate AI", "OpenRouter"]
+
+
+def test_media_is_called_on_comfy_cloud_first(W, R, RT):
+    # the Author, 2026-11-25: a media model's Comfy Cloud version first, then Concentrate AI, then OpenRouter
+    assert [m.provider for m in writer_models(W.by_step["NEW-18"], R, RT)] == ["Comfy Cloud"] * 3
+    assert writer_models(W.by_step["NEW-18"], R, RT)[0].name == "FLUX.2 Pro"
+    reg, twin = also_on(R, "GPT Image 2", "Comfy Cloud", "GPT Image 2")       # were it listed on Comfy Cloud too
+    assert writer_models(W.by_step["NEW-22"], reg, RT)[0] is twin
 
 
 def test_an_open_mature_fallback_stops_mature_judging_with_a_reason(W, R, RT):
@@ -178,12 +420,14 @@ def also_on(R, name, provider, model_id):
 
 
 def test_a_model_with_no_provider_id_is_never_chosen(W, R, RT):
-    cover = W.by_step["NEW-22"]                             # GPT Image 2 has an ID; Ideogram and Qwen-Image do not yet
+    cover = W.by_step["NEW-22"]
     assert choose_writer(cover, R, RT).name == "GPT Image 2"
-    with pytest.raises(RoutingError, match="Ideogram has no provider model ID yet"):
-        choose_writer(cover, R, RT, down={model(R, "GPT Image 2").key})
-    with pytest.raises(RoutingError, match="FLUX.2 has no provider model ID yet"):
-        choose_writer(W.by_step["NEW-18"], R, RT)
+    assert choose_writer(cover, R, RT, down={model(R, "GPT Image 2").key}).name == "Ideogram v4: Text to Image"
+    no_id = [replace(m, model_id="") if m.name in ("Ideogram v4: Text to Image", "Qwen-Image: Text to Image") else m
+             for m in R.models]
+    reg = Registry(R.version, no_id, {m.key: m for m in no_id}, [])
+    with pytest.raises(RoutingError, match="Ideogram v4: Text to Image has no provider model ID yet"):
+        choose_writer(cover, reg, RT, down={model(R, "GPT Image 2").key})
 
 
 def test_an_outage_is_met_by_the_same_model_on_another_provider_first(W, R, RT):
@@ -198,20 +442,24 @@ def test_an_outage_is_met_by_the_same_model_on_another_provider_first(W, R, RT):
 
 
 def test_a_checker_never_judges_its_own_model_on_another_route(W, R, RT):
-    canon = W.by_step["19.3"]                               # MiMo-2.6 Pro, GPT-6.1 Sol, DeepSeek V4 Pro 0813
-    reg, twin = also_on(R, "MiMo-2.6 Pro", "OpenRouter", "xiaomi/mimo-2.6-pro")
-    assert twin.ident == model(R, "MiMo-2.6 Pro").ident and twin.key != model(R, "MiMo-2.6 Pro").key
+    canon = W.by_step["19.3"]                               # MiMo-V2.6 Pro, GPT-6.1 Sol, DeepSeek V4 Pro 0813
+    reg, twin = also_on(R, "MiMo-V2.6 Pro", "OpenRouter", "xiaomi/mimo-2.6-pro")
+    assert twin.ident == model(R, "MiMo-V2.6 Pro").ident and twin.key != model(R, "MiMo-V2.6 Pro").key
     assert choose_checker(canon, twin, reg, RT).name == "GPT-6.1 Sol"                         # the writer's model, skipped
     assert choose_checker(canon, model(R, "GPT-6.1 Sol"), reg, RT, down_providers={"Concentrate AI"}) is twin
 
 
 def test_a_tagged_fine_tune_leads_and_the_components_experts_stay_as_the_safety_net(W, R, RT):
     draft = W.by_step["32"]
-    tuned = replace(model(R, "DavidAU/Qwen3.6-27B-F451-AND-TRI-Polar-Ultra-Pro-Writer-Uncensored-Heretic"), genre="Space Opera")
-    reg = Registry(R.version, [tuned] + R.models, {**R.by_key, tuned.key: tuned}, [])
-    assert [m.name for m in writer_models(draft, reg, RT, genre="Space Opera")] == [tuned.name, "Claude Fable 5.1", "Kimi K3"]
-    assert choose_writer(draft, reg, RT, genre="Space Opera", down={tuned.key}).name == "Claude Fable 5.1"
-    assert writer_models(draft, reg, RT, genre="Space Opera", mature=True) == [tuned]         # never the stand-ins
+    tuned = replace(model(R, "DavidAU/Qwen3.6-27B-F451-AND-TRI-Polar-Ultra-Pro-Writer-Uncensored-Heretic"),
+                    genres=("Epistolary Cookery",))
+    others = [m for m in R.models if m.ident != tuned.ident]                 # the same model on no other route
+    reg = Registry(R.version, [tuned] + others, {m.key: m for m in [tuned] + others}, [])
+    assert [m.name for m in writer_models(draft, reg, RT, genre="Epistolary Cookery")] == [tuned.name, "Claude Fable 5.2",
+                                                                                              "Qwen4-Max", "MiniMax M4",
+                                                                                              "Qwen4 35B A3B"]
+    assert choose_writer(draft, reg, RT, genre="Epistolary Cookery", down={tuned.key}).name == "Claude Fable 5.2"
+    assert writer_models(draft, reg, RT, genre="Epistolary Cookery", mature=True) == [tuned]   # never the stand-ins
 
 
 def test_a_model_on_a_provider_outside_the_lane_is_not_called(W, R, RT):
@@ -236,3 +484,41 @@ def test_two_models_that_read_alike_are_told_apart_or_refused(R):
     assert R.resolve("command-a") is R.resolve("Command A")                                   # an exact provider ID
     with pytest.raises(RegistryError, match="could mean Command A or Command A\\+"):
         R.resolve("CommandA")
+
+
+def test_a_cell_may_list_several_models():
+    """Narrative Components cells can list more than one model ('Gemini 4 Carbon, Claude Fable 5.2'); each is an
+    expert under that cell's slot, in the cell's order, and a model named twice is used once."""
+    from eos_app.registry import split_cell
+    assert split_cell("Gemini 4 Carbon, Claude Fable 5.2") == ["Gemini 4 Carbon", "Claude Fable 5.2"]
+    assert split_cell("MiMo-V2.6-Pro (least-gap, not parity)") == ["MiMo-V2.6-Pro (least-gap, not parity)"]
+    wf, reg = load_components(), load_models()
+    line = experts(wf.by_name["Proofread"], reg)
+    assert [(s, m.name) for s, m in line][:2] == [("primary", "Gemini 4 Carbon"), ("primary", "Claude Fable 5.2")]
+    music = [m.name for _, m in experts(wf.by_name["Music"], reg)]
+    assert len(music) == len(set(music))
+
+
+def test_the_last_four_writers_have_checkers(W):
+    """Voice and Style Check judges the character interview and the proof corrections (voice kept, nothing
+    rewritten); Narration Check, on audio-reading models, judges the music and the sound effects."""
+    assert {"38.3", "NEW-05b"} <= set(W.by_name["Voice and Style Check"].judges)
+    assert {"NEW-24", "NEW-27", "NEW-28"} <= set(W.by_name["Narration Check"].judges)
+
+
+
+NEW_MODELS = {   # the Author's assignment of 2026-12-05; IDs read from concentrate.ai/models and OpenRouter's list
+    "MiniMax M4": ("Concentrate AI", "minimax-m4"), "GLM-5.4": ("Concentrate AI", "glm-5.4"),
+    "GPT-6.2 Sol": ("Concentrate AI", "gpt-6.2-sol"), "GPT-6.2 Astra": ("Concentrate AI", "gpt-6.2-astra"),
+    "Qwen4-Max": ("Concentrate AI", "qwen4-max"), "Muse Ember": ("Concentrate AI", "muse-ember"),
+    "Hy4": ("Concentrate AI", "hy4"), "GLM-5.3-FlashX-Legal": ("Concentrate AI", "glm-5.3-flashx-legal"),
+    "MiniMax M3.1 Flash": ("Concentrate AI", "minimax-m3-1-flash"),
+    "Amazon Ergo": ("OpenRouter", "amazon/ergo-1.0"), "Qwen4 35B A3B": ("OpenRouter", "qwen/qwen4-35b-a3b"),
+    "Hy4 Flash": ("OpenRouter", "tencent/hy4-flash")}
+
+
+def test_the_oct_dec_2026_models_are_served_where_the_author_assigned_them(R, RT):
+    for name, (provider, model_id) in NEW_MODELS.items():
+        rows = [m for m in R.models if m.name == name]
+        assert [(m.provider, m.model_id) for m in rows] == [(provider, model_id)], name
+        assert route(rows[0], RT) == ("concentrate" if provider == "Concentrate AI" else "openrouter")

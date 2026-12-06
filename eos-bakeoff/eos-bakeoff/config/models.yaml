@@ -27,12 +27,12 @@ models:
 
   gemini4:
     provider: openrouter
-    id: "google/gemini-4-argon"          # verified on openrouter.ai/api/v1/models, 2026-10-18
+    id: "google/gemini-4-carbon"         # Gemini 4 Carbon (2026-12-05); OpenRouter ID not yet checked
     family: google
     weights: proprietary
     mature_ok: false
-    price_in: 2.0
-    price_out: 10.0
+    price_in: 4.0
+    price_out: 20.0
 
   qwen_38_max:
     provider: openrouter

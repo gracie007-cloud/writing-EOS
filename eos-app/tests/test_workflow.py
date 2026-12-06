@@ -6,7 +6,7 @@ import pytest
 import yaml
 
 from eos_app.blueprint import load_tables
-from eos_app.workflow import (COMPONENTS_PATH, OrderError, chapter_loop, check_order, display_name, gates,
+from eos_app.workflow import (COMPONENTS_PATH, OrderError, chapter_loop, check_order, display_name, gates, needs_author_run,
                               is_chapter_gate, jev_role, load_components, next_to_run, run_plan, validate,
                               waiting_on)
 
@@ -27,15 +27,15 @@ def raw():
 
 # ---------- the registry ----------
 
-def test_all_123_components_load(W):
-    assert len(W.components) == 123
-    assert len({c.step for c in W.components}) == 123
-    assert len({c.name for c in W.components}) == 123
+def test_all_130_components_load(W):
+    assert len(W.components) == 130
+    assert len({c.step for c in W.components}) == 130
+    assert len({c.name for c in W.components}) == 130
 
 
-def test_flow_order_is_1_to_122_and_word_count_has_none(W):
+def test_flow_order_is_1_to_124_and_word_count_has_none(W):
     orders = sorted(c.flow_order for c in W.components if c.flow_order is not None)
-    assert orders == list(range(1, 123))
+    assert orders == list(range(1, 125))
     assert W.by_step["PROP-02"].flow_order is None
 
 
@@ -79,10 +79,10 @@ def test_plain_names_carry_no_codes(W):
 
 def test_an_order_that_runs_a_step_before_its_input_is_refused(W):
     bad = copy.deepcopy(W)
-    a, b = bad.by_step["22.5"], bad.by_step["23"]           # Chapter Brief must come before Plot Picks
+    a, b = bad.by_step["22.5"], bad.by_step["24"]           # Chapter Brief must come before Cast Picks
     a.flow_order, b.flow_order = b.flow_order, a.flow_order
     problems = check_order(bad)
-    assert problems and "Plot Picks" in problems[0] and "Chapter Brief" in problems[0]
+    assert problems and "Cast Picks" in problems[0] and "Chapter Brief" in problems[0]
 
 
 @pytest.mark.parametrize("mutate, message", [
@@ -112,7 +112,7 @@ def test_first_steps(W):
 
 
 def test_next_steps_follow_inputs(W):
-    done, ok = {"1", "2", "4.1", "3", "4", "NEW-02", "3.5"}, {"2", "3", "3.5"}      # three gates approved
+    done, ok = {"1", "2", "4.1", "3", "4", "NEW-02", "3.5"}, {"2", "4.1", "3", "3.5"}      # four gates approved
     names = [c.name for c in next_to_run(W, done=done, approved=ok)]
     assert names[:2] == ["Fact Base", "Target Audience"]
     assert "Story Pitch" not in names                       # reads the Reader Contract
@@ -126,8 +126,8 @@ def test_audience_pitch_and_tropes_are_separate_components_on_their_own_models(W
     assert "NEW-13" in pitch.needs and aud.flow_order < pitch.flow_order
 
     assert {"5", "NEW-13", "19"} <= set(tropes.needs)       # after the Story Bible lock: characters and world complete
-    assert aud.candidates == {"primary": "GLM 5.3 Flash", "comparable": None}       # the Author chose the open model
-    assert tropes.candidates["primary"] == "Claude Fable 5.1" and pitch.candidates["primary"] == "GPT-6.1 Sol"
+    assert aud.candidates["primary"].startswith("GPT-6.2 Sol")      # the restructured Target Audience Selector (D46)
+    assert tropes.candidates["primary"] == "Claude Fable 5.1" and pitch.candidates["primary"].startswith("GPT-6.2 Sol")
 
 
 def test_the_reader_contract_comes_right_after_the_pen_name_and_feeds_the_intake(W):
@@ -144,7 +144,7 @@ def test_on_demand_and_cross_cutting_are_not_queued(W):
 
 def test_chapter_loop_matches_the_chapter_pipeline(W):
     assert [c.name for c in chapter_loop(W)] == [
-        "Chapter Brief", "Plot Picks", "Cast Picks", "World Picks", "Scene Plan", "Setting Notes",
+        "Chapter Brief", "Cast Picks", "World Picks", "Scene Plan", "Setting Notes",
         "Character State", "Character Notes", "Timeline Check", "Scene Plan Fix", "First Draft",
         "Continuity Check", "Voice and Style Check", "Rewrite", "Polish", "Character Changes Log", "Chapter Summary"]
 
@@ -206,6 +206,18 @@ def test_the_recipe_gate_applies_only_when_a_recipe_was_built(W):
     assert [g.name for g, _ in waiting_on(W, brief, done={"22.6"}, approved=book, chapter=1)] == ["Recipe Builder"]
 
 
+def test_a_step_that_needs_an_on_demand_tool_is_named_not_silently_skipped(W):
+    # an on-demand tool is never queued, so a queued step that needs one would stop the queue without a word
+    assert needs_author_run(W, set(), ()) == []                              # nothing in the book does today
+    bad = copy.deepcopy(W)
+    bad.by_step["8"].needs = bad.by_step["8"].needs + ["38.5"]               # suppose Plot Blueprint needed Brainstorm
+    before = {c.step for c in bad.ordered() if c.runs == "sequence" and c.flow_order < bad.by_step["8"].flow_order}
+    approved = {g.step for g, _ in gates(bad) if g.step in before}
+    assert "8" not in [c.step for c in next_to_run(bad, before, approved)]
+    assert [(c.name, t.name) for c, t in needs_author_run(bad, before, approved)] == [("Plot Blueprint", "Brainstorm")]
+    assert next_to_run(bad, before | {"38.5"}, approved)[0].name == "Plot Blueprint"
+
+
 def test_the_whole_book_stops_at_every_gate(W):
     """Run the book with two chapters, approving a gate only when the queue has stopped at it."""
     done, approved, stops, chapters = set(), set(), [], (1, 2)
@@ -218,6 +230,11 @@ def test_the_whole_book_stops_at_every_gate(W):
             nxt = next_to_run(W, done, approved)
             if nxt:
                 done.add(nxt[0].step)
+                continue
+            tools = needs_author_run(W, done, approved)
+            if tools:                                       # the queue waits for the Author to run a tool (D45)
+                done.add(tools[0][1].step)
+                stops.append(f"Author runs {tools[0][1].name}")
                 continue
             waiting = [g for g in book_gates if g.step in done and g.step not in approved]
             if not waiting:
@@ -240,8 +257,10 @@ def test_the_whole_book_stops_at_every_gate(W):
     approved.add(lock.step)                                 # every chapter is locked
     run_book()
     assert all(c.step in done for c in W.ordered() if c.runs == "sequence")
-    assert len(stops) == len(book_gates) + len(chapters) == 20
-    assert stops[:3] == ["Author confirms manuscript type", "Author picks the pen name", "Author approves the adapted premise"]
+    assert len(stops) == len(book_gates) + len(chapters) == 21
+    assert not any(s.startswith("Author runs") for s in stops)       # no step waits on an on-demand tool
+    assert stops[:4] == ["Author confirms manuscript type", "Author approves the genre", "Author picks the pen name",
+                         "Author approves the adapted premise"]
 
 
 def test_planning_runs_ahead_but_drafting_waits_for_the_previous_chapters_lock(W):

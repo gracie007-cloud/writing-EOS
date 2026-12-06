@@ -17,28 +17,28 @@
 8,Plot Blueprint Writer,Stage 1,Ideation,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,
 8.1,Collision Analyst,Stage 1,Synthesis,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,
 8.2,Antagonist Role Spec,Stage 1,Synthesis,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,
-9,Story Dossier (Dossier Keeper),Stage 1,Synthesis,Gemini 4 Argon,Kimi K3,,,,,
-10,Worldbuilding,Stage 1,Ideation,Gemini 4 Argon,Kimi K3,,,,,
+9,Story Dossier (Dossier Keeper),Stage 1,Synthesis,Gemini 4 Neon,Kimi K3,,,,,
+10,Worldbuilding,Stage 1,Ideation,Gemini 4 Neon,Kimi K3,,,,,
 10.1,World Naming System Builder,Stage 1,Ideation,Claude Fable 5.1,Qwen3.8 Max,,,,,
 10.2,Element Extractor,Stage 1,Extraction,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,
-10.3,Location Writer,Stage 1,Ideation,Gemini 4 Argon,Kimi K3,,,,,
-10.4,World Rules Drafter,Stage 1,Synthesis,Gemini 4 Argon,Kimi K3,,,,,
+10.3,Location Writer,Stage 1,Ideation,Gemini 4 Neon,Kimi K3,,,,,
+10.4,World Rules Drafter,Stage 1,Synthesis,Gemini 4 Neon,Kimi K3,,,,,
 10.5,World Consistency Check,Stage 1,Verdict / Check,GPT-6.1 Sol,GLM 5.3,,,,,Checks 10 to 10.4: use a different model family from those writers
 11,Synopsis Writer (Synopsis Deep Dive),Stage 1,Synthesis,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,
 12,Character Development (team lead),Stage 2,Ideation,Claude Fable 5.1,Qwen3.8 Max,,,,,
 13,"GANT Converter (Character Arc, GANT 2.0)",Stage 2,Synthesis,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,Code builds the skeleton from the fixed table; the model fills the beats
-13.1,Ghost and Lie Confirmer,Stage 2,Verdict / Check,Gemini 4 Argon,Kimi K3,,,,,Checks 12 and 13: different family from those writers
+13.1,Ghost and Lie Confirmer,Stage 2,Verdict / Check,Gemini 4 Carbon,Kimi K3,,,,,Checks 12 and 13: different family from those writers
 13.2,Climax Outcome Matrix,Stage 2,Synthesis,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,Answers two questions with reasons; code derives the outcome type
 13.3,Supporting Arcs,Stage 2,Synthesis,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,
 13.4,Oscillation Planner,Stage 2,Synthesis,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,Code checks the Oscillation Rule
 14,Cast & Structure (Structure Fit Rater + Vacancy Mapper),Stage 3,Extraction,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,"The rater scores Curve, Pacing and Cast only; code scores the rest and applies the Vacancy Rule"
 15,Style Calibrator (Literary Style Calibration),Stage 3,Extraction,Claude Fable 5.1,Qwen3.8 Max,,,,,
-16,Character Name Critique,QA gate,Verdict / Check,Gemini 4 Argon,Kimi K3,,,,,Checks 6.61 and 10.1: different family from the name writers
-17,Emotional Critique,QA gate,Verdict / Check,Gemini 4 Argon,Kimi K3,,,,,Different family from what it checks
-18,Logic Critique,QA gate,Verdict / Check,Gemini 4 Argon,Kimi K3,,,,,Different family from what it checks
-18.5,Originality & Trope Critique,QA gate,Verdict / Check,Gemini 4 Argon,Kimi K3,,,,,Different family from what it checks
+16,Character Name Critique,QA gate,Verdict / Check,Gemini 4 Carbon,Kimi K3,,,,,Checks 6.61 and 10.1: different family from the name writers
+17,Emotional Critique,QA gate,Verdict / Check,Gemini 4 Carbon,Kimi K3,,,,,Different family from what it checks
+18,Logic Critique,QA gate,Verdict / Check,Gemini 4 Carbon,Kimi K3,,,,,Different family from what it checks
+18.5,Originality & Trope Critique,QA gate,Verdict / Check,Gemini 4 Carbon,Kimi K3,,,,,Different family from what it checks
 18.6,Reference Audit,QA gate,Verdict / Check,GLM 5.3,DeepSeek V4 Pro,,,,,
-19,Story Bible Lock (Bible Assembler),QA gate,Synthesis,Gemini 4 Argon,Kimi K3,,,,,
+19,Story Bible Lock (Bible Assembler),QA gate,Synthesis,Gemini 4 Neon,Kimi K3,,,,,
 19.1,Secrets and Knowledge Builder,QA gate,Extraction,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,
 19.2,Rule Extractor,QA gate,Extraction,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,
 19.3,Canon Verifier,QA gate,Verdict / Check,GPT-6.1 Sol,GLM 5.3,,,,,Checks 19: different family from the Bible Assembler
@@ -46,23 +46,23 @@
 20,Outline Generator (Narrative Outliner),Outline,Synthesis,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,
 20.1,Arc Beat Planner,Outline,Synthesis,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,
 20.2,Reveal Scheduler,Outline,Synthesis,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,
-21,Outline Emotional & Logic Audit,Outline,Verdict / Check,Gemini 4 Argon,Kimi K3,,,,,Checks 20 to 20.2: different family from the outline writers
-21.1,Outline Audit Scorecard,Outline,Verdict / Check,Gemini 4 Argon,Kimi K3,,,,,Checks 20 to 20.2: different family from the outline writers
+21,Outline Emotional & Logic Audit,Outline,Verdict / Check,Gemini 4 Carbon,Kimi K3,,,,,Checks 20 to 20.2: different family from the outline writers
+21.1,Outline Audit Scorecard,Outline,Verdict / Check,Gemini 4 Carbon,Kimi K3,,,,,Checks 20 to 20.2: different family from the outline writers
 21.2,Outline Rewrite,Outline,Synthesis,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,
 22,"Plot Sliders / Slider Setter (tension, dread, pacing)",Outline,Extraction,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,
 22.5,Brief Writer (Chapter),Chapter,Synthesis,GPT-5.6 Sol,DeepSeek V4 Pro,,,,,
 22.6,Recipe Builder,Chapter,Synthesis,GPT-5.6 Luna,DeepSeek V4 Pro,,,,,
 23,Plot Selector,Chapter,Extraction,GPT-5.6 Sol,DeepSeek V4 Pro,,,,,
 24,Character Selector (Chapter),Chapter,Extraction,Claude Fable 5.1,Qwen3.8 Max,,,,,
-25,Worldbuilding Selector (Chapter),Chapter,Extraction,Gemini 4 Argon,Kimi K3,,,,,
+25,Worldbuilding Selector (Chapter),Chapter,Extraction,Gemini 4 Neon,Kimi K3,,,,,
 27,Plot Scene Brief,Chapter,Synthesis,GPT-5.6 Sol,DeepSeek V4 Pro,,,,,
 27.5,Character State Examiner (X1),Chapter,Synthesis,Claude Fable 5.1,Qwen3.8 Max,,,,,
 28,Character Scene Brief,Chapter,Synthesis,Claude Fable 5.1,Qwen3.8 Max,,,,,
-29,Worldbuilding Scene Brief,Chapter,Synthesis,Gemini 4 Argon,Kimi K3,,,,,
+29,Worldbuilding Scene Brief,Chapter,Synthesis,Gemini 4 Neon,Kimi K3,,,,,
 30,Chronology Check,Chapter,Verdict / Check,GLM 5.3,DeepSeek V4 Pro,,,,,"Checks 27, 28 and 29: a family that wrote none of the three briefs"
 31,Scene Brief Rewrite,Chapter,Synthesis,Claude Fable 5.1,Qwen3.8 Max,,,,,
 32,First Draft,Chapter,Prose,Claude Fable 5.1,Qwen3.8 Max,Custom abliterated (Hugging Face),,,,The mature slot must be a model cleared for mature content
-33,Chronology Check 2,Chapter,Verdict / Check,Gemini 4 Argon,Kimi K3,Custom abliterated (Hugging Face),,,,"Checks the draft (32, 35): different family from the draft writer. Mature slot unresolved: both Hugging Face models share one base"
+33,Chronology Check 2,Chapter,Verdict / Check,Gemini 4 Carbon,Kimi K3,Custom abliterated (Hugging Face),,,,"Checks the draft (32, 35): different family from the draft writer. Mature slot unresolved: both Hugging Face models share one base"
 34,Style Check,Chapter,Verdict / Check,GPT-6.1 Sol,GLM 5.3,Custom abliterated (Hugging Face),,,,"Checks the draft (32, 35): different family from the draft writer and from Chronology Check 2. Mature slot unresolved"
 35,Rewrite,Chapter,Prose,Claude Fable 5.1,Qwen3.8 Max,Custom abliterated (Hugging Face),,,,The mature slot must be a model cleared for mature content
 36,Continuity Ledger Update,Chapter,Extraction,GPT-6.1 Sol,DeepSeek V4 Pro,Custom abliterated (Hugging Face),,,,Reads mature drafts
@@ -70,7 +70,7 @@
 37,Prose Refinement (seven levels),Prose tools,Prose,Claude Fable 5.1,Qwen3.8 Max,Custom abliterated (Hugging Face),,,,
 38,"Edit Actions (improve, expand, humanize, etc.)",Prose tools,Prose,Claude Fable 5.1,Qwen3.8 Max,Custom abliterated (Hugging Face),,,,
 38.1,Entity Classifier,Prose tools,Extraction,GPT-5.6 Luna,DeepSeek V4 Pro,,,,,
-38.2,Workshop Chat,Prose tools,Synthesis,Gemini 4 Argon,Kimi K3,,,,,
+38.2,Workshop Chat,Prose tools,Synthesis,Gemini 4 Neon,Kimi K3,,,,,
 38.3,Character Interview,Prose tools,Prose,Claude Fable 5.1,Qwen3.8 Max,Custom abliterated (Hugging Face),,,,
 38.4,Chat Extractor,Prose tools,Extraction,GPT-5.6 Luna,DeepSeek V4 Pro,,,,,
 38.5,Brainstorm,Prose tools,Ideation,GPT-6.1 Sol,DeepSeek V4 Pro,,,,,
