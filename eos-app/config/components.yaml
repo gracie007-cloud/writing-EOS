@@ -1265,8 +1265,11 @@ components:
   - '19.2'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Neon
-    comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
+    primary: Gemini 4 Neon (or Gemini 4 Carbon for strict scope)
+    comparable: Kimi K3.1 Pro
+    fallback: Muse Wonder, MiniMax M4
+  mature_fallback: DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Qwen4 35B A3B, DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking,
+    Mistral Large 4
 - step: NEW-01
   name: Style Sheet and Canon Upkeep
   database_name: Story-Bible / Canon Maintenance & Style-Sheet Creation

@@ -127,9 +127,9 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier (D53)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
-        "1", "1.1", "2", "4.1", "5", "9", "11", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2"}
+        "1", "1.1", "2", "4.1", "5", "9", "11", "19", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -267,6 +267,17 @@ def test_story_dossier_follows_the_story_dossier_scope(W, R, RT):
                                           "Qwen4 35B A3B", "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
     assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
     assert sd.gate_after is None and sd.runs == "cross_cutting"
+
+
+def test_story_bible_follows_the_story_bible_generator(W, R, RT):
+    # Restructured Story Bible Generator (the Author, 2026-12-06, D54): the KNOW Team Lead keeps Gemini 4 Neon and gains
+    # Kimi K3.1 Pro, Muse Wonder and MiniMax M4 in place of the least-gap MiMo-V2.6-Pro
+    sb = W.by_step["19"]
+    assert [m.name for m in writer_models(sb, R, RT)][:4] == ["Gemini 4 Neon", "Kimi K3.1 Pro", "Muse Wonder", "MiniMax M4"]
+    lane = R.resolve_all(sb.mature_fallback)
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    # the page's Author Final Canon Lock is the existing gate after the Canon Challenger
+    assert sb.gate_after is None and W.by_step["19.4"].gate_after == "Story Bible lock (Author)"
 
 
 def test_target_audience_has_a_live_comp_check_and_a_post_draft_recheck(W, R, RT):
