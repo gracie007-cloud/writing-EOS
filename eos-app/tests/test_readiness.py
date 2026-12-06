@@ -35,7 +35,7 @@ def names(rep, state):
 
 
 def test_every_component_has_a_state(rep):
-    assert rep["counts"] == {"ready": 124, "code": 6}
+    assert rep["counts"] == {"ready": 125, "code": 6}
 
 
 def test_media_components_run_now_their_models_have_ids(rep):
@@ -69,8 +69,8 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
     stopped = rep["outage"]["Concentrate AI"]
     per_chapter = {c.step for c in chapter_loop(W)}
     # Idea Intake's local fallback (Qwen4 35B A3B on OpenRouter) keeps it running, and Audience Comp Check leads on
-    # OpenRouter (Sonar Deep Research): 103, not 105
-    assert len(stopped) == 103 and sum(c.step in per_chapter for c in stopped) == 14
+    # OpenRouter (Sonar Deep Research): 103, not 105; 104 with the Theme Selector (D57)
+    assert len(stopped) == 104 and sum(c.step in per_chapter for c in stopped) == 14
     assert [len(rep["outage"][p]) for p in ("OpenRouter", "Featherless AI", "Comfy Cloud")] == [0, 0, 5]
     # media is called on Comfy Cloud first (the Author, 2026-11-25), so these have no expert elsewhere; Sound Effects
     # falls back to ElevenLabs SFX v3 (the Author, 2026-11-27)
@@ -81,8 +81,9 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
              for m in R.models if m.name in ("Claude Fable 5.1", "Kimi K3")]
     reg = Registry(R.version, R.models + twins, {m.key: m for m in R.models + twins}, [])
     # (40 once Pen Name and Style moved to Claude Fable 5.2 / Qwen4-Max, D51; 39 once Story Dossier moved to Gemini 4 Carbon / Kimi K3.1 Pro, D53;
-    # 38 once Style Card moved to Claude Fable 5.2 / Qwen4-Max, D56)
-    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 103 - 38
+    # 38 once Style Card moved to Claude Fable 5.2 / Qwen4-Max, D56; the Theme Selector, D57, leads on
+    # Claude Fable 5.2, so it adds one stopped component and no rescued one)
+    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 104 - 38
 
 
 def test_open_items_are_named(rep, W):
@@ -94,4 +95,4 @@ def test_open_items_are_named(rep, W):
     assert "No route for mature material" not in text
     assert ("Mature tier: 62 models, 63 routes (Featherless AI 61, OpenRouter 2), fitted to 212 subgenres · "
             "40 fine-tune bases recorded, never called") in text
-    assert "Concentrate AI: 103 components (14 of them run in every chapter)" in text
+    assert "Concentrate AI: 104 components (14 of them run in every chapter)" in text

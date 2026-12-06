@@ -294,7 +294,7 @@ pools:
     genre_aliases:
       Contemporary: [Contemporary Literary Fiction]
       Nonfiction: [Autobiography, Biography, Essay, Self-Help, Travel]
-    read_by: ["5", "6", "13", "13.3", "23", "14", "19", "20.1"]   # Story Pitch proposes the book's Canon theme; confirmed with the Conflict Core
+    read_by: ["5", "6", "13", "13.3", "NEW-30", "23", "14", "19", "20.1"]   # Story Pitch proposes the book's Canon theme; confirmed with the Conflict Core
     written_by: []
 
   # The Author's Fictional Character Development knowledge base (2026-10-22). SCAFFOLDING: brainstorming material with

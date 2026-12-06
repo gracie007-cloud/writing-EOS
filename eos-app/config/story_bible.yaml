@@ -52,7 +52,7 @@ elements:
   - id: themes_symbolism
     title: Themes and Symbolism
     holds: [core themes (Canon), recurring symbols, motifs (Motif themes) and imagery]
-    filled_by: ["5", "13", "13.3", "15"]
+    filled_by: ["5", "13", "13.3", "NEW-30", "15"]
     sources: [{pool: themes, fields: [theme_type, definition, complementary_theme, colours]}]
     registers: []
 

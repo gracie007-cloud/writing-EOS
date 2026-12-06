@@ -127,9 +127,10 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card (D56)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card and Theme Selector (D56, D57)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
-        "1", "1.1", "2", "4.1", "5", "9", "11", "15", "19", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2"}
+        "1", "1.1", "2", "4.1", "5", "9", "11", "15", "19", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
+            "NEW-30"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -193,7 +194,7 @@ def test_plot_selector_follows_the_plot_selector_page(W, R, RT):
     # it picks the book's plot structure once (the Author, 2026-12-06, D45): Structure Fit, after the arc, taken over
     # from Cast and Structure, now Cast Map, which drafts the arc entries on the chosen structure's beats
     cast = W.by_step["14"]
-    assert (pp.name, pp.phase, pp.runs, pp.needs) == ("Plot Selector", "G", "sequence", ["13.4"])
+    assert (pp.name, pp.phase, pp.runs, pp.needs) == ("Plot Selector", "G", "sequence", ["13.4", "NEW-30"])
     assert pp.flow_order == cast.flow_order - 1 and "23" in cast.needs and cast.name == "Cast Map"
     assert pp.code == ["structure fit totals", "Kishotenketsu flag"] and cast.code == ["vacancy rule"]
     assert pp.gate_after is None and "structure" in W.by_step["15"].gate_after      # the Author approves it there
@@ -289,6 +290,19 @@ def test_style_card_follows_the_literary_style_selector(W, R, RT):
                                           "Qwen4 35B A3B"]
     assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.5-9B-The-Deckard-Pro-Writer-Uncensored-Heretic"]
     assert sc.gate_after == "Author approves cast map, structure, style card"
+
+
+def test_theme_selector_is_new_and_follows_the_theme_in_literature_selector(W, R, RT):
+    ts = W.by_step["NEW-30"]
+    assert (ts.name, ts.database_name, ts.phase, ts.runs, ts.swarm, ts.jev) == (
+        "Theme Selector", "Theme in Literature Selector", "F", "sequence", "full", "advises")
+    assert ts.flow_order == W.by_step["13.4"].flow_order + 1 == W.by_step["23"].flow_order - 1
+    assert ts.needs == ["8", "13", "13.2", "13.3", "13.4"] and ts.gate_after == "Author owns the book's themes"
+    assert "NEW-30" in W.by_step["23"].needs and "NEW-30" in W.by_step["19"].needs
+    assert [m.name for m in writer_models(ts, R, RT)][:5] == ["Claude Fable 5.2", "Qwen4-Max", "MiMo-V2.6 Pro",
+                                                              "MiniMax M4", "GLM-5.4"]
+    lane = R.resolve_all(ts.mature_fallback)
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
 
 
 def test_target_audience_has_a_live_comp_check_and_a_post_draft_recheck(W, R, RT):

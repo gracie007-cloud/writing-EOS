@@ -215,6 +215,13 @@ components:
     code:
     - oscillation rule
     - stage 2 guardrail
+  NEW-30:
+    needs:
+    - '8'
+    - '13'
+    - '13.2'
+    - '13.3'
+    - '13.4'
   '14':
     needs:
     - '13.4'
@@ -327,6 +334,7 @@ components:
     - '18.6'
     - '19.1'
     - '19.2'
+    - NEW-30
   NEW-01:
     needs:
     - '19'
@@ -386,6 +394,7 @@ components:
   '23':
     needs:
     - '13.4'
+    - NEW-30
     code:
     - structure fit totals
     - Kishotenketsu flag
