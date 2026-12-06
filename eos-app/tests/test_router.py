@@ -247,6 +247,13 @@ def test_synopsis_follows_the_synopsis_generator(W, R, RT):
     assert sy.gate_after == "Author approves Plot Blueprint and synopsis"
 
 
+def test_pen_name_and_style_follows_the_pen_name_selector(W, R, RT):
+    # Restructured Pen Name Selector (the Author, 2026-12-06, D51): the EXPERIENCE Team Lead replaces Claude Fable 5.1
+    pn = W.by_step["3"]
+    assert [m.name for m in writer_models(pn, R, RT)] == ["Claude Fable 5.2", "Qwen4-Max", "MiniMax M4", "MiMo-V2.6 Pro"]
+    assert pn.mature_fallback is None and pn.gate_after == "Author picks the pen name"
+
+
 def test_target_audience_has_a_live_comp_check_and_a_post_draft_recheck(W, R, RT):
     # the Author switched on the Target Audience Selector's live comp lane and its re-run (2026-12-06, D47)
     comps, recheck = W.by_step["NEW-13.1"], W.by_step["NEW-13.2"]
