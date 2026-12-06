@@ -71,7 +71,7 @@ def test_every_model_component_has_a_line_of_experts(W, R):
 
 
 def test_experts_run_primary_then_comparable(W, R):
-    assert [(s, m.name) for s, m in experts(W.by_step["NEW-14"], R)] == [("primary", "Claude Fable 5.1"), ("comparable", "Kimi K3")]
+    assert [(s, m.name) for s, m in experts(W.by_step["6.5"], R)] == [("primary", "Claude Fable 5.1"), ("comparable", "Kimi K3")]
     # a lone open-weight primary still gets its catalog pairing as the second expert
     lone = replace(W.by_step["NEW-13"], candidates={"primary": "GLM 5.3 Flash", "comparable": None})
     assert [(s, m.name) for s, m in experts(lone, R)] == [("primary", "GLM 5.3 Flash"), ("fallback", "MiMo V2.6 Flash")]
@@ -127,10 +127,10 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card and Theme Selector (D56, D57)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
         "1", "1.1", "2", "4.1", "5", "9", "11", "15", "19", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
-            "NEW-30"}
+            "NEW-14", "NEW-30"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -305,6 +305,15 @@ def test_theme_selector_is_new_and_follows_the_theme_in_literature_selector(W, R
     assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
 
 
+def test_fiction_tropes_follows_the_fiction_tropes_generator(W, R, RT):
+    ft = W.by_step["NEW-14"]
+    assert [m.name for m in writer_models(ft, R, RT)][:4] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol", "GLM-5.4"]
+    lane = R.resolve_all(ft.mature_fallback)
+    assert lane[0].name == "DavidAU/Qwen3.5-40B-RoughHouse-Claude-4.6-Opus-Polar-Deckard-Uncensored-Heretic-Thinking"
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Rocinante-X-12B-v1-Heretic-Uncensored"]
+    assert ft.gate_after is None and ft.swarm == "full" and {"5", "NEW-13", "19"} <= set(ft.needs)
+
+
 def test_target_audience_has_a_live_comp_check_and_a_post_draft_recheck(W, R, RT):
     # the Author switched on the Target Audience Selector's live comp lane and its re-run (2026-12-06, D47)
     comps, recheck = W.by_step["NEW-13.1"], W.by_step["NEW-13.2"]
@@ -456,7 +465,7 @@ def test_a_model_with_no_provider_id_is_never_chosen(W, R, RT):
 
 
 def test_an_outage_is_met_by_the_same_model_on_another_provider_first(W, R, RT):
-    tropes = W.by_step["NEW-14"]                            # Claude Fable 5.1, then Kimi K3; both on Concentrate AI
+    tropes = W.by_step["6.5"]                               # Character Pool Match: Claude Fable 5.1, then Kimi K3, on Concentrate AI
     with pytest.raises(RoutingError, match="Concentrate AI, which is down"):
         choose_writer(tropes, R, RT, down_providers={"Concentrate AI"})
     reg, twin = also_on(R, "Claude Fable 5.1", "OpenRouter", "anthropic/claude-fable-5.1")
@@ -488,7 +497,7 @@ def test_a_tagged_fine_tune_leads_and_the_components_experts_stay_as_the_safety_
 
 
 def test_a_model_on_a_provider_outside_the_lane_is_not_called(W, R, RT):
-    tropes = W.by_step["NEW-14"]
+    tropes = W.by_step["6.5"]                               # Character Pool Match
     moved = [replace(m, provider="Hugging Face") if m.name == "Kimi K3" else m for m in R.models]
     reg = Registry(R.version, moved, {m.key: m for m in moved}, [])
     assert [m.name for m in writer_models(tropes, reg, RT)] == ["Claude Fable 5.1"]           # Kimi K3 left the general lane

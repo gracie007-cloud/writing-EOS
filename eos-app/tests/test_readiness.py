@@ -51,7 +51,7 @@ def test_nothing_is_degraded(rep):
 def test_a_component_running_on_a_later_expert_is_degraded(W, R, RT):
     no_id = [replace(m, model_id="") if m.name == "Claude Fable 5.1" else m for m in R.models]
     reg = Registry(R.version, no_id, {m.key: m for m in no_id}, [])
-    r = component_readiness(W.by_step["NEW-14"], W, reg, RT)
+    r = component_readiness(W.by_step["6.5"], W, reg, RT)      # Character Pool Match
     assert r.state == "degraded"
     assert r.reasons == ("Claude Fable 5.1 has no provider model ID yet, so it would run on Kimi K3",
                          "the Full tier cross-checks with a second expert, and it has one")
@@ -82,8 +82,9 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
     reg = Registry(R.version, R.models + twins, {m.key: m for m in R.models + twins}, [])
     # (40 once Pen Name and Style moved to Claude Fable 5.2 / Qwen4-Max, D51; 39 once Story Dossier moved to Gemini 4 Carbon / Kimi K3.1 Pro, D53;
     # 38 once Style Card moved to Claude Fable 5.2 / Qwen4-Max, D56; the Theme Selector, D57, leads on
-    # Claude Fable 5.2, so it adds one stopped component and no rescued one)
-    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 104 - 38
+    # Claude Fable 5.2, so it adds one stopped component and no rescued one;
+    # 37 once Fiction Tropes moved to GPT-6.2 Sol / DeepSeek V4 Pro 0813, D58)
+    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 104 - 37
 
 
 def test_open_items_are_named(rep, W):
