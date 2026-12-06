@@ -202,7 +202,34 @@ prompt with the requests) and `dry-run.html` (a card per step with Proceed and M
 
 Today: 7 prompts, 11 planned calls on Concentrate AI, 4 gate stops. Target Audience runs on the restructured
 Target Audience Selector's line (GPT-6.2 Sol, cross-checked by DeepSeek V4 Pro 0813; decision D46), so nothing is
-left open before a live run except the spending cap (decision 6).
+left open before a live run except the spending cap (decision 6), which the live run below requires.
+
+## Live run of the first slice (fixes plan D1, stage 5)
+
+The same seven components as the dry run, **sent**: each to the model its row names, down its line of experts
+when a call fails, stopping at each of your four gates.
+
+    python -m eos_app.live run --project "..\projects\<book>" --library "..\library" ^
+        --braindump braindump.md [--brainstorm brainstorm.md] --cap 2.00
+    python -m eos_app.live serve --project "..\projects\<book>"      # the page: Proceed and My alternative
+
+Or without the page:
+
+    python -m eos_app.live approve --project "..\projects\<book>" --gate 2 [--set genre_path="A > B > C > D"]
+    python -m eos_app.live alternative --project "..\projects\<book>" --step 5 --file my-pitch.md
+    python -m eos_app.live run --project "..\projects\<book>"
+
+- **A spending cap is required** (decision 6, in US dollars). Before every call the worst case is priced (the prompt,
+  with a 25% margin on its size, plus the step's full answer budget); a call that could pass the cap is not sent, and
+  a model with no price in `config/prices.yaml` is never sent to (Featherless AI's flat subscription excepted).
+- **Keys** are read from the environment or `.env` only at the moment of sending, into the HTTP header and nowhere
+  else; requests, run records, outputs and the page show `${NAME}`.
+- **Gates.** The run stops at each gate. Proceed approves it; a decision you leave blank is taken from the step's own
+  answer (the manuscript type and genre path Story Setup proposed, the pen name Pen Name and Style proposed, the
+  adapted premise). **My alternative** replaces a step's answer; every later step runs again and later gates reopen.
+- **Records.** Every attempt, sent or not, has a line in `runs/<date>/runs.jsonl`: model, route, tokens, cost, time,
+  status, and the error when it failed. Outputs go to `live/outputs/`, the run's state to `live/state.json`, the page
+  to `live.html`, all inside the project folder (never committed, D10).
 
 ## Shared library
 

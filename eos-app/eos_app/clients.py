@@ -5,7 +5,8 @@ One component's call can go to Concentrate AI's Responses API instead, for its b
 `build_request` gives the exact request one call would send: the URL, the headers and the body. The key is never
 read into it: the header names the .env variable that holds the key (`Bearer ${OPENROUTER_API_KEY}`), so a request
 preview, a run record or a log can show the request whole. Nothing here opens a connection; sending is the live
-run's job, which waits on the Author's word and a spending cap (fixes plan, decision 6).
+run's job (eos_app/live.py), which reads the key only at the moment of sending and refuses to run without a
+spending cap (fixes plan, decision 6).
 """
 
 from __future__ import annotations
