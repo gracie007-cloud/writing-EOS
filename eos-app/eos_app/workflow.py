@@ -204,8 +204,7 @@ def needs_author_run(w: Workflow, done: set, approved=(), chapter: int | None = 
     """(component, on-demand input) for each component the queue cannot start until the Author runs a tool.
 
     An on-demand component is never queued, so a component that needs one would stop the queue without a word.
-    This names the stop: e.g. the Plot Selector waits until the Author has run Brainstorm for candidate plots (D45).
-    Only components whose other inputs are done and whose earlier gates are approved are listed."""
+    This names the stop, so the Author is told which tool to run. Only components whose other inputs are done and whose earlier gates are approved are listed."""
     kind = "sequence" if chapter is None else "per_chapter"
 
     def finished(step):

@@ -206,14 +206,16 @@ def test_the_recipe_gate_applies_only_when_a_recipe_was_built(W):
     assert [g.name for g, _ in waiting_on(W, brief, done={"22.6"}, approved=book, chapter=1)] == ["Recipe Builder"]
 
 
-def test_the_plot_selector_waits_for_the_author_to_run_brainstorm(W):
-    # D45: the Plot Selector judges Brainstorm's candidate plots, and Brainstorm runs only when the Author asks
-    before = {c.step for c in W.ordered() if c.runs == "sequence" and c.flow_order < W.by_step["23"].flow_order}
-    approved = {g.step for g, _ in gates(W) if g.step in before}
-    assert "23" not in [c.step for c in next_to_run(W, before, approved)]
-    assert [(c.name, t.name) for c, t in needs_author_run(W, before, approved)] == [("Plot Selector", "Brainstorm")]
-    assert next_to_run(W, before | {"38.5"}, approved)[0].name == "Plot Selector"
-    assert needs_author_run(W, before | {"38.5"}, approved) == []
+def test_a_step_that_needs_an_on_demand_tool_is_named_not_silently_skipped(W):
+    # an on-demand tool is never queued, so a queued step that needs one would stop the queue without a word
+    assert needs_author_run(W, set(), ()) == []                              # nothing in the book does today
+    bad = copy.deepcopy(W)
+    bad.by_step["8"].needs = bad.by_step["8"].needs + ["38.5"]               # suppose Plot Blueprint needed Brainstorm
+    before = {c.step for c in bad.ordered() if c.runs == "sequence" and c.flow_order < bad.by_step["8"].flow_order}
+    approved = {g.step for g, _ in gates(bad) if g.step in before}
+    assert "8" not in [c.step for c in next_to_run(bad, before, approved)]
+    assert [(c.name, t.name) for c, t in needs_author_run(bad, before, approved)] == [("Plot Blueprint", "Brainstorm")]
+    assert next_to_run(bad, before | {"38.5"}, approved)[0].name == "Plot Blueprint"
 
 
 def test_the_whole_book_stops_at_every_gate(W):
@@ -255,8 +257,8 @@ def test_the_whole_book_stops_at_every_gate(W):
     approved.add(lock.step)                                 # every chapter is locked
     run_book()
     assert all(c.step in done for c in W.ordered() if c.runs == "sequence")
-    assert len(stops) == len(book_gates) + len(chapters) + 1 == 22   # + Brainstorm, run for the Plot Selector
-    assert stops.index("Author runs Brainstorm") == stops.index("Author approves the chosen plot") - 1
+    assert len(stops) == len(book_gates) + len(chapters) == 20
+    assert not any(s.startswith("Author runs") for s in stops)       # no step waits on an on-demand tool
     assert stops[:3] == ["Author confirms manuscript type", "Author picks the pen name", "Author approves the adapted premise"]
 
 

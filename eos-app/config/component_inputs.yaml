@@ -170,7 +170,6 @@ components:
     - antagonist rule
   '8':
     needs:
-    - '23'
     - '7'
     - '8.1'
     - '8.2'
@@ -213,9 +212,8 @@ components:
   '14':
     needs:
     - '13.4'
+    - '23'
     code:
-    - structure fit totals
-    - Kishotenketsu flag
     - vacancy rule
   '15':
     needs:
@@ -381,10 +379,10 @@ components:
     - '21.2'
   '23':
     needs:
-    - '38.5'
-    - '7'
-    - '8.1'
-    - '8.2'
+    - '13.4'
+    code:
+    - structure fit totals
+    - Kishotenketsu flag
   '24':
     needs:
     - '22.5'

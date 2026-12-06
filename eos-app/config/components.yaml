@@ -743,39 +743,16 @@ components:
   candidates:
     primary: GPT-6.1 Sol
     comparable: MiMo-V2.6-Pro (least-gap — not parity)
-- step: '23'
-  name: Plot Selector
-  database_name: Plot Selector
-  flow_order: 40
-  phase: E
-  runs: sequence
-  task_type: extraction
-  swarm: full
-  jev: settles
-  needs:
-  - '38.5'
-  - '7'
-  - '8.1'
-  - '8.2'
-  category: Building Blocks
-  gate_after: Author approves the chosen plot
-  candidates:
-    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship arcs)
-    comparable: DeepSeek V4 Pro 0813
-    fallback: GPT-6.1 Sol, GLM-5.4
-  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3-48B-A4B-Savant-Commander-Distill-12X-Closed-Open-Heretic-Uncensored,
-    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: '8'
   name: Plot Blueprint
   database_name: Plot Blueprint Writer
-  flow_order: 41
+  flow_order: 40
   phase: E
   runs: sequence
   task_type: ideation
   swarm: light
   jev: advises
   needs:
-  - '23'
   - '7'
   - '8.1'
   - '8.2'
@@ -788,7 +765,7 @@ components:
 - step: '18.5'
   name: Originality Check
   database_name: Originality & Trope Critique
-  flow_order: 42
+  flow_order: 41
   phase: E
   runs: sequence
   task_type: verdict
@@ -807,7 +784,7 @@ components:
 - step: '11'
   name: Synopsis
   database_name: Synopsis Writer (Synopsis Deep Dive)
-  flow_order: 43
+  flow_order: 42
   phase: E
   runs: sequence
   task_type: synthesis
@@ -823,7 +800,7 @@ components:
 - step: '13'
   name: Character Arc
   database_name: GANT Converter (Character Arc, GANT 2.0)
-  flow_order: 44
+  flow_order: 43
   phase: F
   runs: sequence
   task_type: synthesis
@@ -840,7 +817,7 @@ components:
 - step: '13.1'
   name: Ghost and Lie Check
   database_name: Ghost and Lie Confirmer
-  flow_order: 45
+  flow_order: 44
   phase: F
   runs: sequence
   task_type: verdict
@@ -859,7 +836,7 @@ components:
 - step: '13.2'
   name: Ending Type
   database_name: Climax Outcome Matrix
-  flow_order: 46
+  flow_order: 45
   phase: F
   runs: sequence
   task_type: synthesis
@@ -876,7 +853,7 @@ components:
 - step: '13.3'
   name: Supporting Arcs
   database_name: Supporting Arcs
-  flow_order: 47
+  flow_order: 46
   phase: F
   runs: sequence
   task_type: synthesis
@@ -891,7 +868,7 @@ components:
 - step: '13.4'
   name: Arc Setbacks
   database_name: Oscillation Planner
-  flow_order: 48
+  flow_order: 47
   phase: F
   runs: sequence
   task_type: synthesis
@@ -907,10 +884,10 @@ components:
   candidates:
     primary: GPT-6.1 Sol
     comparable: MiMo-V2.6-Pro (least-gap — not parity)
-- step: '14'
-  name: Cast and Structure
-  database_name: Cast & Structure (Structure Fit Rater + Vacancy Mapper)
-  flow_order: 49
+- step: '23'
+  name: Plot Selector
+  database_name: Plot Selector
+  flow_order: 48
   phase: G
   runs: sequence
   task_type: extraction
@@ -922,6 +899,26 @@ components:
   code:
   - structure fit totals
   - Kishotenketsu flag
+  candidates:
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship arcs)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3-48B-A4B-Savant-Commander-Distill-12X-Closed-Open-Heretic-Uncensored,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
+- step: '14'
+  name: Cast Map
+  database_name: Cast Map (Vacancy Mapper)
+  flow_order: 49
+  phase: G
+  runs: sequence
+  task_type: extraction
+  swarm: full
+  jev: settles
+  needs:
+  - '13.4'
+  - '23'
+  category: Building Blocks
+  code:
   - vacancy rule
   candidates:
     primary: GPT-6.1 Sol

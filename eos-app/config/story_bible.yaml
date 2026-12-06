@@ -45,7 +45,7 @@ elements:
   - id: plot_structure
     title: Plot and Structure
     holds: [outline by acts, chapters or scenes, key plot points and turning points, subplots and where they meet]
-    filled_by: ["8", "8.1", "8.2", "18.5", "14", "20", "20.2"]
+    filled_by: ["8", "8.1", "8.2", "18.5", "23", "14", "20", "20.2"]
     sources: [{pool: conflict_map}, {pool: themes, fields: [structure_good, structure_situational, structure_not_ideal]}]
     registers: [Plot threads, Premise and Blueprints]
 

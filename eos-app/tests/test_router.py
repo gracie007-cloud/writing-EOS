@@ -185,10 +185,13 @@ def test_story_pitch_follows_the_story_pitch_generator(W, R, RT):
 def test_plot_selector_follows_the_plot_selector_page(W, R, RT):
     # Restructured Plot Selector (the Author, 2026-12-06, D44): the THINK Team Lead is the line; the co-leads are recorded
     pp = W.by_step["23"]
-    # moved to the whole-book stage (the Author, 2026-12-06, D45): it picks the plot Plot Blueprint then builds
-    assert (pp.name, pp.phase, pp.runs) == ("Plot Selector", "E", "sequence")
-    assert pp.flow_order == W.by_step["8"].flow_order - 1 and "23" in W.by_step["8"].needs
-    assert pp.needs == ["38.5", "7", "8.1", "8.2"] and pp.gate_after == "Author approves the chosen plot"
+    # it picks the book's plot structure once (the Author, 2026-12-06, D45): Structure Fit, after the arc, taken over
+    # from Cast and Structure, now Cast Map, which drafts the arc entries on the chosen structure's beats
+    cast = W.by_step["14"]
+    assert (pp.name, pp.phase, pp.runs, pp.needs) == ("Plot Selector", "G", "sequence", ["13.4"])
+    assert pp.flow_order == cast.flow_order - 1 and "23" in cast.needs and cast.name == "Cast Map"
+    assert pp.code == ["structure fit totals", "Kishotenketsu flag"] and cast.code == ["vacancy rule"]
+    assert pp.gate_after is None and "structure" in W.by_step["15"].gate_after      # the Author approves it there
     assert [m.name for m in writer_models(pp, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
                                                           "GLM-5.4"]
     # its dark lane: the 40B Deckard and the 48B Savant-Commander are Hugging Face only, so Fable-Fusion on
