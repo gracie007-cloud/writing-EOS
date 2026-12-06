@@ -127,9 +127,9 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline (D60)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
-        "1", "1.1", "2", "4.1", "5", "9", "10", "11", "15", "19", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
+        "1", "1.1", "2", "4.1", "5", "9", "10", "11", "15", "19", "20", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
             "25", "NEW-14", "NEW-30"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
@@ -327,6 +327,22 @@ def test_worldbuilding_and_world_picks_follow_the_worldbuilding_selector(W, R, R
     wb, picks = W.by_step["10"], W.by_step["25"]
     assert (wb.runs, picks.runs) == ("sequence", "per_chapter") and wb.needs == ["14", "6"]
     assert W.by_step["10.5"].gate_after is not None          # the Author approves the world at the existing gate
+
+
+def test_outline_follows_the_outline_generator(W, R, RT):
+    # the restructured Outline Generator (2026-12-06, D60): a THINK compiler, not an ideation step
+    outline = W.by_step["20"]
+    assert [m.name for m in writer_models(outline, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                               "GLM-5.4"]
+    lane = R.resolve_all(outline.mature_fallback)
+    assert [m.name for m in lane][:2] == ["DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking",
+                                          "Qwen4 35B A3B"]
+    # the 40B Deckard is Hugging Face only and Qwen4 35B A3B is clean, so Fable Fusion takes mature text,
+    # then the 40B Deckard's own Fallback from the database
+    assert [m.name for m in writer_models(outline, R, RT, mature=True)] == [
+        "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP",
+        "DavidAU/Qwen3.5-21B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking"]
+    assert outline.needs == ["19.4"] and outline.runs == "sequence"
 
 
 def test_target_audience_has_a_live_comp_check_and_a_post_draft_recheck(W, R, RT):
