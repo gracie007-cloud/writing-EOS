@@ -142,6 +142,34 @@ def mature_tier(reg: Registry, routing: Routing, genre: str | None, pen_name: st
     return [m for m in genre_writers(reg, genre, pen_name) if mature_ok(m, routing)]
 
 
+def dark_lane(experts_, c, reg: Registry, routing: Routing, genre: str | None = None,
+              pen_name: str | None = None) -> list:
+    """Every model that may take mature text for a non-prose component, in the order the router tries them (D52).
+    Each model is used for what the Abliterated & Uncensored database says it fits, never as a blind stand-in:
+    1. its experts and its own Mature Fallback (the Author's dark lane), where callable;
+    2. for a named model that is not callable (Hugging Face only, say), its own Comparable and Fallback from the
+       database, where callable: the 40B Deckard is met by the 21B Deckard on Featherless AI;
+    3. the database's models fitted to the book's subgenre and pen name (its Genres, the register)."""
+    named = with_routes(experts_, reg) + with_routes(reg.resolve_all(c.mature_fallback), reg)
+    pairs = []
+    for m in named:
+        if mature_ok(m, routing) or not m.mature_catalog:
+            continue
+        for ref in (m.comparable, m.fallback):
+            try:
+                p = reg.resolve(ref)
+            except RegistryError:
+                p = None                    # a pairing the registry cannot name is left out, not guessed
+            if p is not None:
+                pairs += reg.routes(p)
+    out, seen = [], set()
+    for m in named + pairs + mature_tier(reg, routing, genre, pen_name):
+        if m.key not in seen and mature_ok(m, routing):
+            seen.add(m.key)
+            out.append(m)
+    return out
+
+
 def writer_models(c, reg: Registry, routing: Routing, genre: str | None = None, mature: bool = False,
                   pen_name: str | None = None) -> list:
     """The models that may write for this component, in the order the router tries them. genre is the book's
@@ -171,9 +199,8 @@ def writer_models(c, reg: Registry, routing: Routing, genre: str | None = None, 
         stand_ins = [m for m in with_routes(line, reg) if m.provider in routing.general_providers]
         return tuned + [m for m in stand_ins if m.key not in {t.key for t in tuned}]   # the safety net stays
     models = with_routes(line, reg)
-    if mature:     # its mature experts, then its own Mature Fallback (the Author's dark lane), then the mature tier
-        own = [m for m in models + with_routes(reg.resolve_all(c.mature_fallback), reg) if mature_ok(m, routing)]
-        models = own or mature_tier(reg, routing, genre, pen_name)
+    if mature:     # the whole Abliterated & Uncensored database stands behind every dark lane (D52)
+        models = dark_lane(models, c, reg, routing, genre, pen_name)
         if not models:
             raise RoutingError(f"{c.name}: mature text needs a mature-tier model: none of its experts is one, and "
                                f"none is fitted to {genre or 'the book (give its subgenre)'}")

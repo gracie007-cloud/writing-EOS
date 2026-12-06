@@ -122,6 +122,7 @@ def test_unslopnemo_on_openrouter_is_one_model_with_its_featherless_route(R, RT)
 def test_a_text_component_with_no_mature_expert_hands_the_passage_to_the_tier(W, R, RT):
     edit = W.by_step["NEW-15"]                                          # Proofreader: general lane, text
     assert not any(mature_ok(m, RT) for _, m in experts(edit, R))
+    # a model is used only for what the database says it fits (D52): with no subgenre there is nothing to fit
     with pytest.raises(RoutingError, match="give its subgenre"):
         writer_models(edit, R, RT, mature=True)
     picked = writer_models(edit, R, RT, genre=GENRE, mature=True)

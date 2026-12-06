@@ -137,12 +137,15 @@ def test_a_writing_component_takes_mature_text_to_its_dark_lane(W, R, RT):
     # Restructured Note-Taker and Brief Generator (the Author, 2026-12-05). The lane's first model is a Hugging Face
     # fine-tune base, which the mature tier never calls, so the next models in the cell take the passage.
     notes = [m.name for m in writer_models(W.by_step["1.1"], R, RT, mature=True)]
-    assert notes == ["DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking",
+    assert notes[:2] == ["DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking",
                      "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
     plan = writer_models(W.by_step["27"], R, RT, mature=True)
-    assert [m.name for m in plan] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP",
-                                      "DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking"]
-    assert all(mature_ok(m, RT) for m in plan) and {m.provider for m in plan} == {"Featherless AI"}
+    assert [m.name for m in plan[:2]] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP",
+                                          "DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking"]
+    assert all(mature_ok(m, RT) for m in plan)
+    # then the 40B Deckard's own Fallback from the database (it is Hugging Face only), then the rest of the database
+    assert plan[2].name == "DavidAU/Qwen3.5-21B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking"
+    assert len(plan) == 3                       # no subgenre given, so no genre-fitted models join (D52)
     assert choose_writer(W.by_step["27"], R, RT).name == "GPT-6.2 Sol"            # ordinary text: its own experts
 
 
@@ -153,7 +156,7 @@ def test_idea_intake_follows_the_braindump_engine(W, R, RT):
                                                               "Qwen4 35B A3B"]
     # the 40B and 42B in the dark lane are Hugging Face fine-tune bases, never called: Fable-Fusion takes it
     dark = writer_models(intake, R, RT, mature=True)
-    assert [m.name for m in dark] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert dark[0].name == "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"
     assert all(mature_ok(m, RT) for m in dark)
 
 
