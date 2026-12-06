@@ -132,7 +132,9 @@ def test_web_research_turns_on_geminis_own_live_search():
     assert web["headers"]["Authorization"] == "Bearer ${CONCENTRATE_API_KEY}"
     comp = build_request(ep, "concentrate", "gemini-4-carbon", "hi", 0.2, 10, step="5.1")   # Comp Check, D41
     assert comp["url"] == web["url"] and comp["body"]["tools"] == web["body"]["tools"]
-    for step in ("NEW-03", "5", None):
+    aud = build_request(ep, "concentrate", "gemini-4-carbon", "hi", 0.2, 10, step="NEW-13.1")   # Audience Comp Check, D47
+    assert aud["url"] == web["url"] and aud["body"]["tools"] == web["body"]["tools"]
+    for step in ("NEW-03", "5", "NEW-13", "NEW-13.2", None):
         plain = build_request(ep, "concentrate", "gemini-4-carbon", "hi", 0.2, 10, step=step)
         assert plain["url"].endswith("/chat/completions") and "tools" not in plain["body"]
     kimi = build_request(ep, "concentrate", "kimi-k3-1-pro", "hi", 0.2, 10, step="NEW-03.1")

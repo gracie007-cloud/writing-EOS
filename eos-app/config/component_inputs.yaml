@@ -41,6 +41,12 @@ components:
     - '1'
     - '3'
     - '4.1'
+  NEW-13.1:
+    needs:
+    - NEW-13
+  NEW-13.2:
+    needs:
+    - '36.5'
   '4':
     needs:
     - '3'
@@ -532,10 +538,12 @@ components:
   '40':
     needs:
     - '36.5'
+    - NEW-13.2
   NEW-09:
     needs:
     - '11'
     - '36.5'
+    - NEW-13.2
   NEW-08:
     needs:
     - '40'

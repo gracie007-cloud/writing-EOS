@@ -74,3 +74,7 @@ component_settings:
     gemini-4-carbon:
       endpoint: concentrate_responses
       tools: [{type: web_search, engine: {type: native}}]
+  NEW-13.1:   # Audience Comp Check (D47): the same live search as Comp Check, for the Target Audience Selector's comps
+    gemini-4-carbon:
+      endpoint: concentrate_responses
+      tools: [{type: web_search, engine: {type: native}}]

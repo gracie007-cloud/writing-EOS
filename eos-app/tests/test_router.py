@@ -126,9 +126,9 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert {c.step for c in evaluators if c.mature_fallback is None} == {"NEW-20", "NEW-25"}   # left open
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
-    # carry a Mature Fallback too, and the Plot Selector and Target Audience (2026-12-06, D44, D46)
-    assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {"1", "1.1", "5", "22.5", "23", "27",
-                                                                                           "28", "38.5", "29", "31", "NEW-13"}
+    # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
+    assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
+        "1", "1.1", "5", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -212,6 +212,23 @@ def test_target_audience_follows_the_target_audience_selector(W, R, RT):
     # Fable-Fusion on Featherless AI is the one the app calls
     lane = R.resolve_all(ta.mature_fallback)
     assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+
+
+def test_target_audience_has_a_live_comp_check_and_a_post_draft_recheck(W, R, RT):
+    # the Author switched on the Target Audience Selector's live comp lane and its re-run (2026-12-06, D47)
+    comps, recheck = W.by_step["NEW-13.1"], W.by_step["NEW-13.2"]
+    assert (comps.name, comps.runs, comps.flow_order, comps.needs) == ("Audience Comp Check", "on_demand", None, ["NEW-13"])
+    assert [(m.name, m.provider) for m in writer_models(comps, R, RT)] == [("Sonar Deep Research", "OpenRouter"),
+                                                                          ("Gemini 4 Carbon", "Concentrate AI"),
+                                                                          ("Kimi K3.1 Pro", "Concentrate AI")]
+    # the re-check runs on every book once the last chapter is summarized, first in Finishing, on the 1M-context lane
+    assert (recheck.name, recheck.runs, recheck.phase, recheck.needs) == ("Audience Re-check", "sequence", "M", ["36.5"])
+    assert recheck.flow_order == W.by_step["NEW-12"].flow_order - 1
+    assert [m.name for m in writer_models(recheck, R, RT)] == ["Gemini 4 Carbon", "Kimi K3.1 Pro", "MiniMax M4", "Hy4"]
+    # the sales family reads the updated Reader Contract
+    assert "NEW-13.2" in W.by_step["40"].needs and "NEW-13.2" in W.by_step["NEW-09"].needs
+    assert [m.name for m in R.resolve_all(recheck.mature_fallback) if mature_ok(m, RT)] == [
+        "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
 
 
 def test_comp_check_verifies_the_pitch_comps_live(W, R, RT):
