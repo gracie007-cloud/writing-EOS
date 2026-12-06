@@ -1013,8 +1013,11 @@ components:
   - '6'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Neon
-    comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
+    primary: Gemini 4 Carbon (or Gemini 4 Neon for a 1M unified series)
+    comparable: Kimi K3.1 Pro
+    fallback: MiniMax M4, Hy4
+  mature_fallback: DavidAU/Qwen3-VL-32B-Gemini-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/gemma-3-it-vl-40B-Gemini-Heretic-Uncensored-Thinking,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: '10.2'
   name: World Elements
   database_name: Element Extractor
@@ -1537,8 +1540,11 @@ components:
   - '22.5'
   category: Building Blocks
   candidates:
-    primary: Gemini 4 Neon
-    comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
+    primary: Gemini 4 Carbon (or Gemini 4 Neon for a 1M unified series)
+    comparable: Kimi K3.1 Pro
+    fallback: MiniMax M4, Hy4
+  mature_fallback: DavidAU/Qwen3-VL-32B-Gemini-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/gemma-3-it-vl-40B-Gemini-Heretic-Uncensored-Thinking,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: NEW-14
   name: Fiction Tropes
   database_name: Fiction Tropes Generator
