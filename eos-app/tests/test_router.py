@@ -125,9 +125,9 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert {c.step for c in evaluators if c.mature_fallback is None} == {"NEW-20", "NEW-25"}   # left open
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
-    # carry a Mature Fallback too
-    assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {"1", "1.1", "5", "22.5", "27", "28",
-                                                                                           "38.5", "29", "31"}
+    # carry a Mature Fallback too, and Plot Picks (2026-12-06, D44)
+    assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {"1", "1.1", "5", "22.5", "23", "27",
+                                                                                           "28", "38.5", "29", "31"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -178,6 +178,21 @@ def test_story_pitch_follows_the_story_pitch_generator(W, R, RT):
     lane = R.resolve_all(sp.mature_fallback)
     assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
     dark = writer_models(sp, R, RT, mature=True)
+    assert dark[0].name == "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"
+    assert all(mature_ok(m, RT) for m in dark)
+
+
+def test_plot_picks_follows_the_plot_selector(W, R, RT):
+    # Restructured Plot Selector (the Author, 2026-12-06, D44): the THINK Team Lead is the line; the co-leads are recorded
+    pp = W.by_step["23"]
+    assert (pp.name, pp.runs, pp.flow_order) == ("Plot Picks", "per_chapter", 77)        # its place is unchanged
+    assert [m.name for m in writer_models(pp, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                          "GLM-5.4"]
+    # its dark lane: the 40B Deckard and the 48B Savant-Commander are Hugging Face only, so Fable-Fusion on
+    # Featherless AI is the one the app can call
+    lane = R.resolve_all(pp.mature_fallback)
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    dark = writer_models(pp, R, RT, mature=True)
     assert dark[0].name == "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"
     assert all(mature_ok(m, RT) for m in dark)
 

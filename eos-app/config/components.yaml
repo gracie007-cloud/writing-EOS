@@ -1439,8 +1439,11 @@ components:
   - '22.5'
   category: Building Blocks
   candidates:
-    primary: GPT-6.1 Sol
-    comparable: MiMo-V2.6-Pro (least-gap — not parity)
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship arcs)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3-48B-A4B-Savant-Commander-Distill-12X-Closed-Open-Heretic-Uncensored,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: '24'
   name: Cast Picks
   database_name: Character Selector (Chapter)
