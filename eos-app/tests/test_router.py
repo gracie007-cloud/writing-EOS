@@ -193,11 +193,13 @@ def test_comp_check_verifies_the_pitch_comps_live(W, R, RT):
 
 
 def test_pitch_voice_and_pitch_check_carry_the_pitch_generators_other_lanes(W, R, RT):
-    # the Author switched on the voice-forward lane and the integrity audit (2026-12-05, D42): on demand, after Story Pitch
+    # the Author switched on the voice-forward lane and the integrity audit (2026-12-05, D42)
     voice, check = W.by_step["5.2"], W.by_step["5.3"]
     assert (voice.name, check.name) == ("Pitch Voice", "Pitch Check")
-    for c in (voice, check):
-        assert c.runs == "on_demand" and c.flow_order is None and c.needs == ["5"]
+    assert voice.runs == "on_demand" and voice.flow_order is None and voice.needs == ["5"]
+    # Pitch Check runs after every Story Pitch (the Author, 2026-12-06, D43): right after it, before Conflict Scoring
+    assert check.runs == "sequence" and check.needs == ["5"]
+    assert check.flow_order == W.by_step["5"].flow_order + 1 == W.by_step["6"].flow_order - 1
     assert [m.name for m in writer_models(voice, R, RT)] == ["Claude Fable 5.2", "Qwen4-Max", "MiniMax M4", "MiMo-V2.6 Pro"]
     assert voice.mature_fallback is None                       # mature pitches stay with Story Pitch's dark lane
     assert check.judges == ["5", "5.2"] and check.mature_fallback == "Venice Uncensored"

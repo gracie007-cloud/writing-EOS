@@ -33,9 +33,9 @@ def test_all_128_components_load(W):
     assert len({c.name for c in W.components}) == 128
 
 
-def test_flow_order_is_1_to_122_and_word_count_has_none(W):
+def test_flow_order_is_1_to_123_and_word_count_has_none(W):
     orders = sorted(c.flow_order for c in W.components if c.flow_order is not None)
-    assert orders == list(range(1, 123))
+    assert orders == list(range(1, 124))
     assert W.by_step["PROP-02"].flow_order is None
 
 

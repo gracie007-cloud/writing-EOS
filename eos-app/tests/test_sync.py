@@ -40,7 +40,7 @@ def test_the_shipped_file_is_exactly_what_the_tool_builds(current, inputs, rows,
 def test_the_export_uses_the_databases_own_columns_and_words(rows):
     assert list(rows[0]) == sync.COLUMNS
     assert row(rows, "33") == {
-        "Step": "33", "Component": "Chronology Check 2", "App Name": "Continuity Check", "Flow Order": "87",
+        "Step": "33", "Component": "Chronology Check 2", "App Name": "Continuity Check", "Flow Order": "88",
         "Phase": "K · Chapters", "Runs": "Per chapter", "Task Type": "Verdict / Check", "Swarm Tier": "Full",
         "Jev Model": "jev-1.14.0", "Author Gate After": "", "Category": "Prose Writing",
         "Frontier Model": "Gemini 4 Carbon",
@@ -73,7 +73,7 @@ def test_an_open_weight_primary_is_read_from_the_databases_note(current, inputs,
 
 
 def test_a_new_database_row_needs_its_inputs_decided_first(inputs, rows):
-    rows.append({**rows[-1], "Step": "NEW-99", "App Name": "Something New", "Flow Order": "123"})
+    rows.append({**rows[-1], "Step": "NEW-99", "App Name": "Something New", "Flow Order": "124"})
     with pytest.raises(sync.SyncError, match="no entry in component_inputs.yaml for: NEW-99"):
         sync.build(rows, inputs)
 
