@@ -333,8 +333,11 @@ components:
   - '3.5'
   category: Building Blocks
   candidates:
-    primary: Claude Opus 5.5
-    comparable: Kimi K3
+    primary: Gemini 4 Carbon (or Gemini 4 Neon for a 1M unified series)
+    comparable: Kimi K3.1 Pro
+    fallback: MiniMax M4, Hy4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    Mistral Large 4
 - step: '5'
   name: Story Pitch
   database_name: Story Pitch (Pitch Profile Builder)

@@ -127,9 +127,9 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier (D53)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
-        "1", "1.1", "2", "4.1", "5", "11", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2"}
+        "1", "1.1", "2", "4.1", "5", "9", "11", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -255,6 +255,18 @@ def test_pen_name_and_style_follows_the_pen_name_selector(W, R, RT):
     pn = W.by_step["3"]
     assert [m.name for m in writer_models(pn, R, RT)] == ["Claude Fable 5.2", "Qwen4-Max", "MiniMax M4", "MiMo-V2.6 Pro"]
     assert pn.mature_fallback is None and pn.gate_after == "Author picks the pen name"
+
+
+def test_story_dossier_follows_the_story_dossier_scope(W, R, RT):
+    # Restructured Story Dossier Scope (the Author, 2026-12-06, D53): the KNOW Team Lead replaces Claude Opus 5.5 / Kimi K3
+    sd = W.by_step["9"]
+    assert [m.name for m in writer_models(sd, R, RT)][:4] == ["Gemini 4 Carbon", "Kimi K3.1 Pro", "MiniMax M4", "Hy4"]
+    # its dark dossier lane: the Deckard is Hugging Face only and Qwen4 35B A3B is clean, so Fable-Fusion
+    lane = R.resolve_all(sd.mature_fallback)
+    assert [m.name for m in lane][:3] == ["DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking",
+                                          "Qwen4 35B A3B", "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert sd.gate_after is None and sd.runs == "cross_cutting"
 
 
 def test_target_audience_has_a_live_comp_check_and_a_post_draft_recheck(W, R, RT):
