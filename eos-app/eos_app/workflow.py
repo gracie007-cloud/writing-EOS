@@ -200,6 +200,27 @@ def next_to_run(w: Workflow, done: set, approved=(), chapter: int | None = None)
             and not waiting_on(w, c, done, approved, chapter)]
 
 
+def needs_author_run(w: Workflow, done: set, approved=(), chapter: int | None = None) -> list:
+    """(component, on-demand input) for each component the queue cannot start until the Author runs a tool.
+
+    An on-demand component is never queued, so a component that needs one would stop the queue without a word.
+    This names the stop: e.g. the Plot Selector waits until the Author has run Brainstorm for candidate plots (D45).
+    Only components whose other inputs are done and whose earlier gates are approved are listed."""
+    kind = "sequence" if chapter is None else "per_chapter"
+
+    def finished(step):
+        return step in done or (chapter is not None and (step, chapter) in done)
+
+    held = []
+    for c in w.ordered():
+        if c.runs != kind or finished(c.step) or waiting_on(w, c, done, approved, chapter):
+            continue
+        missing = [n for n in c.needs if not finished(n)]
+        if missing and all(w.by_step[n].runs == "on_demand" for n in missing):
+            held += [(c, w.by_step[n]) for n in missing]
+    return held
+
+
 def gates(w: Workflow) -> list:
     """(component, gate) for every Author gate, in Flow Order."""
     return [(c, c.gate_after) for c in w.ordered() if c.gate_after]

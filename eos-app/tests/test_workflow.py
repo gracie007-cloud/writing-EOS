@@ -6,7 +6,7 @@ import pytest
 import yaml
 
 from eos_app.blueprint import load_tables
-from eos_app.workflow import (COMPONENTS_PATH, OrderError, chapter_loop, check_order, display_name, gates,
+from eos_app.workflow import (COMPONENTS_PATH, OrderError, chapter_loop, check_order, display_name, gates, needs_author_run,
                               is_chapter_gate, jev_role, load_components, next_to_run, run_plan, validate,
                               waiting_on)
 
@@ -79,10 +79,10 @@ def test_plain_names_carry_no_codes(W):
 
 def test_an_order_that_runs_a_step_before_its_input_is_refused(W):
     bad = copy.deepcopy(W)
-    a, b = bad.by_step["22.5"], bad.by_step["23"]           # Chapter Brief must come before Plot Picks
+    a, b = bad.by_step["22.5"], bad.by_step["24"]           # Chapter Brief must come before Cast Picks
     a.flow_order, b.flow_order = b.flow_order, a.flow_order
     problems = check_order(bad)
-    assert problems and "Plot Picks" in problems[0] and "Chapter Brief" in problems[0]
+    assert problems and "Cast Picks" in problems[0] and "Chapter Brief" in problems[0]
 
 
 @pytest.mark.parametrize("mutate, message", [
@@ -144,7 +144,7 @@ def test_on_demand_and_cross_cutting_are_not_queued(W):
 
 def test_chapter_loop_matches_the_chapter_pipeline(W):
     assert [c.name for c in chapter_loop(W)] == [
-        "Chapter Brief", "Plot Picks", "Cast Picks", "World Picks", "Scene Plan", "Setting Notes",
+        "Chapter Brief", "Cast Picks", "World Picks", "Scene Plan", "Setting Notes",
         "Character State", "Character Notes", "Timeline Check", "Scene Plan Fix", "First Draft",
         "Continuity Check", "Voice and Style Check", "Rewrite", "Polish", "Character Changes Log", "Chapter Summary"]
 
@@ -206,6 +206,16 @@ def test_the_recipe_gate_applies_only_when_a_recipe_was_built(W):
     assert [g.name for g, _ in waiting_on(W, brief, done={"22.6"}, approved=book, chapter=1)] == ["Recipe Builder"]
 
 
+def test_the_plot_selector_waits_for_the_author_to_run_brainstorm(W):
+    # D45: the Plot Selector judges Brainstorm's candidate plots, and Brainstorm runs only when the Author asks
+    before = {c.step for c in W.ordered() if c.runs == "sequence" and c.flow_order < W.by_step["23"].flow_order}
+    approved = {g.step for g, _ in gates(W) if g.step in before}
+    assert "23" not in [c.step for c in next_to_run(W, before, approved)]
+    assert [(c.name, t.name) for c, t in needs_author_run(W, before, approved)] == [("Plot Selector", "Brainstorm")]
+    assert next_to_run(W, before | {"38.5"}, approved)[0].name == "Plot Selector"
+    assert needs_author_run(W, before | {"38.5"}, approved) == []
+
+
 def test_the_whole_book_stops_at_every_gate(W):
     """Run the book with two chapters, approving a gate only when the queue has stopped at it."""
     done, approved, stops, chapters = set(), set(), [], (1, 2)
@@ -218,6 +228,11 @@ def test_the_whole_book_stops_at_every_gate(W):
             nxt = next_to_run(W, done, approved)
             if nxt:
                 done.add(nxt[0].step)
+                continue
+            tools = needs_author_run(W, done, approved)
+            if tools:                                       # the queue waits for the Author to run a tool (D45)
+                done.add(tools[0][1].step)
+                stops.append(f"Author runs {tools[0][1].name}")
                 continue
             waiting = [g for g in book_gates if g.step in done and g.step not in approved]
             if not waiting:
@@ -240,7 +255,8 @@ def test_the_whole_book_stops_at_every_gate(W):
     approved.add(lock.step)                                 # every chapter is locked
     run_book()
     assert all(c.step in done for c in W.ordered() if c.runs == "sequence")
-    assert len(stops) == len(book_gates) + len(chapters) == 20
+    assert len(stops) == len(book_gates) + len(chapters) + 1 == 22   # + Brainstorm, run for the Plot Selector
+    assert stops.index("Author runs Brainstorm") == stops.index("Author approves the chosen plot") - 1
     assert stops[:3] == ["Author confirms manuscript type", "Author picks the pen name", "Author approves the adapted premise"]
 
 

@@ -743,16 +743,39 @@ components:
   candidates:
     primary: GPT-6.1 Sol
     comparable: MiMo-V2.6-Pro (least-gap — not parity)
+- step: '23'
+  name: Plot Selector
+  database_name: Plot Selector
+  flow_order: 40
+  phase: E
+  runs: sequence
+  task_type: extraction
+  swarm: full
+  jev: settles
+  needs:
+  - '38.5'
+  - '7'
+  - '8.1'
+  - '8.2'
+  category: Building Blocks
+  gate_after: Author approves the chosen plot
+  candidates:
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship arcs)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3-48B-A4B-Savant-Commander-Distill-12X-Closed-Open-Heretic-Uncensored,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: '8'
   name: Plot Blueprint
   database_name: Plot Blueprint Writer
-  flow_order: 40
+  flow_order: 41
   phase: E
   runs: sequence
   task_type: ideation
   swarm: light
   jev: advises
   needs:
+  - '23'
   - '7'
   - '8.1'
   - '8.2'
@@ -765,7 +788,7 @@ components:
 - step: '18.5'
   name: Originality Check
   database_name: Originality & Trope Critique
-  flow_order: 41
+  flow_order: 42
   phase: E
   runs: sequence
   task_type: verdict
@@ -784,7 +807,7 @@ components:
 - step: '11'
   name: Synopsis
   database_name: Synopsis Writer (Synopsis Deep Dive)
-  flow_order: 42
+  flow_order: 43
   phase: E
   runs: sequence
   task_type: synthesis
@@ -800,7 +823,7 @@ components:
 - step: '13'
   name: Character Arc
   database_name: GANT Converter (Character Arc, GANT 2.0)
-  flow_order: 43
+  flow_order: 44
   phase: F
   runs: sequence
   task_type: synthesis
@@ -817,7 +840,7 @@ components:
 - step: '13.1'
   name: Ghost and Lie Check
   database_name: Ghost and Lie Confirmer
-  flow_order: 44
+  flow_order: 45
   phase: F
   runs: sequence
   task_type: verdict
@@ -836,7 +859,7 @@ components:
 - step: '13.2'
   name: Ending Type
   database_name: Climax Outcome Matrix
-  flow_order: 45
+  flow_order: 46
   phase: F
   runs: sequence
   task_type: synthesis
@@ -853,7 +876,7 @@ components:
 - step: '13.3'
   name: Supporting Arcs
   database_name: Supporting Arcs
-  flow_order: 46
+  flow_order: 47
   phase: F
   runs: sequence
   task_type: synthesis
@@ -868,7 +891,7 @@ components:
 - step: '13.4'
   name: Arc Setbacks
   database_name: Oscillation Planner
-  flow_order: 47
+  flow_order: 48
   phase: F
   runs: sequence
   task_type: synthesis
@@ -887,7 +910,7 @@ components:
 - step: '14'
   name: Cast and Structure
   database_name: Cast & Structure (Structure Fit Rater + Vacancy Mapper)
-  flow_order: 48
+  flow_order: 49
   phase: G
   runs: sequence
   task_type: extraction
@@ -906,7 +929,7 @@ components:
 - step: '15'
   name: Style Card
   database_name: Style Calibrator (Literary Style Calibration)
-  flow_order: 49
+  flow_order: 50
   phase: G
   runs: sequence
   task_type: extraction
@@ -923,7 +946,7 @@ components:
 - step: '10'
   name: Worldbuilding
   database_name: Worldbuilding
-  flow_order: 50
+  flow_order: 51
   phase: H
   runs: sequence
   task_type: ideation
@@ -939,7 +962,7 @@ components:
 - step: '10.2'
   name: World Elements
   database_name: Element Extractor
-  flow_order: 51
+  flow_order: 52
   phase: H
   runs: sequence
   task_type: extraction
@@ -954,7 +977,7 @@ components:
 - step: '10.3'
   name: Locations
   database_name: Location Writer
-  flow_order: 52
+  flow_order: 53
   phase: H
   runs: sequence
   task_type: ideation
@@ -969,7 +992,7 @@ components:
 - step: '10.4'
   name: World Rules
   database_name: World Rules Drafter
-  flow_order: 53
+  flow_order: 54
   phase: H
   runs: sequence
   task_type: synthesis
@@ -984,7 +1007,7 @@ components:
 - step: '10.5'
   name: World Check
   database_name: World Consistency Check
-  flow_order: 54
+  flow_order: 55
   phase: H
   runs: sequence
   task_type: verdict
@@ -1013,7 +1036,7 @@ components:
 - step: NEW-04
   name: Story Timeline
   database_name: Planned Master Timeline
-  flow_order: 55
+  flow_order: 56
   phase: H
   runs: sequence
   task_type: synthesis
@@ -1032,7 +1055,7 @@ components:
 - step: NEW-18
   name: Visual References
   database_name: Visual References (Character Designs, Mood Boards, Locations)
-  flow_order: 56
+  flow_order: 57
   phase: H
   runs: sequence
   task_type: media
@@ -1051,7 +1074,7 @@ components:
 - step: NEW-19
   name: Map Maker
   database_name: Map Maker
-  flow_order: 57
+  flow_order: 58
   phase: H
   runs: sequence
   task_type: media
@@ -1069,7 +1092,7 @@ components:
 - step: NEW-20
   name: Visual Consistency Check
   database_name: Visual Consistency Check
-  flow_order: 58
+  flow_order: 59
   phase: H
   runs: sequence
   task_type: verdict
@@ -1092,7 +1115,7 @@ components:
 - step: '18'
   name: Logic Check
   database_name: Logic Critique
-  flow_order: 59
+  flow_order: 60
   phase: I
   runs: sequence
   task_type: verdict
@@ -1119,7 +1142,7 @@ components:
 - step: '17'
   name: Emotion Check
   database_name: Emotional Critique
-  flow_order: 60
+  flow_order: 61
   phase: I
   runs: sequence
   task_type: verdict
@@ -1143,7 +1166,7 @@ components:
 - step: '18.6'
   name: Reference Check
   database_name: Reference Audit
-  flow_order: 61
+  flow_order: 62
   phase: I
   runs: sequence
   task_type: verdict
@@ -1167,7 +1190,7 @@ components:
 - step: '19.1'
   name: Secrets and Who Knows
   database_name: Secrets and Knowledge Builder
-  flow_order: 62
+  flow_order: 63
   phase: I
   runs: sequence
   task_type: extraction
@@ -1183,7 +1206,7 @@ components:
 - step: '19.2'
   name: Story Rules
   database_name: Rule Extractor
-  flow_order: 63
+  flow_order: 64
   phase: I
   runs: sequence
   task_type: extraction
@@ -1198,7 +1221,7 @@ components:
 - step: '19'
   name: Story Bible Builder
   database_name: Bible Assembler
-  flow_order: 64
+  flow_order: 65
   phase: I
   runs: sequence
   task_type: synthesis
@@ -1218,7 +1241,7 @@ components:
 - step: NEW-01
   name: Style Sheet and Canon Upkeep
   database_name: Story-Bible / Canon Maintenance & Style-Sheet Creation
-  flow_order: 65
+  flow_order: 66
   phase: I
   runs: sequence
   task_type: synthesis
@@ -1233,7 +1256,7 @@ components:
 - step: '19.3'
   name: Canon Check
   database_name: Canon Verifier
-  flow_order: 66
+  flow_order: 67
   phase: I
   runs: sequence
   task_type: verdict
@@ -1253,7 +1276,7 @@ components:
 - step: '19.4'
   name: Canon Second Opinion
   database_name: Canon Challenger
-  flow_order: 67
+  flow_order: 68
   phase: I
   runs: sequence
   task_type: verdict
@@ -1273,7 +1296,7 @@ components:
 - step: '20'
   name: Outline
   database_name: Outline Generator (Narrative Outliner)
-  flow_order: 68
+  flow_order: 69
   phase: J
   runs: sequence
   task_type: synthesis
@@ -1288,7 +1311,7 @@ components:
 - step: '20.1'
   name: Arc Beats
   database_name: Arc Beat Planner
-  flow_order: 69
+  flow_order: 70
   phase: J
   runs: sequence
   task_type: synthesis
@@ -1303,7 +1326,7 @@ components:
 - step: '20.2'
   name: Reveal Plan
   database_name: Reveal Scheduler
-  flow_order: 70
+  flow_order: 71
   phase: J
   runs: sequence
   task_type: synthesis
@@ -1320,7 +1343,7 @@ components:
 - step: '21'
   name: Outline Check
   database_name: Outline Emotional & Logic Audit
-  flow_order: 71
+  flow_order: 72
   phase: J
   runs: sequence
   task_type: verdict
@@ -1341,7 +1364,7 @@ components:
 - step: '22'
   name: Tension and Pace
   database_name: Plot Sliders / Slider Setter (tension, dread, pacing)
-  flow_order: 72
+  flow_order: 73
   phase: J
   runs: sequence
   task_type: extraction
@@ -1356,7 +1379,7 @@ components:
 - step: '21.1'
   name: Outline Scorecard
   database_name: Outline Audit Scorecard
-  flow_order: 73
+  flow_order: 74
   phase: J
   runs: sequence
   task_type: verdict
@@ -1378,7 +1401,7 @@ components:
 - step: '21.2'
   name: Outline Revision
   database_name: Outline Rewrite
-  flow_order: 74
+  flow_order: 75
   phase: J
   runs: sequence
   task_type: synthesis
@@ -1394,7 +1417,7 @@ components:
 - step: '22.6'
   name: Recipe Builder
   database_name: Recipe Builder
-  flow_order: 75
+  flow_order: 76
   phase: K
   runs: on_demand
   task_type: synthesis
@@ -1411,7 +1434,7 @@ components:
 - step: '22.5'
   name: Chapter Brief
   database_name: Brief Writer (Chapter)
-  flow_order: 76
+  flow_order: 77
   phase: K
   runs: per_chapter
   task_type: synthesis
@@ -1426,24 +1449,6 @@ components:
     fallback: GPT-6.1 Sol, MiniMax M4
   mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
     DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
-- step: '23'
-  name: Plot Picks
-  database_name: Plot Selector
-  flow_order: 77
-  phase: K
-  runs: per_chapter
-  task_type: extraction
-  swarm: full
-  jev: settles
-  needs:
-  - '22.5'
-  category: Building Blocks
-  candidates:
-    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship arcs)
-    comparable: DeepSeek V4 Pro 0813
-    fallback: GPT-6.1 Sol, GLM-5.4
-  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3-48B-A4B-Savant-Commander-Distill-12X-Closed-Open-Heretic-Uncensored,
-    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: '24'
   name: Cast Picks
   database_name: Character Selector (Chapter)
@@ -1501,7 +1506,7 @@ components:
   swarm: light
   jev: advises
   needs:
-  - '23'
+  - '22.5'
   category: Building Blocks
   candidates:
     primary: GPT-6.2 Sol

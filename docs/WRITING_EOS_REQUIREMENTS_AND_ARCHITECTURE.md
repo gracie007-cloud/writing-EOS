@@ -311,27 +311,26 @@ The canonical order from the Notion page of 2026-10-16, as specified in the F: v
 | FR-SB-9 | Rule Extractor turns Bible rules into machine-readable check lists (forbidden terms, naming rules, voice limits, gated rules). |
 
 ### 4.5 Chapter pipeline
-One chapter runs through these 17 agents in order (decision D3).
+One chapter runs through these 16 agents in order (decision D3). The Plot Selector no longer runs here: it picks the book's plot once, before Plot Blueprint (D45).
 
 | # | Agent | App name (§4.19) | Task type | Loop / gate |
 |---|---|---|---|---|
 | 1 | Brief Writer | Chapter Brief | Synthesis | — |
-| 2 | Chapter Plot Selector | Plot Picks | Extraction | Bad JSON → retry, then Fallback |
-| 3 | Chapter Character Selector | Cast Picks | Extraction | same |
-| 4 | Chapter Worldbuilding Selector | World Picks | Extraction | same |
-| 5 | Chapter Scene Briefs | Scene Plan · Setting Notes | Synthesis | Missing Required item → retry with the list |
-| 6 | Character State Examiner (X1) | Character State | Synthesis | Deviation → R5 to FCD |
-| 7 | Character Scene Brief (X2) | Character Notes | Synthesis | — |
-| 8 | Chronology Check · brief | Timeline Check | Verdict | **Gate:** contradiction → back to Brief Writer; candidate false alarms → Author |
-| 9 | First Draft | First Draft | Prose | Auto-fail flag → Rewrite (max 2) |
-| 10 | Mature Tier scenes | First Draft (mature scenes) | Mature prose | Refusal → another mature_ok model only (P10) |
-| 11 | Continuity and Knowledge Check | Continuity Check | Verdict + challenger + code | Breach → Rewrite (max 2) |
-| 12 | Style, Tone and Arc Check | Voice and Style Check | Verdict | Voice, drift, slider or beat miss → Rewrite (max 2) |
-| 13 | Rewrite | Rewrite | Prose | Back through checks 11–12 |
-| 14 | Prose Refinement | Polish | Prose | Facts changed → discard, retry once |
-| 15 | Your review and lock | Chapter lock | Author | **Gate** |
-| 16 | Character State Delta | Character Changes Log | Extraction | Unsupported change → UNKNOWN / AUTHOR DECISION REQUIRED |
-| 17 | Summarizer and Canon Update | Chapter Summary | Synthesis | Change request to the Author |
+| 2 | Chapter Character Selector | Cast Picks | Extraction | Bad JSON → retry, then Fallback |
+| 3 | Chapter Worldbuilding Selector | World Picks | Extraction | same |
+| 4 | Chapter Scene Briefs | Scene Plan · Setting Notes | Synthesis | Missing Required item → retry with the list |
+| 5 | Character State Examiner (X1) | Character State | Synthesis | Deviation → R5 to FCD |
+| 6 | Character Scene Brief (X2) | Character Notes | Synthesis | — |
+| 7 | Chronology Check · brief | Timeline Check | Verdict | **Gate:** contradiction → back to Brief Writer; candidate false alarms → Author |
+| 8 | First Draft | First Draft | Prose | Auto-fail flag → Rewrite (max 2) |
+| 9 | Mature Tier scenes | First Draft (mature scenes) | Mature prose | Refusal → another mature_ok model only (P10) |
+| 10 | Continuity and Knowledge Check | Continuity Check | Verdict + challenger + code | Breach → Rewrite (max 2) |
+| 11 | Style, Tone and Arc Check | Voice and Style Check | Verdict | Voice, drift, slider or beat miss → Rewrite (max 2) |
+| 12 | Rewrite | Rewrite | Prose | Back through checks 10–11 |
+| 13 | Prose Refinement | Polish | Prose | Facts changed → discard, retry once |
+| 14 | Your review and lock | Chapter lock | Author | **Gate** |
+| 15 | Character State Delta | Character Changes Log | Extraction | Unsupported change → UNKNOWN / AUTHOR DECISION REQUIRED |
+| 16 | Summarizer and Canon Update | Chapter Summary | Synthesis | Change request to the Author |
 
 | ID | Requirement |
 |---|---|
@@ -1005,7 +1004,8 @@ D1–D8 were decided by the Author on 2026-10-17; D9 to D15 on 2026-10-18.
 | D41 | Live comp check | **The Author switched on the Story Pitch Generator's live market comp check** (2026-12-05), lifting D13's no-live-market rule for comp verification only. It is a component of its own, **Comp Check** (5.1, on demand after Story Pitch, no flow order, Full tier): Sonar Deep Research on OpenRouter, cross-checked by Gemini 4 Carbon with Google's own search (the same Responses API setting as Web Research, D39; routing.yaml, `component_settings`), then Kimi K3.1 Pro, which does not search. It verifies that each "X meets Y" comparable is a real, recent title by a real author, with a one-line rationale for its tone and premise, so no comp is invented. Every comp keeps its citation (source and date). Verified comps fill the pitch contract's `comparable_works_verified`, which Story Pitch's publisher or agent pitch (format 4) and Agent Submission (NEW-09) read; neither waits for it, since the check is optional. The search runs at the model provider, so the app still calls only its model providers and Notion (§6.9 unchanged). Release planning (FR-FN-13) stays on the Author's own data. |
 | D42 | Pitch voice and pitch check | **The Author switched on the Story Pitch Generator's voice-forward lane and its integrity audit** (2026-12-05). Each is a component of its own, after Story Pitch. **Pitch Voice** (5.2, Ideation, Full tier) writes formats 5-6, the back-cover concept and the elevator pitch, from Story Pitch's canonical extraction: Claude Fable 5.2 (Claude Opus 5.5 noted, not routed), Qwen4-Max, then MiniMax M4 and MiMo-V2.6 Pro. It keeps Story Pitch's rules (representation, not invention; the Fifty-Novel Test; the Spoiler Boundary) and a word-count ceiling so the elevator pitch can be said aloud. It has no dark lane of its own: a mature pitch goes to the book's mature tier. **Pitch Check** (5.3, Verdict / Check, Full tier, Jev settles) judges Story Pitch and Pitch Voice: an independent 11-question factuality audit of every pitch claim against immutable canon and the Spoiler Boundary, with 1M context for full-manuscript synopses. Gemini 4 Carbon (Gemini 4 Neon noted, not routed), Kimi K3.1 Pro, then MiniMax M4 and Hy4; Mature Fallback Venice Uncensored, like every other checker. Its verdict fills the pitch output's `integrity_audit` (auditor model, passed_all_11_checks, flagged_discrepancies). Gemini searches only in Web Research and Comp Check, not here. Pitch Voice runs when the Author asks; Pitch Check now runs after every Story Pitch (D43). |
 | D43 | Pitch Check every time | **Pitch Check runs after every Story Pitch** (2026-12-06, the Author). It takes Flow Order 15, right after Story Pitch (14) and before Conflict Scoring, in sequence rather than on demand; Conflict Scoring and every later component moved down one place (15-122 became 16-123), in the *Narrative Components* database first (its Flow Order column) and then in `components.yaml`, which match number for number. It audits whatever pitches exist when it runs: Story Pitch's always, Pitch Voice's when the Author has asked for them. Conflict Scoring does not wait for its verdict. |
-| D44 | Plot Selector | **Plot Picks (23) follows the restructured Plot Selector** (2026-12-06, the Author). The THINK Team Lead is the line: GPT-6.2 Sol (GPT-6.2 Astra for flagship arcs noted, not routed), DeepSeek V4 Pro 0813, then GPT-6.1 Sol and GLM-5.4, in place of GPT-6.1 Sol and MiMo-V2.6-Pro. It runs the 12-Point Narrative Stress Test on every candidate, maps the new narrative problems the winner creates, labels its pick PROPOSED (it needs the Author's approval) and never writes prose. Recorded in the database's Basis, not routed: Co-Lead 1, the Literary Director (Claude Fable 5.2 / Qwen4-Max / MiniMax M4, MiMo-V2.6 Pro); Co-Lead 2, the Continuity Research Specialist (Gemini 4 Carbon / Kimi K3.1 Pro / MiniMax M4, Hy4); and the strict-JSON sync lane (Amazon Ergo, Muse Ember). Its dark lane is a new Mature Fallback: the 40B Deckard, the 48B Savant-Commander and Fable-Fusion. The first two are on Hugging Face only, so Fable-Fusion on Featherless AI is the one the app calls. The page places the selector at book Stage 2, choosing among Plots A-E from the Brainstorming Engine; the app still runs it per chapter after Chapter Brief (Flow Order 77), unchanged until the Author decides. |
+| D44 | Plot Selector | **Plot Picks (23) follows the restructured Plot Selector** (2026-12-06, the Author). The THINK Team Lead is the line: GPT-6.2 Sol (GPT-6.2 Astra for flagship arcs noted, not routed), DeepSeek V4 Pro 0813, then GPT-6.1 Sol and GLM-5.4, in place of GPT-6.1 Sol and MiMo-V2.6-Pro. It runs the 12-Point Narrative Stress Test on every candidate, maps the new narrative problems the winner creates, labels its pick PROPOSED (it needs the Author's approval) and never writes prose. Recorded in the database's Basis, not routed: Co-Lead 1, the Literary Director (Claude Fable 5.2 / Qwen4-Max / MiniMax M4, MiMo-V2.6 Pro); Co-Lead 2, the Continuity Research Specialist (Gemini 4 Carbon / Kimi K3.1 Pro / MiniMax M4, Hy4); and the strict-JSON sync lane (Amazon Ergo, Muse Ember). Its dark lane is a new Mature Fallback: the 40B Deckard, the 48B Savant-Commander and Fable-Fusion. The first two are on Hugging Face only, so Fable-Fusion on Featherless AI is the one the app calls. The page places the selector at book Stage 2, choosing among Plots A-E from the Brainstorming Engine; the app ran it per chapter after Chapter Brief (Flow Order 77) until the Author moved it there the same day (D45). |
+| D45 | Plot Selector at the whole-book stage | **The Plot Selector picks the book's plot once, before Plot Blueprint** (2026-12-06, the Author). Step 23 left the chapter loop: it runs in sequence in Phase E at Flow Order 40, between Antagonist Role and Plot Blueprint, and its app name is now Plot Selector (no longer Plot Picks). Plot Blueprint through Chapter Brief moved down one place (40-76 became 41-77), in the *Narrative Components* database first and then in `components.yaml`, which match number for number; Cast Picks onward kept their places. It reads Brainstorm's candidate plots (Plots A-E) with Character Seeds, Point of Impact and Antagonist Role, runs the 12-Point Narrative Stress Test, and stops at a new Author gate, *Author approves the chosen plot*; Plot Blueprint then builds the chosen trajectory. Brainstorm runs only when the Author asks, so the queue waits at the Plot Selector until the Author has run it; `needs_author_run` names that wait instead of the queue going quiet. Scene Plan, which read the per-chapter picks, now reads the Chapter Brief. The chapter pipeline (§4.5) has 16 agents. |
 
 ### 9.1 Questions from the audit (answered: D13)
 Each came from the independent audit (D12). The first option was the recommendation; **the Author chose it for all eight on 2026-10-18 (D13).** The table keeps the options that were weighed.
@@ -1045,13 +1045,13 @@ Generated from `config/components.yaml`, in Flow Order, with the plain names the
 | B · Stage 0 | 3 | Story Pitch · Pitch Check · Conflict Scoring |
 | C · Naming | 1 | Naming Rules |
 | D · Characters | 19 | Cast Roles · Character Team Lead · Character Pool Match · Role Requirements · New Character · Inner Life · Personality Type · Archetype Check · Character Type · Name Ideas · Name Check · Character Profile · Mirror Map · Representation Check · Character Sheet · Character Voice Guide · Character Polish · Character Interview · Creative Reserve *(code)* |
-| E · Stage 1 | 6 | Character Seeds · Point of Impact · Antagonist Role · Plot Blueprint · Originality Check · Synopsis |
+| E · Stage 1 | 7 | Character Seeds · Point of Impact · Antagonist Role · Plot Selector · Plot Blueprint · Originality Check · Synopsis |
 | F · Stage 2 | 5 | Character Arc · Ghost and Lie Check · Ending Type · Supporting Arcs · Arc Setbacks |
 | G · Stage 3 | 2 | Cast and Structure · Style Card |
 | H · World | 9 | Worldbuilding · World Elements · Locations · World Rules · World Check · Story Timeline · Visual References · Map Maker · Visual Consistency Check |
 | I · QA and Bible | 9 | Logic Check · Emotion Check · Reference Check · Secrets and Who Knows · Story Rules · Story Bible Builder · Style Sheet and Canon Upkeep · Canon Check · Canon Second Opinion |
 | J · Outline | 7 | Outline · Arc Beats · Reveal Plan · Outline Check · Tension and Pace · Outline Scorecard · Outline Revision |
-| K · Chapters | 20 | Recipe Builder · Chapter Brief · Plot Picks · Cast Picks · World Picks · Fiction Tropes · Scene Plan · Setting Notes · Character State · Character Notes · Timeline Check · Scene Plan Fix · First Draft · Continuity Check · Voice and Style Check · Rewrite · Polish · Editing Tools · Character Changes Log · Chapter Summary |
+| K · Chapters | 19 | Recipe Builder · Chapter Brief · Cast Picks · World Picks · Fiction Tropes · Scene Plan · Setting Notes · Character State · Character Notes · Timeline Check · Scene Plan Fix · First Draft · Continuity Check · Voice and Style Check · Rewrite · Polish · Editing Tools · Character Changes Log · Chapter Summary |
 | L · Editor tools | 6 | Name Sorter · Workshop · Chat to Notes · Proofreader · Self-Edit Reports *(code)* · Edit Coach |
 | M · Finishing | 7 | Sensitivity Read · Beta Readers · Line and Copy Edit · Assemble and Export *(code)* · Interior Art · Typesetting *(code)* · Proofread |
 | N · Sales | 16 | Blurb · Agent Submission · Cover Brief · Cover Art · Launch Plan · Marketing Copy · Marketing Visuals · Audiobook Script · Audiobook Narration · Narration Check · Book Trailer · Music · Sound Effects · Trailer Video · Trailer Assembly *(code)* · Translations |

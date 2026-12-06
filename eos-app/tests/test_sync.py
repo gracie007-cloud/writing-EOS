@@ -92,10 +92,10 @@ def test_a_file_that_is_not_the_export_is_refused(tmp_path):
 
 
 def test_a_reordered_database_that_breaks_an_input_is_caught(current, inputs, rows):
-    brief, picks = row(rows, "22.5"), row(rows, "23")                               # Chapter Brief feeds Plot Picks
+    brief, picks = row(rows, "22.5"), row(rows, "24")                               # Chapter Brief feeds Cast Picks
     brief["Flow Order"], picks["Flow Order"] = picks["Flow Order"], brief["Flow Order"]
     from eos_app.workflow import check_order, validate
     problems = check_order(validate(sync.build(rows, inputs)))
-    assert problems == ["Plot Picks runs before Chapter Brief, which it needs."]
+    assert problems == ["Cast Picks runs before Chapter Brief, which it needs."]
     assert check_order(load_components()) == []
     assert copy.deepcopy(current) == current
