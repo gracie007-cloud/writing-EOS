@@ -80,8 +80,9 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
     twins = [replace(m, key=f"openrouter-{m.model_id}", provider="OpenRouter")
              for m in R.models if m.name in ("Claude Fable 5.1", "Kimi K3")]
     reg = Registry(R.version, R.models + twins, {m.key: m for m in R.models + twins}, [])
-    # (40 once Pen Name and Style moved to Claude Fable 5.2 / Qwen4-Max, D51; 39 once Story Dossier moved to Gemini 4 Carbon / Kimi K3.1 Pro, D53)
-    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 103 - 39
+    # (40 once Pen Name and Style moved to Claude Fable 5.2 / Qwen4-Max, D51; 39 once Story Dossier moved to Gemini 4 Carbon / Kimi K3.1 Pro, D53;
+    # 38 once Style Card moved to Claude Fable 5.2 / Qwen4-Max, D56)
+    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 103 - 38
 
 
 def test_open_items_are_named(rep, W):

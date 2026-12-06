@@ -970,8 +970,11 @@ components:
   category: Building Blocks
   gate_after: Author approves cast map, structure, style card
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2 (or Claude Opus 5.5 / Claude Sonnet 5.5)
+    comparable: Qwen4-Max
+    fallback: MiMo-V2.6 Pro, MiniMax M4, GLM-5.4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.5-9B-The-Deckard-Pro-Writer-Uncensored-Heretic,
+    TheDrummer/UnslopNemo-12B-v4.1, DavidAU/Mistral-Small-3.2-46B-The-Brilliant-Raconteur-II-Instruct-2506
 - step: '10'
   name: Worldbuilding
   database_name: Worldbuilding

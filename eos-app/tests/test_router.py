@@ -127,9 +127,9 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card (D56)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
-        "1", "1.1", "2", "4.1", "5", "9", "11", "19", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2"}
+        "1", "1.1", "2", "4.1", "5", "9", "11", "15", "19", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -278,6 +278,17 @@ def test_story_bible_follows_the_story_bible_generator(W, R, RT):
     assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
     # the page's Author Final Canon Lock is the existing gate after the Canon Challenger
     assert sb.gate_after is None and W.by_step["19.4"].gate_after == "Story Bible lock (Author)"
+
+
+def test_style_card_follows_the_literary_style_selector(W, R, RT):
+    sc = W.by_step["15"]
+    assert [m.name for m in writer_models(sc, R, RT)][:5] == ["Claude Fable 5.2", "Qwen4-Max", "MiMo-V2.6 Pro",
+                                                              "MiniMax M4", "GLM-5.4"]
+    lane = R.resolve_all(sc.mature_fallback)
+    assert [m.name for m in lane][:2] == ["DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking",
+                                          "Qwen4 35B A3B"]
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.5-9B-The-Deckard-Pro-Writer-Uncensored-Heretic"]
+    assert sc.gate_after == "Author approves cast map, structure, style card"
 
 
 def test_target_audience_has_a_live_comp_check_and_a_post_draft_recheck(W, R, RT):
