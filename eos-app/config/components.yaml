@@ -243,8 +243,11 @@ components:
   - '4.1'
   category: Building Blocks
   candidates:
-    primary: GLM 5.3 Flash
-    comparable: null
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship titles)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    Mistral Large 4
 - step: '4'
   name: Genre Writing Guide
   database_name: Writing Guide Population (genre templates)

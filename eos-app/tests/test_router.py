@@ -72,8 +72,9 @@ def test_every_model_component_has_a_line_of_experts(W, R):
 
 def test_experts_run_primary_then_comparable(W, R):
     assert [(s, m.name) for s, m in experts(W.by_step["NEW-14"], R)] == [("primary", "Claude Fable 5.1"), ("comparable", "Kimi K3")]
-    assert [(s, m.name) for s, m in experts(W.by_step["NEW-13"], R)] == [("primary", "GLM 5.3 Flash"),
-                                                                          ("fallback", "MiMo V2.6 Flash")]   # catalog pairing
+    # a lone open-weight primary still gets its catalog pairing as the second expert
+    lone = replace(W.by_step["NEW-13"], candidates={"primary": "GLM 5.3 Flash", "comparable": None})
+    assert [(s, m.name) for s, m in experts(lone, R)] == [("primary", "GLM 5.3 Flash"), ("fallback", "MiMo V2.6 Flash")]
 
 
 def test_each_provider_has_its_route(R, RT):
@@ -125,9 +126,9 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert {c.step for c in evaluators if c.mature_fallback is None} == {"NEW-20", "NEW-25"}   # left open
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
-    # carry a Mature Fallback too, and the Plot Selector (2026-12-06, D44)
+    # carry a Mature Fallback too, and the Plot Selector and Target Audience (2026-12-06, D44, D46)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {"1", "1.1", "5", "22.5", "23", "27",
-                                                                                           "28", "38.5", "29", "31"}
+                                                                                           "28", "38.5", "29", "31", "NEW-13"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -201,6 +202,16 @@ def test_plot_selector_follows_the_plot_selector_page(W, R, RT):
     dark = writer_models(pp, R, RT, mature=True)
     assert dark[0].name == "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"
     assert all(mature_ok(m, RT) for m in dark)
+
+
+def test_target_audience_follows_the_target_audience_selector(W, R, RT):
+    # Restructured Target Audience Selector (the Author, 2026-12-06, D46): the THINK Team Lead replaces GLM 5.3 Flash
+    ta = W.by_step["NEW-13"]
+    assert [m.name for m in writer_models(ta, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol", "GLM-5.4"]
+    # its dark/explicit audit lane: the 40B Deckard is Hugging Face only and Mistral Large 4 is not uncensored, so
+    # Fable-Fusion on Featherless AI is the one the app calls
+    lane = R.resolve_all(ta.mature_fallback)
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
 
 
 def test_comp_check_verifies_the_pitch_comps_live(W, R, RT):

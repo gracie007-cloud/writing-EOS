@@ -69,7 +69,9 @@ def test_a_change_in_the_database_is_listed_in_plain_words(current, inputs, rows
 def test_an_open_weight_primary_is_read_from_the_databases_note(current, inputs, rows):
     aud = row(rows, "NEW-13")
     aud["Frontier Model"], aud["Comparable Open-Weight"] = "None — open-weight primary (Author, 2026-10-22)", "GLM 5.3 Flash"
-    assert sync.build(rows, inputs, version=current["version"]) == current          # the same component either way
+    aud["Fallback Model"] = ""
+    built = next(c for c in sync.build(rows, inputs, version=current["version"])["components"] if c["step"] == "NEW-13")
+    assert built["candidates"] == {"primary": "GLM 5.3 Flash", "comparable": None}      # the open model leads alone
 
 
 def test_a_new_database_row_needs_its_inputs_decided_first(inputs, rows):

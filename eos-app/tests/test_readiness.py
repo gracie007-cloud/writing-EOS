@@ -43,8 +43,8 @@ def test_media_components_run_now_their_models_have_ids(rep):
     assert names(rep, "blocked") == []
 
 
-def test_target_audience_has_its_cross_check_from_the_catalog_pairing(rep):
-    # GLM 5.3 Flash's Fallback in the catalogs (MiMo V2.6 Flash) is its second expert: decision 5 closed
+def test_nothing_is_degraded(rep):
+    # every Full-tier component has its second expert (Target Audience's came from a catalog pairing until D46)
     assert names(rep, "degraded") == []
 
 

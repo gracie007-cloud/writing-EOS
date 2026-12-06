@@ -126,7 +126,7 @@ def test_audience_pitch_and_tropes_are_separate_components_on_their_own_models(W
     assert "NEW-13" in pitch.needs and aud.flow_order < pitch.flow_order
 
     assert {"5", "NEW-13", "19"} <= set(tropes.needs)       # after the Story Bible lock: characters and world complete
-    assert aud.candidates == {"primary": "GLM 5.3 Flash", "comparable": None}       # the Author chose the open model
+    assert aud.candidates["primary"].startswith("GPT-6.2 Sol")      # the restructured Target Audience Selector (D46)
     assert tropes.candidates["primary"] == "Claude Fable 5.1" and pitch.candidates["primary"].startswith("GPT-6.2 Sol")
 
 

@@ -90,8 +90,8 @@ def test_the_models_come_from_the_router_on_concentrate_with_verified_endpoints(
     _, s = run
     calls = {step: c for step, _, c in s["steps"]}
     assert calls["1"] == [("writer", "Claude Fable 5.2", "concentrate"), ("cross-check", "Qwen4-Max", "concentrate")]
-    # Target Audience: GLM 5.3 Flash's catalog Fallback, MiMo V2.6 Flash, gives the Full tier its cross-check
-    assert calls["NEW-13"] == [("writer", "GLM 5.3 Flash", "concentrate"), ("cross-check", "MiMo V2.6 Flash", "concentrate")]
+    # Target Audience (D46): the THINK Team Lead writes, its Comparable cross-checks
+    assert calls["NEW-13"] == [("writer", "GPT-6.2 Sol", "concentrate"), ("cross-check", "DeepSeek V4 Pro 0813", "concentrate")]
     ep = load_endpoints()
     assert ep["concentrate"].url == "https://api.concentrate.ai/v1/chat/completions"
     assert ep["featherless"].url == "https://api.featherless.ai/v1/chat/completions"
