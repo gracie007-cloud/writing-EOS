@@ -225,8 +225,11 @@ components:
   - '2'
   category: Building Blocks
   candidates:
-    primary: GPT-6.1 Sol
-    comparable: MiMo-V2.6-Pro (least-gap — not parity)
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship titles)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    Mistral Large 4
 - step: '3'
   name: Pen Name and Style
   database_name: Pen Name, Genre and Literary Style (Triad)

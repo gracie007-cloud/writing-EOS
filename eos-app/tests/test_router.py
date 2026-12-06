@@ -127,8 +127,9 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
+    # and the Genre Pack Builder (D48)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
-        "1", "1.1", "5", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2"}
+        "1", "1.1", "4.1", "5", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -212,6 +213,17 @@ def test_target_audience_follows_the_target_audience_selector(W, R, RT):
     # Fable-Fusion on Featherless AI is the one the app calls
     lane = R.resolve_all(ta.mature_fallback)
     assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+
+
+def test_genre_pack_builder_follows_the_literary_genre_selector(W, R, RT):
+    # Restructured Literary Genre Selector (the Author, 2026-12-06, D48): the THINK Primary Lead replaces GPT-6.1 Sol
+    gp = W.by_step["4.1"]
+    assert [m.name for m in writer_models(gp, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol", "GLM-5.4"]
+    # its dark/uncensored genre audit lane: only Fable-Fusion on Featherless AI is callable and uncensored
+    lane = R.resolve_all(gp.mature_fallback)
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    # no new gate: the Triad reads the genre and the author approves it at the pen-name gate
+    assert gp.gate_after is None and "4.1" in W.by_step["3"].needs and W.by_step["3"].gate_after
 
 
 def test_target_audience_has_a_live_comp_check_and_a_post_draft_recheck(W, R, RT):
