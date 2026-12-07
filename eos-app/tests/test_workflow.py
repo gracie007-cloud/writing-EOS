@@ -28,15 +28,15 @@ def raw():
 
 # ---------- the registry ----------
 
-def test_all_138_components_load(W):
-    assert len(W.components) == 138
-    assert len({c.step for c in W.components}) == 138
-    assert len({c.name for c in W.components}) == 138
+def test_all_140_components_load(W):
+    assert len(W.components) == 140
+    assert len({c.step for c in W.components}) == 140
+    assert len({c.name for c in W.components}) == 140
 
 
-def test_flow_order_is_1_to_131_and_word_count_has_none(W):
+def test_flow_order_is_1_to_133_and_word_count_has_none(W):
     orders = sorted(c.flow_order for c in W.components if c.flow_order is not None)
-    assert orders == list(range(1, 132))
+    assert orders == list(range(1, 134))
     assert W.by_step["PROP-02"].flow_order is None
 
 
@@ -263,7 +263,7 @@ def test_the_whole_book_stops_at_every_gate(W):
     approved.add(lock.step)                                 # every chapter is locked
     run_book()
     assert all(c.step in done for c in W.ordered() if c.runs == "sequence")
-    assert len(stops) == len(book_gates) + len(chapters) == 23
+    assert len(stops) == len(book_gates) + len(chapters) == 24
     assert not any(s.startswith("Author runs") for s in stops)       # no step waits on an on-demand tool
     assert stops[:4] == ["Author confirms manuscript type", "Author approves the genre", "Author picks the pen name",
                          "Author approves the adapted premise"]

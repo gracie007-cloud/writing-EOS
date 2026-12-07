@@ -124,7 +124,7 @@ def test_no_checker_shares_its_primary_with_what_it_judges(W, R):
 
 def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     evaluators = [c for c in W.components if c.is_evaluation]
-    assert len(evaluators) == 26
+    assert len(evaluators) == 27                # Act Structure Review (D70)
     assert {c.step for c in evaluators if c.mature_fallback is None} == {"NEW-20", "NEW-25"}   # left open
     # the Canon Check, its Second Opinion and the Subtext Check carry the Canon and Continuity Verification page's dark
     # lane (D64, D65)
@@ -135,10 +135,10 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
             "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Mistral Large 4")}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
         "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "15", "19", "20", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
-            "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34"}
+            "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -352,8 +352,8 @@ def test_outline_follows_the_outline_generator(W, R, RT):
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP",
         "DavidAU/Qwen3.5-21B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking"]
     # D63: the page's upstream inputs: Story Setup (Narrative Builder and Manuscript Type), the Genre Pack, Plot Blueprint,
-    # the Plot Selector (act structure), the Function Map, the Story Bible and its lock
-    assert outline.needs == ["2", "4.1", "8", "23", "NEW-31", "19", "19.4", "NEW-34"] and outline.runs == "sequence"
+    # the approved act structure (Act Structure since D70), the Function Map, the Story Bible and its lock
+    assert outline.needs == ["2", "4.1", "8", "NEW-38", "NEW-31", "19", "19.4", "NEW-34"] and outline.runs == "sequence"
     assert W.by_step["23"].flow_order < outline.flow_order < W.by_step["22.5"].flow_order
 
 
@@ -712,7 +712,7 @@ def test_narrative_blueprint_is_built_after_the_bible_lock_and_checked_before_th
     # the Narrative Builder page applied (2026-12-07, D68): Construct, Attack and Validate, Experience-Test, Approve
     bp, canon, feel, outline = (W.by_step[s] for s in ("NEW-34", "NEW-35", "NEW-36", "20"))
     lock = W.by_step["NEW-33"]
-    assert lock.flow_order + 1 == bp.flow_order == canon.flow_order - 1 == feel.flow_order - 2 == outline.flow_order - 3
+    assert lock.flow_order + 1 == bp.flow_order == canon.flow_order - 1 == feel.flow_order - 2 == outline.flow_order - 5
     assert {"8", "NEW-31", "19", "NEW-33", "NEW-04"} <= set(bp.needs) and "NEW-34" in outline.needs
     assert [m.name for m in writer_models(bp, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
                                                           "GLM-5.4"]
@@ -734,17 +734,30 @@ def test_the_story_advisor_never_certifies_itself(W, R, RT):
     assert "dates, ages, elapsed time, travel math and entity IDs" in chk.code
 
 
-def test_plot_selector_follows_the_act_structure_recommender(W, R, RT):
-    # the restructured Act Structure Recommender page (2026-12-07, D69) is the Plot Selector: the book's act structure,
-    # which the Outline reads; the THINK line stands and the dark lane takes the Author's order
+def test_plot_selector_keeps_the_plot_structure_and_its_dark_lane(W, R, RT):
+    # the restructured Act Structure Recommender page (2026-12-07, D69): the Plot Selector keeps the THINK line and
+    # the dark lane takes the Author's order; since D70 the act architecture is a component of its own
     pp = W.by_step["23"]
-    assert "23" in W.by_step["20"].needs
     assert [m.name for m in writer_models(pp, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
                                                           "GLM-5.4"]
     assert pp.mature_fallback.split(", ") == [
         "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking", "Qwen4 35B A3B",
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
-    # the placement after the Blueprint is recorded, not applied: it still runs before the Narrative Blueprint
-    assert pp.flow_order < W.by_step["NEW-34"].flow_order < W.by_step["20"].flow_order
-    # no checker of it runs on its writer's primary (P8)
     assert same_model_report(W, R) == []
+
+
+def test_act_structure_runs_after_the_blueprint_approval_and_the_author_approves_it_before_the_outline(W, R, RT):
+    # D70, the D69 placement applied: the page's recommender after the Blueprint is approved, its Co-Lead 1 review,
+    # then the Author's Accept / Modify / Combine / Reject gate; the Outline reads the approved spec
+    feel, act, rev, outline = (W.by_step[s] for s in ("NEW-36", "NEW-38", "NEW-39", "20"))
+    assert feel.flow_order + 1 == act.flow_order == rev.flow_order - 1 == outline.flow_order - 2
+    assert act.needs == ["NEW-34", "23", "2", "4.1", "13", "NEW-30", "19"] and act.gate_after is None
+    assert rev.needs == rev.judges == ["NEW-38"] and rev.gate_after == "Act structure approval (Author)"
+    assert "NEW-38" in outline.needs and "23" not in outline.needs
+    assert (act.phase, rev.phase, act.runs, rev.runs) == ("J", "J", "sequence", "sequence")
+    assert [m.name for m in writer_models(act, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                           "GLM-5.4"]
+    assert act.mature_fallback == W.by_step["23"].mature_fallback
+    # the review is the page's Co-Lead 1 on its own line, never the recommender's (P8)
+    assert choose_checker(rev, experts(act, R)[0][1], R, RT).name == "Claude Fable 5.2"
+    assert rev.mature_fallback == "Venice Uncensored"
