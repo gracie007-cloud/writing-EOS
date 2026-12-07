@@ -135,9 +135,9 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
             "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Mistral Large 4")}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
-        "1", "1.1", "2", "4.1", "5", "9", "10", "11", "15", "19", "20", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
+        "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "15", "19", "20", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
             "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
@@ -674,3 +674,21 @@ def test_subtext_check_and_the_chapter_checks_follow_canon_and_continuity_verifi
     label = "dates, ages, elapsed time, travel math and entity IDs"
     for step in ("19.3", "30", "33"):
         assert label in W.by_step[step].code and "19" in W.by_step[step].needs
+
+
+def test_story_advisor_follows_the_narrative_director(W, R, RT):
+    # the restructured Narrative Director / Structural Orchestrator page (2026-12-07, D66): the Executive THINK lead
+    adv = W.by_step["0.5"]
+    assert (adv.name, adv.database_name, adv.runs) == ("Story Advisor", "Narrative Director (advisory)", "cross_cutting")
+    assert [m.name for m in writer_models(adv, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                           "GLM-5.4"]
+    assert adv.mature_fallback.split(", ") == [
+        "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking", "Qwen4 35B A3B",
+        "DavidAU/Qwen3-48B-A4B-Savant-Commander-Distill-12X-Closed-Open-Heretic-Uncensored"]
+    # none of the lane can take mature text (two Hugging Face bases and a clean local model), so the mature tier's
+    # own writers do
+    assert [m.name for m in writer_models(adv, R, RT, mature=True)] == [
+        "DavidAU/Qwen3.5-21B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking",
+        "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    # it advises and never settles: the Author's calls stay the Author's (safeguard 1)
+    assert adv.jev == "advises" and adv.gate_after is None and not adv.needs

@@ -128,8 +128,10 @@ components:
   needs: []
   category: Building Blocks
   candidates:
-    primary: Muse Wonder
-    comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for complex multi-book series)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3-48B-A4B-Savant-Commander-Distill-12X-Closed-Open-Heretic-Uncensored
 - step: '38.5'
   name: Brainstorm
   database_name: Brainstorm
