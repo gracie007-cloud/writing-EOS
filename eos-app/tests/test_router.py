@@ -127,10 +127,10 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline (D60)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
         "1", "1.1", "2", "4.1", "5", "9", "10", "11", "15", "19", "20", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
-            "25", "NEW-14", "NEW-30"}
+            "25", "NEW-14", "NEW-30", "NEW-31"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -342,7 +342,21 @@ def test_outline_follows_the_outline_generator(W, R, RT):
     assert [m.name for m in writer_models(outline, R, RT, mature=True)] == [
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP",
         "DavidAU/Qwen3.5-21B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking"]
-    assert outline.needs == ["19.4"] and outline.runs == "sequence"
+    assert outline.needs == ["19.4", "NEW-31"] and outline.runs == "sequence"
+
+
+def test_function_map_is_new_and_follows_the_narrative_function_formulator(W, R, RT):
+    # the restructured Narrative Function Formulator (2026-12-07, D61): no component did this work, so it is built.
+    # It runs at design time, once plot, arcs, cast, structure, world and themes exist and before the Story Bible
+    fm = W.by_step["NEW-31"]
+    assert (fm.name, fm.database_name, fm.phase, fm.runs) == ("Function Map", "Narrative Function Formulator", "I",
+                                                             "sequence")
+    assert fm.needs == ["8", "13.4", "14", "23", "10.5", "NEW-30"] and fm.gate_after is None
+    assert W.by_step["19.2"].flow_order < fm.flow_order < W.by_step["19"].flow_order
+    assert "NEW-31" in W.by_step["19"].needs and "NEW-31" in W.by_step["20"].needs
+    assert [m.name for m in writer_models(fm, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol", "GLM-5.4"]
+    assert [m.name for m in writer_models(fm, R, RT, mature=True)][0] == (
+        "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP")
 
 
 def test_target_audience_has_a_live_comp_check_and_a_post_draft_recheck(W, R, RT):

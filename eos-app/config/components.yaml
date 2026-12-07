@@ -4,7 +4,7 @@
 # comparable (Comparable Open-Weight) and fallback (Fallback Model). needs, code, judges, modality and
 # gate_when_run come from component_inputs.yaml. Built by `python -m eos_app.sync build <export.csv>`;
 # do not edit by hand.
-version: '2026-12-06'
+version: '2026-12-07'
 source: Notion database Narrative Components (5c6ac348379e4a3dadf8670b8869e6fa); the app follows its order (D18)
 phases:
   A: Intake
@@ -1277,10 +1277,32 @@ components:
   candidates:
     primary: GPT-6.1 Sol
     comparable: MiMo-V2.6-Pro (least-gap — not parity)
+- step: NEW-31
+  name: Function Map
+  database_name: Narrative Function Formulator
+  flow_order: 66
+  phase: I
+  runs: sequence
+  task_type: synthesis
+  swarm: full
+  jev: advises
+  needs:
+  - '8'
+  - '13.4'
+  - '14'
+  - '23'
+  - '10.5'
+  - NEW-30
+  category: Building Blocks
+  candidates:
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship manuscripts)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: '19'
   name: Story Bible Builder
   database_name: Bible Assembler
-  flow_order: 66
+  flow_order: 67
   phase: I
   runs: sequence
   task_type: synthesis
@@ -1294,6 +1316,7 @@ components:
   - '19.1'
   - '19.2'
   - NEW-30
+  - NEW-31
   category: Building Blocks
   candidates:
     primary: Gemini 4 Neon (or Gemini 4 Carbon for strict scope)
@@ -1304,7 +1327,7 @@ components:
 - step: NEW-01
   name: Style Sheet and Canon Upkeep
   database_name: Story-Bible / Canon Maintenance & Style-Sheet Creation
-  flow_order: 67
+  flow_order: 68
   phase: I
   runs: sequence
   task_type: synthesis
@@ -1319,7 +1342,7 @@ components:
 - step: '19.3'
   name: Canon Check
   database_name: Canon Verifier
-  flow_order: 68
+  flow_order: 69
   phase: I
   runs: sequence
   task_type: verdict
@@ -1339,7 +1362,7 @@ components:
 - step: '19.4'
   name: Canon Second Opinion
   database_name: Canon Challenger
-  flow_order: 69
+  flow_order: 70
   phase: I
   runs: sequence
   task_type: verdict
@@ -1359,7 +1382,7 @@ components:
 - step: '20'
   name: Outline
   database_name: Outline Generator (Narrative Outliner)
-  flow_order: 70
+  flow_order: 71
   phase: J
   runs: sequence
   task_type: synthesis
@@ -1367,6 +1390,7 @@ components:
   jev: advises
   needs:
   - '19.4'
+  - NEW-31
   category: Building Blocks
   candidates:
     primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship manuscripts)
@@ -1376,7 +1400,7 @@ components:
 - step: '20.1'
   name: Arc Beats
   database_name: Arc Beat Planner
-  flow_order: 71
+  flow_order: 72
   phase: J
   runs: sequence
   task_type: synthesis
@@ -1391,7 +1415,7 @@ components:
 - step: '20.2'
   name: Reveal Plan
   database_name: Reveal Scheduler
-  flow_order: 72
+  flow_order: 73
   phase: J
   runs: sequence
   task_type: synthesis
@@ -1408,7 +1432,7 @@ components:
 - step: '21'
   name: Outline Check
   database_name: Outline Emotional & Logic Audit
-  flow_order: 73
+  flow_order: 74
   phase: J
   runs: sequence
   task_type: verdict
@@ -1429,7 +1453,7 @@ components:
 - step: '22'
   name: Tension and Pace
   database_name: Plot Sliders / Slider Setter (tension, dread, pacing)
-  flow_order: 74
+  flow_order: 75
   phase: J
   runs: sequence
   task_type: extraction
@@ -1444,7 +1468,7 @@ components:
 - step: '21.1'
   name: Outline Scorecard
   database_name: Outline Audit Scorecard
-  flow_order: 75
+  flow_order: 76
   phase: J
   runs: sequence
   task_type: verdict
@@ -1466,7 +1490,7 @@ components:
 - step: '21.2'
   name: Outline Revision
   database_name: Outline Rewrite
-  flow_order: 76
+  flow_order: 77
   phase: J
   runs: sequence
   task_type: synthesis
@@ -1482,7 +1506,7 @@ components:
 - step: '22.6'
   name: Recipe Builder
   database_name: Recipe Builder
-  flow_order: 77
+  flow_order: 78
   phase: K
   runs: on_demand
   task_type: synthesis
@@ -1499,7 +1523,7 @@ components:
 - step: '22.5'
   name: Chapter Brief
   database_name: Brief Writer (Chapter)
-  flow_order: 78
+  flow_order: 79
   phase: K
   runs: per_chapter
   task_type: synthesis
@@ -1517,7 +1541,7 @@ components:
 - step: '24'
   name: Cast Picks
   database_name: Character Selector (Chapter)
-  flow_order: 79
+  flow_order: 80
   phase: K
   runs: per_chapter
   task_type: extraction
@@ -1532,7 +1556,7 @@ components:
 - step: '25'
   name: World Picks
   database_name: Worldbuilding Selector (Chapter)
-  flow_order: 80
+  flow_order: 81
   phase: K
   runs: per_chapter
   task_type: extraction
@@ -1550,7 +1574,7 @@ components:
 - step: NEW-14
   name: Fiction Tropes
   database_name: Fiction Tropes Generator
-  flow_order: 81
+  flow_order: 82
   phase: K
   runs: sequence
   task_type: ideation
@@ -1570,7 +1594,7 @@ components:
 - step: '27'
   name: Scene Plan
   database_name: Plot Scene Brief
-  flow_order: 82
+  flow_order: 83
   phase: K
   runs: per_chapter
   task_type: synthesis
@@ -1588,7 +1612,7 @@ components:
 - step: '29'
   name: Setting Notes
   database_name: Worldbuilding Scene Brief
-  flow_order: 83
+  flow_order: 84
   phase: K
   runs: per_chapter
   task_type: synthesis
@@ -1606,7 +1630,7 @@ components:
 - step: '27.5'
   name: Character State
   database_name: Character State Examiner (X1)
-  flow_order: 84
+  flow_order: 85
   phase: K
   runs: per_chapter
   task_type: synthesis
@@ -1622,7 +1646,7 @@ components:
 - step: '28'
   name: Character Notes
   database_name: Character Scene Brief
-  flow_order: 85
+  flow_order: 86
   phase: K
   runs: per_chapter
   task_type: synthesis
@@ -1640,7 +1664,7 @@ components:
 - step: '30'
   name: Timeline Check
   database_name: Chronology Check
-  flow_order: 86
+  flow_order: 87
   phase: K
   runs: per_chapter
   task_type: verdict
@@ -1663,7 +1687,7 @@ components:
 - step: '31'
   name: Scene Plan Fix
   database_name: Scene Brief Rewrite
-  flow_order: 87
+  flow_order: 88
   phase: K
   runs: on_failure
   task_type: synthesis
@@ -1681,7 +1705,7 @@ components:
 - step: '32'
   name: First Draft
   database_name: First Draft
-  flow_order: 88
+  flow_order: 89
   phase: K
   runs: per_chapter
   task_type: prose
@@ -1700,7 +1724,7 @@ components:
 - step: '33'
   name: Continuity Check
   database_name: Chronology Check 2
-  flow_order: 89
+  flow_order: 90
   phase: K
   runs: per_chapter
   task_type: verdict
@@ -1721,7 +1745,7 @@ components:
 - step: '34'
   name: Voice and Style Check
   database_name: Style Check
-  flow_order: 90
+  flow_order: 91
   phase: K
   runs: per_chapter
   task_type: verdict
@@ -1744,7 +1768,7 @@ components:
 - step: '35'
   name: Rewrite
   database_name: Rewrite
-  flow_order: 91
+  flow_order: 92
   phase: K
   runs: on_failure
   task_type: prose
@@ -1763,7 +1787,7 @@ components:
 - step: '37'
   name: Polish
   database_name: Prose Refinement (seven levels)
-  flow_order: 92
+  flow_order: 93
   phase: K
   runs: per_chapter
   task_type: prose
@@ -1783,7 +1807,7 @@ components:
 - step: '38'
   name: Editing Tools
   database_name: Edit Actions (improve, expand, humanize, etc.)
-  flow_order: 93
+  flow_order: 94
   phase: K
   runs: on_demand
   task_type: prose
@@ -1801,7 +1825,7 @@ components:
 - step: '36'
   name: Character Changes Log
   database_name: Continuity Ledger Update
-  flow_order: 94
+  flow_order: 95
   phase: K
   runs: per_chapter
   task_type: extraction
@@ -1816,7 +1840,7 @@ components:
 - step: '36.5'
   name: Chapter Summary
   database_name: Summarizer and Canon Update
-  flow_order: 95
+  flow_order: 96
   phase: K
   runs: per_chapter
   task_type: synthesis
@@ -1831,7 +1855,7 @@ components:
 - step: '38.1'
   name: Name Sorter
   database_name: Entity Classifier
-  flow_order: 96
+  flow_order: 97
   phase: L
   runs: on_demand
   task_type: extraction
@@ -1845,7 +1869,7 @@ components:
 - step: '38.2'
   name: Workshop
   database_name: Workshop Chat
-  flow_order: 97
+  flow_order: 98
   phase: L
   runs: on_demand
   task_type: synthesis
@@ -1859,7 +1883,7 @@ components:
 - step: '38.4'
   name: Chat to Notes
   database_name: Chat Extractor
-  flow_order: 98
+  flow_order: 99
   phase: L
   runs: on_demand
   task_type: extraction
@@ -1873,7 +1897,7 @@ components:
 - step: NEW-15
   name: Proofreader
   database_name: Proofreader (Correctness & House-Style Consistency)
-  flow_order: 99
+  flow_order: 100
   phase: L
   runs: on_demand
   task_type: verdict
@@ -1891,7 +1915,7 @@ components:
 - step: NEW-16
   name: Self-Edit Reports
   database_name: Self-Edit Reports
-  flow_order: 100
+  flow_order: 101
   phase: L
   runs: on_demand
   task_type: code
@@ -1904,7 +1928,7 @@ components:
 - step: NEW-17
   name: Edit Coach
   database_name: Edit Coach
-  flow_order: 101
+  flow_order: 102
   phase: L
   runs: on_demand
   task_type: verdict
@@ -1926,7 +1950,7 @@ components:
 - step: NEW-13.2
   name: Audience Re-check
   database_name: Target Audience Selector (post-draft re-run)
-  flow_order: 102
+  flow_order: 103
   phase: M
   runs: sequence
   task_type: extraction
@@ -1944,7 +1968,7 @@ components:
 - step: NEW-12
   name: Sensitivity Read
   database_name: Sensitivity / Authenticity Reading
-  flow_order: 103
+  flow_order: 104
   phase: M
   runs: sequence
   task_type: verdict
@@ -1966,7 +1990,7 @@ components:
 - step: NEW-06
   name: Beta Readers
   database_name: Beta / Alpha Reader Management
-  flow_order: 104
+  flow_order: 105
   phase: M
   runs: sequence
   task_type: synthesis
@@ -1981,7 +2005,7 @@ components:
 - step: NEW-05a
   name: Line and Copy Edit
   database_name: Line & Copy Correction Pass (execution)
-  flow_order: 105
+  flow_order: 106
   phase: M
   runs: sequence
   task_type: prose
@@ -1997,7 +2021,7 @@ components:
 - step: PROP-01
   name: Assemble and Export
   database_name: Chapter Assembly & Obsidian Export
-  flow_order: 106
+  flow_order: 107
   phase: M
   runs: sequence
   task_type: code
@@ -2012,7 +2036,7 @@ components:
 - step: NEW-21
   name: Interior Art
   database_name: Interior Art (Chapter Heads, Ornaments)
-  flow_order: 107
+  flow_order: 108
   phase: M
   runs: sequence
   task_type: media
@@ -2030,7 +2054,7 @@ components:
 - step: NEW-07
   name: Typesetting
   database_name: Retail Formatting / Typesetting / ISBN / Front-&-Back Matter
-  flow_order: 108
+  flow_order: 109
   phase: M
   runs: sequence
   task_type: code
@@ -2045,7 +2069,7 @@ components:
 - step: NEW-05b
   name: Proofread
   database_name: Proof Correction Pass (on typeset pages)
-  flow_order: 109
+  flow_order: 110
   phase: M
   runs: sequence
   task_type: prose
@@ -2062,7 +2086,7 @@ components:
 - step: '40'
   name: Blurb
   database_name: Book Blurb
-  flow_order: 110
+  flow_order: 111
   phase: N
   runs: sequence
   task_type: ideation
@@ -2078,7 +2102,7 @@ components:
 - step: NEW-09
   name: Agent Submission
   database_name: Query / Submission Synopsis & Pitch
-  flow_order: 111
+  flow_order: 112
   phase: N
   runs: on_demand
   task_type: ideation
@@ -2095,7 +2119,7 @@ components:
 - step: NEW-08
   name: Cover Brief
   database_name: Cover Brief
-  flow_order: 112
+  flow_order: 113
   phase: N
   runs: sequence
   task_type: ideation
@@ -2110,7 +2134,7 @@ components:
 - step: NEW-22
   name: Cover Art
   database_name: Cover Art
-  flow_order: 113
+  flow_order: 114
   phase: N
   runs: sequence
   task_type: media
@@ -2129,7 +2153,7 @@ components:
 - step: NEW-10
   name: Launch Plan
   database_name: Author Bio / Platform / ARC / Pricing / Distribution
-  flow_order: 114
+  flow_order: 115
   phase: N
   runs: sequence
   task_type: synthesis
@@ -2144,7 +2168,7 @@ components:
 - step: '43'
   name: Marketing Copy
   database_name: Marketing, Promotion & Sales Copy
-  flow_order: 115
+  flow_order: 116
   phase: N
   runs: sequence
   task_type: ideation
@@ -2159,7 +2183,7 @@ components:
 - step: NEW-23
   name: Marketing Visuals
   database_name: Marketing Visuals
-  flow_order: 116
+  flow_order: 117
   phase: N
   runs: sequence
   task_type: media
@@ -2177,7 +2201,7 @@ components:
 - step: '41'
   name: Audiobook Script
   database_name: Audiobook Script
-  flow_order: 117
+  flow_order: 118
   phase: N
   runs: on_demand
   task_type: prose
@@ -2192,7 +2216,7 @@ components:
 - step: NEW-24
   name: Audiobook Narration
   database_name: Audiobook Narration
-  flow_order: 118
+  flow_order: 119
   phase: N
   runs: on_demand
   task_type: media
@@ -2209,7 +2233,7 @@ components:
 - step: NEW-25
   name: Narration Check
   database_name: Narration Check
-  flow_order: 119
+  flow_order: 120
   phase: N
   runs: on_demand
   task_type: verdict
@@ -2231,7 +2255,7 @@ components:
 - step: '42'
   name: Book Trailer
   database_name: Cinematic Storyboard & Trailer Script
-  flow_order: 120
+  flow_order: 121
   phase: N
   runs: on_demand
   task_type: ideation
@@ -2246,7 +2270,7 @@ components:
 - step: NEW-27
   name: Music
   database_name: Music
-  flow_order: 121
+  flow_order: 122
   phase: N
   runs: on_demand
   task_type: media
@@ -2263,7 +2287,7 @@ components:
 - step: NEW-28
   name: Sound Effects
   database_name: Sound Effects
-  flow_order: 122
+  flow_order: 123
   phase: N
   runs: on_demand
   task_type: media
@@ -2280,7 +2304,7 @@ components:
 - step: NEW-26
   name: Trailer Video
   database_name: Trailer Video
-  flow_order: 123
+  flow_order: 124
   phase: N
   runs: on_demand
   task_type: media
@@ -2299,7 +2323,7 @@ components:
 - step: NEW-29
   name: Trailer Assembly
   database_name: Trailer Assembly
-  flow_order: 124
+  flow_order: 125
   phase: N
   runs: on_demand
   task_type: code
@@ -2315,7 +2339,7 @@ components:
 - step: NEW-11
   name: Translations
   database_name: Translation & Other Derivatives
-  flow_order: 125
+  flow_order: 126
   phase: N
   runs: on_demand
   task_type: ideation
