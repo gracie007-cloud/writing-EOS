@@ -1596,7 +1596,7 @@ components:
   mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: '20.1'
   name: Arc Beats
-  database_name: Arc Beat Planner
+  database_name: Arc Beat Planner (Character Arc Developer)
   flow_order: 79
   phase: J
   runs: sequence
@@ -1605,10 +1605,17 @@ components:
   jev: advises
   needs:
   - NEW-32
+  - '13'
+  - '13.4'
   category: Building Blocks
+  code:
+  - arc development map checks
   candidates:
-    primary: GPT-6.1 Sol
-    comparable: MiMo-V2.6-Pro (least-gap — not parity)
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship titles)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4, Amazon Ergo
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.5-40B-RoughHouse-Claude-4.6-Opus-Polar-Deckard-Uncensored-Heretic-Thinking,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: '20.2'
   name: Reveal Plan
   database_name: Reveal Scheduler

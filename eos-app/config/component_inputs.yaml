@@ -435,6 +435,10 @@ components:
   '20.1':
     needs:
     - NEW-32
+    - '13'
+    - '13.4'
+    code:
+    - arc development map checks
   '20.2':
     needs:
     - NEW-32

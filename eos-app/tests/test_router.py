@@ -137,7 +137,7 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
     # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
-        "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "13", "15", "19", "20", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
+        "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "13", "15", "19", "20", "20.1", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
             "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38", "36",
             "NEW-42", "NEW-43", "35"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
@@ -372,7 +372,8 @@ def test_outline_runs_in_two_phases_and_the_author_locks_it_before_chapters(W, R
     assert ledgers.mature_fallback == outline.mature_fallback
     assert writer_models(ledgers, R, RT, mature=True) == writer_models(outline, R, RT, mature=True)
     # the outline steps after it read the package, not Phase 1
-    assert all(W.by_step[s].needs == ["NEW-32"] for s in ("20.1", "20.2", "22"))
+    assert all(W.by_step[s].needs == ["NEW-32"] for s in ("20.2", "22"))
+    assert W.by_step["20.1"].needs == ["NEW-32", "13", "13.4"]   # Arc Beats also reads the arc spec and setbacks (D77)
     # the lock: the audited, revised outline, after the Scorecard and before the chapter stage
     rev = W.by_step["21.2"]
     assert rev.gate_after == "Outline lock (Author)"
@@ -869,3 +870,19 @@ def test_character_arc_builds_the_causal_spec_on_the_plot_and_inner_life(W, R, R
     for s in ("13.1", "17"):
         assert "13" in W.by_step[s].judges and choose_checker(W.by_step[s], lead, R, RT).name != "GPT-6.2 Sol"
     assert same_model_report(W, R) == []
+
+
+def test_arc_beats_unfolds_the_arc_spec_chapter_by_chapter_on_the_outline(W, R, RT):
+    # the restructured Character Arc Developer page (2026-12-07, D77): the THINK lead turns the locked Arc Spec and its
+    # setbacks into a chapter ledger on the outline's chapter map; the Outline Check (Gemini 4 Carbon, Co-Lead 2)
+    # judges it on another model (P8); the dark lane is Character Arc's, so mature arcs go to Fable Fusion
+    beats, arc = W.by_step["20.1"], W.by_step["13"]
+    assert beats.name == "Arc Beats" and beats.needs == ["NEW-32", "13", "13.4"]
+    assert W.by_step["NEW-32"].flow_order < beats.flow_order < W.by_step["21"].flow_order
+    assert [m.name for m in writer_models(beats, R, RT)][:5] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                                 "GLM-5.4", "Amazon Ergo"]
+    assert beats.mature_fallback == arc.mature_fallback
+    assert writer_models(beats, R, RT, mature=True) == writer_models(arc, R, RT, mature=True)
+    assert choose_writer(beats, R, RT, down_providers={"Concentrate AI"}).name == "Amazon Ergo"
+    check = W.by_step["21"]
+    assert "20.1" in check.judges and choose_checker(check, experts(beats, R)[0][1], R, RT).name == "Gemini 4 Carbon"
