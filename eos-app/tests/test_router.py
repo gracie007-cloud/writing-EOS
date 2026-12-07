@@ -692,3 +692,17 @@ def test_story_advisor_follows_the_narrative_director(W, R, RT):
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
     # it advises and never settles: the Author's calls stay the Author's (safeguard 1)
     assert adv.jev == "advises" and adv.gate_after is None and not adv.needs
+
+
+def test_story_setup_already_carries_the_narrative_builders_line(W, R, RT):
+    # the restructured Narrative Builder page (2026-12-07, D67): the Narrative Builder half of Story Setup already has
+    # the page's THINK line and its dark lane in the Author's order, so nothing is rerouted
+    setup = W.by_step["2"]
+    assert setup.database_name == "Narrative Builder + Manuscript Type"
+    assert [m.name for m in writer_models(setup, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                             "GLM-5.4"]
+    assert setup.mature_fallback.split(", ") == [
+        "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking", "Qwen4 35B A3B",
+        "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    # the placement the page asks for is recorded, not applied: Story Setup still runs at intake, before the plot
+    assert setup.flow_order < W.by_step["8"].flow_order < W.by_step["19"].flow_order < W.by_step["20"].flow_order
