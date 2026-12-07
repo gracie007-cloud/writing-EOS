@@ -152,9 +152,10 @@ def test_a_writing_component_takes_mature_text_to_its_dark_lane(W, R, RT):
     assert [m.name for m in plan[:2]] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP",
                                           "DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking"]
     assert all(mature_ok(m, RT) for m in plan)
-    # then the 40B Deckard's own Fallback from the database (it is Hugging Face only), then the rest of the database
-    assert plan[2].name == "DavidAU/Qwen3.5-21B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking"
-    assert len(plan) == 3                       # no subgenre given, so no genre-fitted models join (D52)
+    # then the planning models appended in D72, then the 40B Deckard's own Fallback from the database (it is Hugging
+    # Face only)
+    assert [m.name for m in plan[2:]] == ["DavidAU/gemma-3-12b-it-vl-GLM-4.7-Flash-INSTRUCT-Thinking-Hybrid-Heretic-Uncensored", "DavidAU/Qwen3.5-9B-Claude-4.6-HighIQ-THINKING-HERETIC-UNCENSORED", "DavidAU/Qwen3.5-21B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking"]
+    assert len(plan) == 5                       # no subgenre given, so no genre-fitted models join (D52)
     assert choose_writer(W.by_step["27"], R, RT).name == "GPT-6.2 Sol"            # ordinary text: its own experts
 
 
@@ -174,10 +175,11 @@ def test_brainstorm_follows_the_brainstorming_engine(W, R, RT):
     bs = W.by_step["38.5"]
     assert [m.name for m in writer_models(bs, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
                                                           "GLM-5.4"]
-    # its dark lane names no model the tier may call: the 48B and 40B are Hugging Face fine-tune bases, and the
-    # ERNIE 4.5 37B Brainstorm20x is not in the Abliterated & Uncensored catalog (D36); the book's mature tier writes
+    # its three named models are not callable (the 48B and 40B are Hugging Face fine-tune bases, the ERNIE 4.5 37B
+    # Brainstorm20x is not in the Abliterated & Uncensored catalog, D36), so D72 appended three that are
     lane = R.resolve_all(bs.mature_fallback)
-    assert len(lane) == 3 and not any(mature_ok(m, RT) for m in lane)
+    assert not any(mature_ok(m, RT) for m in lane[:3])
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP", "DavidAU/Qwen3.6-27B-Heretic2-Uncensored-Finetune-Thinking", "DavidAU/LFM2.5-1.2B-Thinking-SuperMinds-7x-Heretic-Uncensored-DISTILL"]
     dark = writer_models(bs, R, RT, mature=True, genre="Gothic Fiction")
     assert dark and all(mature_ok(m, RT) for m in dark)
 
@@ -188,9 +190,9 @@ def test_story_pitch_follows_the_story_pitch_generator(W, R, RT):
     assert [m.name for m in writer_models(sp, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
                                                           "GLM-5.4"]
     # its dark lane: the 40B Deckard is a Hugging Face fine-tune base and Grok 4.7 is not in the Abliterated &
-    # Uncensored catalog (D36), so Fable-Fusion on Featherless AI writes the mature pitch
+    # Uncensored catalog (D36), so Fable-Fusion on Featherless AI writes the mature pitch, then the 9B Pro-Writer (D72)
     lane = R.resolve_all(sp.mature_fallback)
-    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP", "DavidAU/Qwen3.5-9B-The-Deckard-Pro-Writer-Uncensored-Heretic"]
     dark = writer_models(sp, R, RT, mature=True)
     assert dark[0].name == "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"
     assert all(mature_ok(m, RT) for m in dark)
@@ -209,9 +211,9 @@ def test_plot_selector_follows_the_plot_selector_page(W, R, RT):
     assert [m.name for m in writer_models(pp, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
                                                           "GLM-5.4"]
     # its dark lane: the 40B Deckard is Hugging Face only and Qwen4 35B A3B is clean, so Fable-Fusion on
-    # Featherless AI is the one the app can call (D69)
+    # Featherless AI goes first (D69), then the two structural models appended in D72
     lane = R.resolve_all(pp.mature_fallback)
-    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP", "DavidAU/gemma-3-12b-it-vl-Gemini-3-Pro-Preview-Heretic-Uncensored-Thinking", "DavidAU/gemma-3-12b-it-vl-Polaris-GLM-4.7-Flash-VAR-Thinking-Instruct-Heretic-Uncensored"]
     dark = writer_models(pp, R, RT, mature=True)
     assert dark[0].name == "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"
     assert all(mature_ok(m, RT) for m in dark)
@@ -222,18 +224,18 @@ def test_target_audience_follows_the_target_audience_selector(W, R, RT):
     ta = W.by_step["NEW-13"]
     assert [m.name for m in writer_models(ta, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol", "GLM-5.4"]
     # its dark/explicit audit lane: the 40B Deckard is Hugging Face only and Mistral Large 4 is not uncensored, so
-    # Fable-Fusion on Featherless AI is the one the app calls
+    # Fable-Fusion on Featherless AI goes first, then Heretic2 for dark content across shelves (D72)
     lane = R.resolve_all(ta.mature_fallback)
-    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP", "DavidAU/Qwen3.6-27B-Heretic2-Uncensored-Finetune-Thinking"]
 
 
 def test_genre_pack_builder_follows_the_literary_genre_selector(W, R, RT):
     # Restructured Literary Genre Selector (the Author, 2026-12-06, D48): the THINK Primary Lead replaces GPT-6.1 Sol
     gp = W.by_step["4.1"]
     assert [m.name for m in writer_models(gp, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol", "GLM-5.4"]
-    # its dark/uncensored genre audit lane: only Fable-Fusion on Featherless AI is callable and uncensored
+    # its dark/uncensored genre audit lane: Fable-Fusion, then Heretic2 for the broadest shelf coverage (D72)
     lane = R.resolve_all(gp.mature_fallback)
-    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP", "DavidAU/Qwen3.6-27B-Heretic2-Uncensored-Finetune-Thinking"]
     # the Author approves the genre at its own gate, before Pen Name and Style reads it (D48)
     assert gp.gate_after == "Author approves the genre" and "4.1" in W.by_step["3"].needs
 
@@ -244,9 +246,9 @@ def test_story_setup_follows_the_manuscript_type_selector(W, R, RT):
     assert [m.name for m in writer_models(ss, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol", "GLM-5.4"]
     # its dark format-architecture lane: the Deckard is Hugging Face only and Qwen4 35B A3B is clean, so Fable-Fusion
     lane = R.resolve_all(ss.mature_fallback)
-    assert [m.name for m in lane] == ["DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking",
-                                      "Qwen4 35B A3B", "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
-    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert [m.name for m in lane[:3]] == ["DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking",
+                                          "Qwen4 35B A3B", "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP", "DavidAU/gemma-3-12b-it-vl-Gemini-3-Pro-Preview-Heretic-Uncensored-Thinking", "nightmedia/Qwen3.6-27B-Architect-Polaris2-Fable-B-F451-Tess"]       # two structural models, D72
     assert ss.gate_after == "Author confirms manuscript type"
 
 
@@ -255,7 +257,7 @@ def test_synopsis_follows_the_synopsis_generator(W, R, RT):
     sy = W.by_step["11"]
     assert [m.name for m in writer_models(sy, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol", "GLM-5.4"]
     lane = R.resolve_all(sy.mature_fallback)
-    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP", "DavidAU/Qwen3.6-27B-Heretic2-Uncensored-Finetune-Thinking", "DavidAU/Qwen3.5-9B-Claude-4.6-HighIQ-THINKING-HERETIC-UNCENSORED"]       # D72
     assert sy.gate_after == "Author approves Plot Blueprint and synopsis"
 
 
@@ -701,7 +703,7 @@ def test_story_setup_already_carries_the_narrative_builders_line(W, R, RT):
     assert setup.database_name == "Narrative Builder + Manuscript Type"
     assert [m.name for m in writer_models(setup, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
                                                              "GLM-5.4"]
-    assert setup.mature_fallback.split(", ") == [
+    assert setup.mature_fallback.split(", ")[:3] == [
         "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking", "Qwen4 35B A3B",
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
     # Story Setup stays at intake; the page's causal Blueprint is a component of its own since D68
@@ -740,7 +742,7 @@ def test_plot_selector_keeps_the_plot_structure_and_its_dark_lane(W, R, RT):
     pp = W.by_step["23"]
     assert [m.name for m in writer_models(pp, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
                                                           "GLM-5.4"]
-    assert pp.mature_fallback.split(", ") == [
+    assert pp.mature_fallback.split(", ")[:3] == [
         "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking", "Qwen4 35B A3B",
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
     assert same_model_report(W, R) == []

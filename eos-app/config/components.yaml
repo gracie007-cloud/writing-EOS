@@ -169,7 +169,8 @@ components:
     comparable: DeepSeek V4 Pro 0813
     fallback: GPT-6.1 Sol, GLM-5.4
   mature_fallback: DavidAU/Qwen3-48B-A4B-Savant-Commander-Distill-12X-Closed-Open-Heretic-Uncensored, DavidAU/Qwen3.5-40B-RoughHouse-Claude-4.6-Opus-Polar-Deckard-Uncensored-Heretic-Thinking,
-    DavidAU/ERNIE-4.5-37B-A3B-Thinking-Brainstorm20x
+    DavidAU/ERNIE-4.5-37B-A3B-Thinking-Brainstorm20x, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    DavidAU/Qwen3.6-27B-Heretic2-Uncensored-Finetune-Thinking, DavidAU/LFM2.5-1.2B-Thinking-SuperMinds-7x-Heretic-Uncensored-DISTILL
 - step: '1'
   name: Idea Intake
   database_name: Braindump Intake (chatbot + uploads)
@@ -186,7 +187,8 @@ components:
     comparable: Qwen4-Max
     fallback: MiniMax M4, Qwen4 35B A3B (local, 1M ctx)
   mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3-42B-A3B-Stranger-Thoughts-Deep20x-Abliterated-Uncensored,
-    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, DavidAU/gemma-3-12b-it-vl-GLM-4.7-Flash-INSTRUCT-Thinking-Hybrid-Heretic-Uncensored,
+    DavidAU/Qwen3.6-27B-Heretic2-Uncensored-Finetune-Thinking
 - step: '1.1'
   name: Note Taker
   database_name: Narrative Note-Taker
@@ -203,7 +205,7 @@ components:
     comparable: Qwen4-Max
     fallback: MiniMax M4, Qwen4 35B A3B (local, 1M ctx)
   mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking,
-    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, DavidAU/gemma-3-12b-it-vl-GLM-4.7-Flash-INSTRUCT-Thinking-Hybrid-Heretic-Uncensored
 - step: NEW-03
   name: Fact Base
   database_name: Pre-Draft Research / Fact Base
@@ -236,7 +238,8 @@ components:
     primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship titles)
     comparable: DeepSeek V4 Pro 0813
     fallback: GPT-6.1 Sol, GLM-5.4
-  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    DavidAU/gemma-3-12b-it-vl-Gemini-3-Pro-Preview-Heretic-Uncensored-Thinking, nightmedia/Qwen3.6-27B-Architect-Polaris2-Fable-B-F451-Tess
 - step: '4.1'
   name: Genre Pack Builder
   database_name: Genre Analyst
@@ -255,7 +258,7 @@ components:
     comparable: DeepSeek V4 Pro 0813
     fallback: GPT-6.1 Sol, GLM-5.4
   mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
-    Mistral Large 4
+    Mistral Large 4, DavidAU/Qwen3.6-27B-Heretic2-Uncensored-Finetune-Thinking
 - step: '3'
   name: Pen Name and Style
   database_name: Pen Name, Genre and Literary Style (Triad)
@@ -293,7 +296,7 @@ components:
     comparable: DeepSeek V4 Pro 0813
     fallback: GPT-6.1 Sol, GLM-5.4
   mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
-    Mistral Large 4
+    Mistral Large 4, DavidAU/Qwen3.6-27B-Heretic2-Uncensored-Finetune-Thinking
 - step: '4'
   name: Genre Writing Guide
   database_name: Writing Guide Population (genre templates)
@@ -380,7 +383,7 @@ components:
     comparable: DeepSeek V4 Pro 0813
     fallback: GPT-6.1 Sol, GLM-5.4
   mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
-    Grok 4.7
+    Grok 4.7, DavidAU/Qwen3.5-9B-The-Deckard-Pro-Writer-Uncensored-Heretic
 - step: '5.3'
   name: Pitch Check
   database_name: Pitch Integrity Audit
@@ -851,7 +854,7 @@ components:
     comparable: DeepSeek V4 Pro 0813
     fallback: GPT-6.1 Sol, GLM-5.4
   mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
-    Mistral Large 4
+    Mistral Large 4, DavidAU/Qwen3.6-27B-Heretic2-Uncensored-Finetune-Thinking, DavidAU/Qwen3.5-9B-Claude-4.6-HighIQ-THINKING-HERETIC-UNCENSORED
 - step: '13'
   name: Character Arc
   database_name: GANT Converter (Character Arc, GANT 2.0)
@@ -982,7 +985,8 @@ components:
     primary: GPT-6.2 Sol (or GPT-6.2 Astra for series flagships)
     comparable: DeepSeek V4 Pro 0813
     fallback: GPT-6.1 Sol, GLM-5.4
-  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    DavidAU/gemma-3-12b-it-vl-Gemini-3-Pro-Preview-Heretic-Uncensored-Thinking, DavidAU/gemma-3-12b-it-vl-Polaris-GLM-4.7-Flash-VAR-Thinking-Instruct-Heretic-Uncensored
 - step: '14'
   name: Cast Map
   database_name: Cast Map (Vacancy Mapper)
@@ -1453,7 +1457,8 @@ components:
     primary: GPT-6.2 Sol (or GPT-6.2 Astra for series flagships)
     comparable: DeepSeek V4 Pro 0813
     fallback: GPT-6.1 Sol, GLM-5.4
-  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    DavidAU/gemma-3-12b-it-vl-Gemini-3-Pro-Preview-Heretic-Uncensored-Thinking, nightmedia/Qwen3.6-27B-Architect-Polaris2-Fable-B-F451-Tess
 - step: NEW-35
   name: Blueprint Canon Check
   database_name: Narrative Blueprint Validation (Logic, Chronology and Canon)
@@ -1521,7 +1526,8 @@ components:
     primary: GPT-6.2 Sol (or GPT-6.2 Astra for series flagships)
     comparable: DeepSeek V4 Pro 0813
     fallback: GPT-6.1 Sol, GLM-5.4
-  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    DavidAU/gemma-3-12b-it-vl-Gemini-3-Pro-Preview-Heretic-Uncensored-Thinking, DavidAU/gemma-3-12b-it-vl-Polaris-GLM-4.7-Flash-VAR-Thinking-Instruct-Heretic-Uncensored
 - step: NEW-39
   name: Act Structure Review
   database_name: Act Structure Co-Lead Review
@@ -1723,7 +1729,8 @@ components:
     comparable: DeepSeek V4 Pro 0813
     fallback: GPT-6.1 Sol, MiniMax M4
   mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
-    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
+    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking, DavidAU/gemma-3-12b-it-vl-GLM-4.7-Flash-INSTRUCT-Thinking-Hybrid-Heretic-Uncensored,
+    DavidAU/Qwen3.5-9B-Claude-4.6-HighIQ-THINKING-HERETIC-UNCENSORED
 - step: '24'
   name: Cast Picks
   database_name: Character Selector (Chapter)
@@ -1794,7 +1801,8 @@ components:
     comparable: DeepSeek V4 Pro 0813
     fallback: GLM-5.4, Amazon Ergo
   mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
-    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
+    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking, DavidAU/gemma-3-12b-it-vl-GLM-4.7-Flash-INSTRUCT-Thinking-Hybrid-Heretic-Uncensored,
+    DavidAU/Qwen3.5-9B-Claude-4.6-HighIQ-THINKING-HERETIC-UNCENSORED
 - step: '29'
   name: Setting Notes
   database_name: Worldbuilding Scene Brief
@@ -1812,7 +1820,8 @@ components:
     comparable: Kimi K3.1 Pro
     fallback: MiniMax M4, Hy4
   mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
-    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
+    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking, DavidAU/Qwen3-VL-32B-Gemini-Heretic-Uncensored-Thinking,
+    DavidAU/gemma-3-12b-it-vl-Gemini-3-Pro-Preview-Heretic-Uncensored-Thinking
 - step: '27.5'
   name: Character State
   database_name: Character State Examiner (X1)
@@ -1846,7 +1855,8 @@ components:
     comparable: Qwen4-Max
     fallback: MiniMax M4, Claude Opus 5.5
   mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
-    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
+    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking, DavidAU/MN-CaptainErisNebula-12B-Chimera-v1.1-heretic-uncensored-abliterated,
+    DavidAU/Rocinante-X-12B-v1-Heretic-Uncensored
 - step: '30'
   name: Timeline Check
   database_name: Chronology Check
@@ -1890,7 +1900,8 @@ components:
     comparable: Qwen4-Max
     fallback: MiMo-V2.6 Pro, MiniMax M4
   mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
-    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking
+    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking, DavidAU/gemma-3-12b-it-vl-GLM-4.7-Flash-INSTRUCT-Thinking-Hybrid-Heretic-Uncensored,
+    DavidAU/Qwen3.5-9B-Claude-4.6-HighIQ-THINKING-HERETIC-UNCENSORED
 - step: '32'
   name: First Draft
   database_name: First Draft
