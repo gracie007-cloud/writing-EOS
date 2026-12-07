@@ -570,7 +570,7 @@ def test_a_tagged_fine_tune_leads_and_the_components_experts_stay_as_the_safety_
     others = [m for m in R.models if m.ident != tuned.ident]                 # the same model on no other route
     reg = Registry(R.version, [tuned] + others, {m.key: m for m in [tuned] + others}, [])
     assert [m.name for m in writer_models(draft, reg, RT, genre="Epistolary Cookery")] == [tuned.name, "Claude Fable 5.2",
-                                                                                              "Qwen4-Max", "MiniMax M4",
+                                                                                              "Qwen4-Max", "MiMo-V2.6 Pro", "MiniMax M4",
                                                                                               "Qwen4 35B A3B"]
     assert choose_writer(draft, reg, RT, genre="Epistolary Cookery", down={tuned.key}).name == "Claude Fable 5.2"
     assert writer_models(draft, reg, RT, genre="Epistolary Cookery", mature=True) == [tuned]   # never the stand-ins
@@ -824,3 +824,29 @@ def test_rewrite_is_the_controlled_revision_and_its_checks_verify_it(W, R, RT):
     assert choose_checker(cont, lead, R, RT).name != "Claude Fable 5.2"
     assert choose_checker(style, lead, R, RT).name != "Claude Fable 5.2"
     assert same_model_report(W, R) == []
+
+
+def test_first_draft_routes_the_books_genre_category_to_its_specialists_first(W, R, RT):
+    # the restructured Prose Realization page (2026-12-07, D75): First Draft writes under a Prose Contract that obeys
+    # Character Direction; the book's genre category (A to H) sends it to the Author's specialists first, in order;
+    # a model the lane cannot call (a Hugging Face fine-tune base) is skipped; mature text goes only to those of them
+    # that may write it, then the mature tier; with no category the routing is unchanged
+    draft = W.by_step["32"]
+    assert draft.needs == ["30", "NEW-42"]
+    plain = writer_models(draft, R, RT)
+    assert writer_models(draft, R, RT, category=None) == plain
+    dark = [m.name for m in writer_models(draft, R, RT, category="A")]
+    assert dark[:2] == ["DavidAU/gemma-4-31B-it-Grand-Horror-X-INTENSE-HERETIC-UNCENSORED-Thinking",
+                        "Naphula/Goetia-26B-A4B-v1.3-Absolute-Heretic-ARA"]
+    assert "DavidAU/Qwen3.5-40B-RoughHouse-Claude-4.6-Opus-Polar-Deckard-Uncensored-Heretic-Thinking" not in dark
+    assert dark[2:] == [m.name for m in plain if m.name not in dark[:2]]       # then everything it had before
+    romance = writer_models(draft, R, RT, category="C", mature=True)
+    assert [m.name for m in romance][:3] == ["Mantis2024/Dirty-Muse-Writer-v01-Uncensored-Erotica-NSFW",
+                                             "Vortex5/Shadow-Siren-26B-A4B",
+                                             "DavidAU/MN-CaptainErisNebula-Chimera-v1.1-THINKING-ClaudeOpus4.5-12B"
+                                             "-heretic-uncensored"]
+    assert all(mature_ok(m, RT) for m in romance)
+    assert "FallenMerick/MN-Violet-Lotus-12B" not in [m.name for m in romance]
+    assert choose_writer(draft, R, RT, category="H").name == "GPT-6.2 Sol"
+    with pytest.raises(RoutingError):
+        writer_models(draft, R, RT, category="Z")

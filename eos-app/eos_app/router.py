@@ -36,6 +36,7 @@ import yaml
 from .registry import Registry, RegistryError
 
 ROUTING_PATH = Path(__file__).resolve().parent.parent / "config" / "routing.yaml"
+CATEGORIES_PATH = Path(__file__).resolve().parent.parent / "config" / "prose_categories.yaml"
 
 
 class RoutingError(ValueError):
@@ -126,6 +127,26 @@ def mature_ok(model, routing: Routing) -> bool:
             and not model.fine_tune_base)
 
 
+def load_prose_categories(path=CATEGORIES_PATH) -> dict:
+    """The page's Genre-Category matrix (D75): category letter -> {name, models in the Author's order}."""
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))["categories"]
+
+
+def category_writers(reg: Registry, routing: Routing, category: str | None, mature: bool = False,
+                     categories: dict | None = None) -> list:
+    """The specialists the Author routes the book's genre category to, in order, each followed by its other
+    routes; only those a prose or general lane may call (never a fine-tune base). Mature: only the mature tier."""
+    if not category:
+        return []
+    table = categories if categories is not None else load_prose_categories()
+    if category not in table:
+        raise RoutingError(f"genre category {category!r} is not one of {', '.join(sorted(table))}")
+    allowed = set(routing.prose_providers) | set(routing.general_providers)
+    named = [reg.resolve(n) for n in table[category]["models"]]
+    out = [m for m in with_routes(named, reg) if not m.fine_tune_base and m.provider in allowed]
+    return [m for m in out if mature_ok(m, routing)] if mature else out
+
+
 def genre_writers(reg: Registry, genre: str | None, pen_name: str | None = None) -> list:
     """The models fitted to the book: the register's writers for this pen name and subgenre first, then every model
     tagged for the subgenre, each followed by its other routes. Fine-tune bases are left out."""
@@ -171,9 +192,10 @@ def dark_lane(experts_, c, reg: Registry, routing: Routing, genre: str | None = 
 
 
 def writer_models(c, reg: Registry, routing: Routing, genre: str | None = None, mature: bool = False,
-                  pen_name: str | None = None) -> list:
+                  pen_name: str | None = None, category: str | None = None) -> list:
     """The models that may write for this component, in the order the router tries them. genre is the book's
-    subgenre (its minor subgenre, or major where its path has none); pen_name selects the register's writers."""
+    subgenre (its minor subgenre, or major where its path has none); pen_name selects the register's writers;
+    category is the book's genre category (A to H), whose specialists a prose writer tries first (D75)."""
     if c.is_evaluation:
         raise RoutingError(f"{c.name} is an evaluation component; use choose_checker")
     line = [m for _, m in experts(c, reg)]
@@ -190,12 +212,16 @@ def writer_models(c, reg: Registry, routing: Routing, genre: str | None = None, 
         return models
     if c.writes_prose:
         if mature:
-            tuned = mature_tier(reg, routing, genre, pen_name)
+            first = category_writers(reg, routing, category, mature=True)
+            tuned = first + [m for m in mature_tier(reg, routing, genre, pen_name)
+                             if m.key not in {f.key for f in first}]
             if not tuned:
                 raise RoutingError(f"{c.name}: no mature-tier model is fitted to {genre or 'this genre'} "
                                    f"(uncensored, on {', '.join(routing.mature_writer_providers)})")
             return tuned
-        tuned = [m for m in genre_writers(reg, genre, pen_name) if m.provider in routing.prose_providers]
+        first = category_writers(reg, routing, category)
+        tuned = first + [m for m in genre_writers(reg, genre, pen_name)
+                         if m.provider in routing.prose_providers and m.key not in {f.key for f in first}]
         stand_ins = [m for m in with_routes(line, reg) if m.provider in routing.general_providers]
         return tuned + [m for m in stand_ins if m.key not in {t.key for t in tuned}]   # the safety net stays
     models = with_routes(line, reg)
@@ -224,9 +250,9 @@ def unusable(m, down=(), down_providers=()) -> str:
 
 
 def choose_writer(c, reg: Registry, routing: Routing, genre: str | None = None, mature: bool = False, down=(),
-                  down_providers=(), pen_name: str | None = None):
+                  down_providers=(), pen_name: str | None = None, category: str | None = None):
     reasons = []
-    for m in writer_models(c, reg, routing, genre, mature, pen_name):
+    for m in writer_models(c, reg, routing, genre, mature, pen_name, category):
         why = unusable(m, down, down_providers)
         if not why:
             return m

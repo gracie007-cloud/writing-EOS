@@ -528,9 +528,11 @@ components:
   '32':
     needs:
     - '30'
+    - NEW-42
     code:
     - auto-fail checks
     - craft measures
+    - prose contract, length and leak checks
   '33':
     needs:
     - '32'

@@ -1939,14 +1939,16 @@ components:
   jev: advises
   needs:
   - '30'
+  - NEW-42
   category: Prose Writing
   code:
   - auto-fail checks
   - craft measures
+  - prose contract, length and leak checks
   candidates:
-    primary: Claude Fable 5.2
+    primary: Claude Fable 5.2 (or Claude Opus 5.5)
     comparable: Qwen4-Max
-    fallback: MiniMax M4, Qwen4 35B A3B (local)
+    fallback: MiMo-V2.6 Pro, MiniMax M4, Qwen4 35B A3B (local)
 - step: '33'
   name: Continuity Check
   database_name: Chronology Check 2

@@ -1,0 +1,62 @@
+# Genre-Category prose routing (D75, the restructured Prose Realization page, 2026-12-07, the Author).
+# A Prose Writing component that writes prose tries, for the book's genre category, these specialists first, in the
+# Author's order, then the models the catalogs tag for its subgenre, then its own experts as the safety net.
+# Mature text goes only to those of them that may write it (uncensored, on a mature-tier provider: P10, D33).
+# A model that cannot be called (Hugging Face only, a fine-tune base, a local machine outside the lane) is skipped,
+# never replaced by guesswork.
+version: "2026-12-07"
+categories:
+  A:
+    name: Dark Fantasy / Gothic Horror / Grimdark
+    models:
+    - DavidAU/gemma-4-31B-it-Grand-Horror-X-INTENSE-HERETIC-UNCENSORED-Thinking
+    - DavidAU/Qwen3.5-40B-RoughHouse-Claude-4.6-Opus-Polar-Deckard-Uncensored-Heretic-Thinking
+    - Naphula/Goetia-26B-A4B-v1.3-Absolute-Heretic-ARA
+  B:
+    name: Literary / Drama / Period / Poetry
+    models:
+    - Claude Fable 5.2
+    - DavidAU/Qwen3.6-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking
+    - DavidAU/Qwen3.5-9B-The-Deckard-Pro-Writer-Uncensored-Heretic
+    - Naphula/Goetia-26B-A4B-v1.6
+  C:
+    name: Romance / Dark Romance / Erotica
+    models:
+    - Mantis2024/Dirty-Muse-Writer-v01-Uncensored-Erotica-NSFW
+    - Vortex5/Shadow-Siren-26B-A4B
+    - DavidAU/MN-CaptainErisNebula-Chimera-v1.1-THINKING-ClaudeOpus4.5-12B-heretic-uncensored
+    - FallenMerick/MN-Violet-Lotus-12B
+  D:
+    name: Speculative / Sci-Fi / Cyberpunk
+    models:
+    - DavidAU/Qwen3.5-27B-Deckard-PKD-Heretic-Uncensored-Thinking
+    - DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
+    - MiniMax M4
+    - GLM-5.4
+  E:
+    name: Humor / Cozy / Slice-of-Life / MG
+    models:
+    - TheDrummer/UnslopNemo-12B-v4.1
+    - Gemma 4 26B-A4B
+    - DavidAU/gemma-4-E4B-it-The-DECKARD-V3-Expresso-HERETIC-UNCENSORED-Thinking
+  F:
+    name: Mystery / Noir / Legal / Thrillers
+    models:
+    - DavidAU/gemma-4-31B-it-Mystery-Fine-Tune-HERETIC-UNCENSORED-Thinking
+    - Naphula/Goetia-26B-A4B-v1.7
+    - Mistral Large 4
+    - GLM-5.3-FlashX-Legal
+  G:
+    name: Epic Fantasy / Wuxia / Historical Adventure
+    models:
+    - TheDrummer:Cydonia-24b-v4.1
+    - DavidAU/Mistral-Small-3.2-46B-The-Brilliant-Raconteur-II-Instruct-2506
+    - Qwen4-Max
+    - Kimi K3.1 Pro
+  H:
+    name: Nonfiction / Essay / Biography / Memoir
+    models:
+    - GPT-6.2 Sol
+    - GPT-6.2 Astra
+    - Claude Fable 5.2
+    - Gemini 4 Carbon
