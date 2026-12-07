@@ -124,7 +124,7 @@ def test_no_checker_shares_its_primary_with_what_it_judges(W, R):
 
 def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     evaluators = [c for c in W.components if c.is_evaluation]
-    assert len(evaluators) == 27                # Act Structure Review (D70)
+    assert len(evaluators) == 29                # Act Structure Review (D70), the two Character Changes Log checks (D71)
     assert {c.step for c in evaluators if c.mature_fallback is None} == {"NEW-20", "NEW-25"}   # left open
     # the Canon Check, its Second Opinion and the Subtext Check carry the Canon and Continuity Verification page's dark
     # lane (D64, D65)
@@ -135,10 +135,10 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
             "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Mistral Large 4")}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
         "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "15", "19", "20", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
-            "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38"}
+            "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38", "36"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -761,3 +761,22 @@ def test_act_structure_runs_after_the_blueprint_approval_and_the_author_approves
     # the review is the page's Co-Lead 1 on its own line, never the recommender's (P8)
     assert choose_checker(rev, experts(act, R)[0][1], R, RT).name == "Claude Fable 5.2"
     assert rev.mature_fallback == "Venice Uncensored"
+
+
+def test_character_changes_log_follows_the_character_state_delta_analyst(W, R, RT):
+    # the restructured Character State Delta Analyst page (2026-12-07, D71): the THINK line records each chapter's
+    # deltas; the page's two co-leads check every record before the Chapter Summary updates canon
+    log, feel, canon, summary = (W.by_step[s] for s in ("36", "NEW-40", "NEW-41", "36.5"))
+    assert [m.name for m in writer_models(log, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                           "GLM-5.4"]
+    assert log.mature_fallback.split(", ") == [
+        "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking", "Qwen4 35B A3B",
+        "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    assert log.jev == "advises" and log.needs == ["37", "19"] and log.runs == feel.runs == canon.runs == "per_chapter"
+    assert log.flow_order + 1 == feel.flow_order == canon.flow_order - 1 == summary.flow_order - 2
+    assert feel.judges == canon.judges == ["36"] and summary.needs == ["36", "NEW-40", "NEW-41"]
+    lead = experts(log, R)[0][1]
+    assert choose_checker(feel, lead, R, RT).name == "Claude Fable 5.2"
+    assert choose_checker(canon, lead, R, RT).name == "Gemini 4 Carbon"
+    assert feel.mature_fallback == canon.mature_fallback == "Venice Uncensored"
+    assert same_model_report(W, R) == []

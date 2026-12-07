@@ -564,9 +564,25 @@ components:
   '36':
     needs:
     - '37'
+    - '19'
+    code:
+    - delta record schema and safeguards
+  NEW-40:
+    needs:
+    - '36'
+    judges:
+    - '36'
+  NEW-41:
+    needs:
+    - '36'
+    - '19'
+    judges:
+    - '36'
   '36.5':
     needs:
     - '36'
+    - NEW-40
+    - NEW-41
   '38.1':
     needs: []
   '38.2':
