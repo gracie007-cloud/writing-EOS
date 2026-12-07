@@ -193,8 +193,10 @@ components:
   '13':
     needs:
     - '8'
+    - CD-03a
     code:
     - arc skeleton from the conversion table
+    - arc spec checks
   '13.1':
     needs:
     - '13'

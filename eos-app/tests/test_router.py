@@ -135,9 +135,9 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
             "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Mistral Large 4")}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
-        "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "15", "19", "20", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
+        "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "13", "15", "19", "20", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
             "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38", "36",
             "NEW-42", "NEW-43", "35"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
@@ -850,3 +850,22 @@ def test_first_draft_routes_the_books_genre_category_to_its_specialists_first(W,
     assert choose_writer(draft, R, RT, category="H").name == "GPT-6.2 Sol"
     with pytest.raises(RoutingError):
         writer_models(draft, R, RT, category="Z")
+
+
+def test_character_arc_builds_the_causal_spec_on_the_plot_and_inner_life(W, R, RT):
+    # the restructured Character Arc Generator page (2026-12-07, D76): the THINK lead builds a causal, machine-verifiable
+    # Arc Spec from the Plot Blueprint and the Psychological Structure; Ghost and Lie Check and Emotion Check judge it
+    # on other models (P8); the dark lane's two 40B models are Hugging Face fine-tune bases, so mature arcs go to
+    # Fable Fusion
+    arc = W.by_step["13"]
+    assert arc.needs == ["8", "CD-03a"]
+    assert [m.name for m in writer_models(arc, R, RT)][:5] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                               "GLM-5.4", "Amazon Ergo"]
+    dark = [m.name for m in writer_models(arc, R, RT, mature=True)]
+    assert dark[0] == "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"
+    assert not any("40B" in n for n in dark)
+    assert choose_writer(arc, R, RT, down_providers={"Concentrate AI"}).name == "Amazon Ergo"
+    lead = experts(arc, R)[0][1]
+    for s in ("13.1", "17"):
+        assert "13" in W.by_step[s].judges and choose_checker(W.by_step[s], lead, R, RT).name != "GPT-6.2 Sol"
+    assert same_model_report(W, R) == []
