@@ -85,10 +85,12 @@ def test_each_provider_has_its_route(R, RT):
 
 
 def test_a_checker_steps_past_the_model_that_wrote_the_text(W, R, RT):
-    canon = W.by_step["19.3"]                     # Canon Check: MiMo-V2.6 Pro, GPT-6.1 Sol, DeepSeek V4 Pro 0813
-    assert [m.name for _, m in experts(canon, R)] == ["MiMo-V2.6 Pro", "GPT-6.1 Sol", "DeepSeek V4 Pro 0813"]
-    assert choose_checker(canon, model(R, "MiMo-V2.6 Pro"), R, RT).name == "GPT-6.1 Sol"
-    assert choose_checker(canon, model(R, "Gemini 4 Neon"), R, RT).name == "MiMo-V2.6 Pro"
+    canon = W.by_step["19.3"]                     # Canon Check (D64): Gemini 4 Carbon, Kimi K3.1 Pro, then the fallbacks
+    assert [m.name for _, m in experts(canon, R)] == ["Gemini 4 Carbon", "Kimi K3.1 Pro", "Muse Wonder", "MiniMax M4",
+                                                      "Hy4"]
+    assert choose_checker(canon, model(R, "Gemini 4 Carbon"), R, RT).name == "Kimi K3.1 Pro"
+    # the Story Bible Builder leads on Gemini 4 Neon: a different model, so the Canon Check keeps its Primary
+    assert choose_checker(canon, model(R, "Gemini 4 Neon"), R, RT).name == "Gemini 4 Carbon"
 
 
 def test_mature_text_both_experts_refused_goes_to_venice(W, R, RT):
@@ -124,7 +126,11 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     evaluators = [c for c in W.components if c.is_evaluation]
     assert len(evaluators) == 22
     assert {c.step for c in evaluators if c.mature_fallback is None} == {"NEW-20", "NEW-25"}   # left open
-    assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
+    # the Canon Check and its Second Opinion carry the Canon and Continuity Verification page's dark lane (D64)
+    assert {c.step for c in evaluators if c.mature_fallback and c.mature_fallback != "Venice Uncensored"} == {"19.3", "19.4"}
+    assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored", (
+        "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Qwen4 35B A3B, "
+            "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Mistral Large 4")}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
     # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63)
@@ -545,11 +551,11 @@ def test_an_outage_is_met_by_the_same_model_on_another_provider_first(W, R, RT):
 
 
 def test_a_checker_never_judges_its_own_model_on_another_route(W, R, RT):
-    canon = W.by_step["19.3"]                               # MiMo-V2.6 Pro, GPT-6.1 Sol, DeepSeek V4 Pro 0813
-    reg, twin = also_on(R, "MiMo-V2.6 Pro", "OpenRouter", "xiaomi/mimo-2.6-pro")
-    assert twin.ident == model(R, "MiMo-V2.6 Pro").ident and twin.key != model(R, "MiMo-V2.6 Pro").key
-    assert choose_checker(canon, twin, reg, RT).name == "GPT-6.1 Sol"                         # the writer's model, skipped
-    assert choose_checker(canon, model(R, "GPT-6.1 Sol"), reg, RT, down_providers={"Concentrate AI"}) is twin
+    canon = W.by_step["19.3"]                               # Gemini 4 Carbon, Kimi K3.1 Pro, ... (D64)
+    reg, twin = also_on(R, "Gemini 4 Carbon", "OpenRouter", "google/gemini-4-carbon")
+    assert twin.ident == model(R, "Gemini 4 Carbon").ident and twin.key != model(R, "Gemini 4 Carbon").key
+    assert choose_checker(canon, twin, reg, RT).name == "Kimi K3.1 Pro"                       # the writer's model, skipped
+    assert choose_checker(canon, model(R, "Kimi K3.1 Pro"), reg, RT, down_providers={"Concentrate AI"}) is twin
 
 
 def test_a_tagged_fine_tune_leads_and_the_components_experts_stay_as_the_safety_net(W, R, RT):
@@ -625,3 +631,25 @@ def test_the_oct_dec_2026_models_are_served_where_the_author_assigned_them(R, RT
         rows = [m for m in R.models if m.name == name]
         assert [(m.provider, m.model_id) for m in rows] == [(provider, model_id)], name
         assert route(rows[0], RT) == ("concentrate" if provider == "Concentrate AI" else "openrouter")
+
+
+def test_canon_check_and_second_opinion_follow_canon_and_continuity_verification(W, R, RT):
+    # the restructured Canon and Continuity Verification page (2026-12-07, D64): Stage 1, the KNOW Primary Verifier, is
+    # the Canon Check; Stage 2, the cross-family THINK Adversarial Challenger, is the Canon Second Opinion
+    check, second, bible = W.by_step["19.3"], W.by_step["19.4"], W.by_step["19"]
+    assert [m.name for m in checker_models(second, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                               "GLM-5.4"]
+    # the challenger is cross-family to what it judges: the Canon Check and the Story Bible Builder lead on Gemini 4
+    for step in second.judges:
+        writer = experts(W.by_step[step], R)[0][1]
+        assert writer.name.startswith("Gemini 4") and choose_checker(second, writer, R, RT).name == "GPT-6.2 Sol"
+    # one dark lane for both, the bible's own: Fable Fusion (uncensored best-fit) first once every expert refused
+    assert check.mature_fallback == second.mature_fallback == bible.mature_fallback
+    for judge in (check, second):
+        writer = experts(bible, R)[0][1]
+        refused = {m.key for m in checker_models(judge, R, RT)}
+        assert choose_checker(judge, writer, R, RT, mature=True, refused=refused).name == (
+            "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP")
+    # the lock stays where it was: the Author's gate after the Second Opinion, before the Outline
+    assert second.gate_after == "Story Bible lock (Author)" and check.gate_after is None
+    assert second.flow_order == check.flow_order + 1 < W.by_step["20"].flow_order

@@ -1355,10 +1355,11 @@ components:
   - '19'
   - NEW-01
   candidates:
-    primary: MiMo-V2.6-Pro (least-gap — not parity)
-    comparable: GPT-6.1 Sol
-    fallback: DeepSeek V4 Pro 0813
-  mature_fallback: Venice Uncensored
+    primary: Gemini 4 Carbon (strict scope)
+    comparable: Kimi K3.1 Pro
+    fallback: Muse Wonder, MiniMax M4, Hy4
+  mature_fallback: DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Qwen4 35B A3B, DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking,
+    Mistral Large 4
 - step: '19.4'
   name: Canon Second Opinion
   database_name: Canon Challenger
@@ -1376,9 +1377,11 @@ components:
   - '19.3'
   - '19'
   candidates:
-    primary: Muse Wonder
-    comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
-  mature_fallback: Venice Uncensored
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship manuscripts)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4
+  mature_fallback: DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Qwen4 35B A3B, DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking,
+    Mistral Large 4
 - step: '20'
   name: Outline
   database_name: Outline Generator (Narrative Outliner)
