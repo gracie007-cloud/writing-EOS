@@ -208,8 +208,8 @@ def test_plot_selector_follows_the_plot_selector_page(W, R, RT):
     assert pp.gate_after is None and "structure" in W.by_step["15"].gate_after      # the Author approves it there
     assert [m.name for m in writer_models(pp, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
                                                           "GLM-5.4"]
-    # its dark lane: the 40B Deckard and the 48B Savant-Commander are Hugging Face only, so Fable-Fusion on
-    # Featherless AI is the one the app can call
+    # its dark lane: the 40B Deckard is Hugging Face only and Qwen4 35B A3B is clean, so Fable-Fusion on
+    # Featherless AI is the one the app can call (D69)
     lane = R.resolve_all(pp.mature_fallback)
     assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
     dark = writer_models(pp, R, RT, mature=True)
@@ -732,3 +732,19 @@ def test_the_story_advisor_never_certifies_itself(W, R, RT):
     assert chk.judges == ["0.5"] and chk.runs == adv.runs == "cross_cutting" and chk.flow_order is None
     assert choose_checker(chk, experts(adv, R)[0][1], R, RT).name == "Gemini 4 Carbon"
     assert "dates, ages, elapsed time, travel math and entity IDs" in chk.code
+
+
+def test_plot_selector_follows_the_act_structure_recommender(W, R, RT):
+    # the restructured Act Structure Recommender page (2026-12-07, D69) is the Plot Selector: the book's act structure,
+    # which the Outline reads; the THINK line stands and the dark lane takes the Author's order
+    pp = W.by_step["23"]
+    assert "23" in W.by_step["20"].needs
+    assert [m.name for m in writer_models(pp, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                          "GLM-5.4"]
+    assert pp.mature_fallback.split(", ") == [
+        "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking", "Qwen4 35B A3B",
+        "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
+    # the placement after the Blueprint is recorded, not applied: it still runs before the Narrative Blueprint
+    assert pp.flow_order < W.by_step["NEW-34"].flow_order < W.by_step["20"].flow_order
+    # no checker of it runs on its writer's primary (P8)
+    assert same_model_report(W, R) == []
