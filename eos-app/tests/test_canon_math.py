@@ -51,6 +51,6 @@ def test_findings_follow_the_pages_schema_and_never_confirm_an_error():
     assert f["confidence"] == "HIGH" and f["canon_rule"]["source_artifact"] == "Story Bible"
 
 
-def test_the_checks_are_a_code_part_of_canon_check_and_both_chapter_checks():
+def test_the_checks_are_a_code_part_of_every_canon_check():
     w = load_components()
-    assert {c.step for c in w.components if LABEL in (c.code or [])} == {"19.3", "30", "33"}
+    assert {c.step for c in w.components if LABEL in (c.code or [])} == {"19.3", "30", "33", "NEW-35", "NEW-37"}

@@ -368,6 +368,38 @@ components:
     - '19.4'
     - '19.3'
     - '19'
+  NEW-34:
+    needs:
+    - '8'
+    - '13.4'
+    - '14'
+    - '23'
+    - '10.5'
+    - NEW-30
+    - NEW-04
+    - NEW-31
+    - '19'
+    - NEW-33
+  NEW-35:
+    needs:
+    - NEW-34
+    code:
+    - dates, ages, elapsed time, travel math and entity IDs
+    judges:
+    - NEW-34
+    - '19'
+  NEW-36:
+    needs:
+    - NEW-35
+    judges:
+    - NEW-34
+  NEW-37:
+    needs:
+    - '0.5'
+    code:
+    - dates, ages, elapsed time, travel math and entity IDs
+    judges:
+    - '0.5'
   '20':
     needs:
     - '2'
@@ -377,6 +409,7 @@ components:
     - NEW-31
     - '19'
     - '19.4'
+    - NEW-34
   NEW-32:
     needs:
     - '20'

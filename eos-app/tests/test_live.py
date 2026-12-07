@@ -210,3 +210,15 @@ def test_a_canon_change_reopens_the_audit_and_marks_what_it_reaches(tmp_path):
 def test_a_canon_change_needs_the_canon_to_exist(tmp_path):
     with pytest.raises(live.LiveError, match="has not run yet"):
         live.canon_change(tmp_path, "new bible", "a reason")
+
+
+def test_the_queue_lists_waiting_gates_and_what_a_canon_change_left_to_review(tmp_path):
+    state = live.load_state(tmp_path)
+    for s in ("18", "19", "19.3", "19.4", "NEW-33", "20"):
+        state["outputs"][s], state["parsed"][s], state["results"][s] = f"out {s}", {}, {"component": s}
+    live.save_state(tmp_path, state)
+    live.canon_change(tmp_path, "new bible", "a reason")
+    q = live.author_queue(tmp_path)
+    assert {"kind": "review", "step": "20", "decision": "review Outline after a canon change",
+            "label": "UNRESOLVED_QUESTION", "blocking": []} in q
+    assert all(i["label"] == "UNRESOLVED_QUESTION" for i in q)

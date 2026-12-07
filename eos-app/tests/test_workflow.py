@@ -28,15 +28,15 @@ def raw():
 
 # ---------- the registry ----------
 
-def test_all_134_components_load(W):
-    assert len(W.components) == 134
-    assert len({c.step for c in W.components}) == 134
-    assert len({c.name for c in W.components}) == 134
+def test_all_138_components_load(W):
+    assert len(W.components) == 138
+    assert len({c.step for c in W.components}) == 138
+    assert len({c.name for c in W.components}) == 138
 
 
-def test_flow_order_is_1_to_128_and_word_count_has_none(W):
+def test_flow_order_is_1_to_131_and_word_count_has_none(W):
     orders = sorted(c.flow_order for c in W.components if c.flow_order is not None)
-    assert orders == list(range(1, 129))
+    assert orders == list(range(1, 132))
     assert W.by_step["PROP-02"].flow_order is None
 
 
@@ -263,7 +263,7 @@ def test_the_whole_book_stops_at_every_gate(W):
     approved.add(lock.step)                                 # every chapter is locked
     run_book()
     assert all(c.step in done for c in W.ordered() if c.runs == "sequence")
-    assert len(stops) == len(book_gates) + len(chapters) == 22
+    assert len(stops) == len(book_gates) + len(chapters) == 23
     assert not any(s.startswith("Author runs") for s in stops)       # no step waits on an on-demand tool
     assert stops[:4] == ["Author confirms manuscript type", "Author approves the genre", "Author picks the pen name",
                          "Author approves the adapted premise"]
@@ -299,8 +299,8 @@ def test_the_subtext_check_runs_only_when_the_second_opinion_flags_it(W):
     assert passed_over(W, done, approved, flagged={"NEW-33"}) == []
     # run or passed over, the Story Bible lock still holds the Outline until the Author approves it
     done.add("NEW-33")
-    assert "20" not in [c.step for c in next_to_run(W, done, approved)]
-    assert "20" in [c.step for c in next_to_run(W, done, approved | {"NEW-33"})]
+    assert "NEW-34" not in [c.step for c in next_to_run(W, done, approved)]
+    assert "NEW-34" in [c.step for c in next_to_run(W, done, approved | {"NEW-33"})]
     assert next_to_run(W, done, approved, chapter=1, flagged={"NEW-33"}) == [] or all(
         c.runs == "per_chapter" for c in next_to_run(W, done, approved, chapter=1, flagged={"NEW-33"}))
 
@@ -321,3 +321,14 @@ def test_a_canon_change_reaches_everything_that_reads_the_bible_and_reopens_its_
     assert {"19.3", "19.4", "NEW-33", "20", "NEW-32", "30", "33"} <= set(reach)
     assert "19" not in reach and "18" not in reach and "NEW-04" not in reach    # upstream is untouched
     assert [c.step for c in audit_chain(W, "19")] == ["19.3", "19.4", "NEW-33"]
+
+
+def test_the_author_decision_queue_names_what_holds_the_work(W):
+    # the Narrative Director page's Author Decision Queue, in the engine (D68)
+    from eos_app.workflow import decision_queue
+    done = _up_to(W, "20")                                   # everything before the Outline
+    approved = {g.step for g, _ in gates(W) if g.step in done and g.step != "NEW-36"}
+    q = decision_queue(W, done, approved)
+    assert [(i["kind"], i["step"], i["decision"]) for i in q] == [("gate", "NEW-36", "Blueprint approval (Author)")]
+    assert q[0]["label"] == "UNRESOLVED_QUESTION" and q[0]["blocking"] == ["20", "NEW-14"]     # the Outline and Fiction Tropes wait on it
+    assert decision_queue(W, done, approved | {"NEW-36"}) == []

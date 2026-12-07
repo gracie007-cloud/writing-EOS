@@ -45,7 +45,7 @@ from .library import load_map, load_pool
 from .prompts import DECISIONS, PromptError, build_prompt, check_agent, guard_path, load_agents, show_prompt
 from .registry import load_models
 from .router import RoutingError, load_routing, route, unusable, writer_models
-from .workflow import audit_chain, impact_of, load_components, run_plan, waiting_on
+from .workflow import audit_chain, decision_queue, impact_of, load_components, run_plan, waiting_on
 
 FLAG = "possible_exception"   # the answer key with which a check asks for the check that runs when flagged (D65)
 
@@ -462,6 +462,17 @@ def canon_change(project, text: str, reason: str, step: str = "19") -> dict:
     return event
 
 
+def author_queue(project) -> list:
+    """The Author Decision Queue for a project (D68): the gates and tools that hold the work, then every output a
+    Canon Change Event marked for review. Each item is labelled UNRESOLVED_QUESTION until the Author answers."""
+    state = load_state(project)
+    w = load_components()
+    items = decision_queue(w, set(state["outputs"]), set(state["approved"]))
+    items += [{"kind": "review", "step": s, "decision": f"review {w.by_step[s].name} after a canon change",
+               "label": "UNRESOLVED_QUESTION", "blocking": []} for s in state.get("stale", [])]
+    return items
+
+
 # --- the page -----------------------------------------------------------------------------------------------------
 
 def render_html(project, state, order, status) -> str:
@@ -587,6 +598,7 @@ def main(argv) -> int:
     p.add_argument("--gate", required=True, help="the step the gate follows, such as 2")
     p.add_argument("--set", action="append", help="a decision, name=value (manuscript_type, genre_path, pen_name, "
                                                   "adapted_premise)")
+    sub.add_parser("queue", help="what is waiting on you").add_argument("--project", required=True)
     k = sub.add_parser("canon-change", help="an approved change to canon: re-audit it and mark what it reaches")
     k.add_argument("--project", required=True)
     k.add_argument("--file", required=True, help="the changed canon (by default the Story Bible)")
@@ -627,6 +639,9 @@ def main(argv) -> int:
             guard_path(x.file)
             cleared = alternative(x.project, x.step, Path(x.file).read_text(encoding="utf-8"))
             print("taken; these run again:", ", ".join(cleared) or "nothing")
+        elif x.cmd == "queue":
+            for it in author_queue(x.project) or [{"decision": "nothing is waiting on you", "blocking": []}]:
+                print("-", it["decision"], ("| holds: " + ", ".join(it["blocking"])) if it["blocking"] else "")
         elif x.cmd == "canon-change":
             guard_path(x.file)
             ev = canon_change(x.project, Path(x.file).read_text(encoding="utf-8"), x.reason, x.step)

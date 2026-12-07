@@ -264,6 +264,28 @@ def needs_author_run(w: Workflow, done: set, approved=(), chapter: int | None = 
     return held
 
 
+def decision_queue(w: Workflow, done: set, approved=()) -> list:
+    """The Author Decision Queue (the Narrative Director page, D68): every call that is the Author's and holds the
+    book's work now, in Flow Order. A gate whose step is done and not approved, with the components it holds back
+    (their inputs are done; only the gate stops them); and an on-demand tool the queue cannot start without. Each is
+    an UNRESOLVED_QUESTION until the Author answers: the engine recommends nothing and settles nothing here."""
+    items = []
+    for g in w.ordered():
+        if not g.gate_after or is_chapter_gate(w, g) or g.step not in done or g.step in approved:
+            continue
+        held = [c.step for c in w.ordered() if c.runs == "sequence" and c.step not in done
+                and all(n in done for n in c.needs)
+                and any(x.step == g.step for x, _ in waiting_on(w, c, done, approved))]
+        items.append({"kind": "gate", "step": g.step, "decision": g.gate_after, "label": "UNRESOLVED_QUESTION",
+                      "blocking": held})
+    tools = {}
+    for c, tool in needs_author_run(w, done, approved):
+        tools.setdefault(tool.step, []).append(c.step)
+    items += [{"kind": "tool", "step": t, "decision": f"run {w.by_step[t].name}", "label": "UNRESOLVED_QUESTION",
+               "blocking": b} for t, b in tools.items()]
+    return items
+
+
 def gates(w: Workflow) -> list:
     """(component, gate) for every Author gate, in Flow Order."""
     return [(c, c.gate_after) for c in w.ordered() if c.gate_after]

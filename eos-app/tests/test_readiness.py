@@ -35,7 +35,7 @@ def names(rep, state):
 
 
 def test_every_component_has_a_state(rep):
-    assert rep["counts"] == {"ready": 128, "code": 6}
+    assert rep["counts"] == {"ready": 132, "code": 6}
 
 
 def test_media_components_run_now_their_models_have_ids(rep):
@@ -69,8 +69,9 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
     stopped = rep["outage"]["Concentrate AI"]
     per_chapter = {c.step for c in chapter_loop(W)}
     # Idea Intake's local fallback (Qwen4 35B A3B on OpenRouter) keeps it running, and Audience Comp Check leads on
-    # OpenRouter (Sonar Deep Research): 103, not 105; 104 with the Theme Selector (D57); 105 with the Function Map (D61); 106 with the Subtext Check (D65)
-    assert len(stopped) == 106 and sum(c.step in per_chapter for c in stopped) == 14
+    # OpenRouter (Sonar Deep Research): 103, not 105; 104 with the Theme Selector (D57); 105 with the Function Map (D61); 106 with the Subtext Check (D65); 110 with the
+    # Narrative Blueprint, its two checks and the Story Advisor Check (D68)
+    assert len(stopped) == 110 and sum(c.step in per_chapter for c in stopped) == 14
     assert [len(rep["outage"][p]) for p in ("OpenRouter", "Featherless AI", "Comfy Cloud")] == [0, 0, 5]
     # media is called on Comfy Cloud first (the Author, 2026-11-25), so these have no expert elsewhere; Sound Effects
     # falls back to ElevenLabs SFX v3 (the Author, 2026-11-27)
@@ -85,7 +86,7 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
     # Claude Fable 5.2, so it adds one stopped component and no rescued one;
     # 37 once Fiction Tropes moved to GPT-6.2 Sol / DeepSeek V4 Pro 0813, D58; the Function Map, D61, leads on
     # GPT-6.2 Sol, so it adds one stopped component and no rescued one; so does the Subtext Check, D65, on Claude Fable 5.2)
-    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 106 - 37
+    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 110 - 37
 
 
 def test_open_items_are_named(rep, W):
@@ -97,4 +98,4 @@ def test_open_items_are_named(rep, W):
     assert "No route for mature material" not in text
     assert ("Mature tier: 62 models, 63 routes (Featherless AI 61, OpenRouter 2), fitted to 212 subgenres · "
             "40 fine-tune bases recorded, never called") in text
-    assert "Concentrate AI: 106 components (14 of them run in every chapter)" in text
+    assert "Concentrate AI: 110 components (14 of them run in every chapter)" in text
