@@ -124,15 +124,18 @@ def test_no_checker_shares_its_primary_with_what_it_judges(W, R):
 
 def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     evaluators = [c for c in W.components if c.is_evaluation]
-    assert len(evaluators) == 29                # Act Structure Review (D70), the two Character Changes Log checks (D71)
+    assert len(evaluators) == 30                # Act Structure Review (D70), the two Character Changes Log checks (D71),
+    # the Structure Check (D78)
     assert {c.step for c in evaluators if c.mature_fallback is None} == {"NEW-20", "NEW-25"}   # left open
     # the Canon Check, its Second Opinion and the Subtext Check carry the Canon and Continuity Verification page's dark
     # lane (D64, D65)
     assert {c.step for c in evaluators if c.mature_fallback and c.mature_fallback != "Venice Uncensored"} == {
-        "19.3", "19.4", "NEW-33"}
+        "19.3", "19.4", "NEW-33", "NEW-44"}
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored", (
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Qwen4 35B A3B, "
-            "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Mistral Large 4")}
+            "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Mistral Large 4"), (
+        "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, "
+            "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4")}   # D78, the page's order
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
     # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76)
@@ -815,7 +818,7 @@ def test_rewrite_is_the_controlled_revision_and_its_checks_verify_it(W, R, RT):
     rw, cont, style = (W.by_step[s] for s in ("35", "33", "34"))
     assert [m.name for m in writer_models(rw, R, RT)] == ["Claude Fable 5.2", "Qwen4-Max", "MiMo-V2.6 Pro",
                                                           "MiniMax M4", "Qwen4 35B A3B"]
-    assert rw.runs == "on_failure" and rw.jev == "advises" and rw.needs == ["33", "34"]
+    assert rw.runs == "on_failure" and rw.jev == "advises" and rw.needs == ["33", "34", "NEW-44"]
     assert rw.mature_fallback.split(", ") == [
         "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking",
         "DavidAU/Qwen3.5-9B-The-Deckard-Pro-Writer-Uncensored-Heretic", "TheDrummer/UnslopNemo-12B-v4.1",
@@ -886,3 +889,21 @@ def test_arc_beats_unfolds_the_arc_spec_chapter_by_chapter_on_the_outline(W, R, 
     assert choose_writer(beats, R, RT, down_providers={"Concentrate AI"}).name == "Amazon Ergo"
     check = W.by_step["21"]
     assert "20.1" in check.judges and choose_checker(check, experts(beats, R)[0][1], R, RT).name == "Gemini 4 Carbon"
+
+
+def test_structure_check_audits_the_draft_read_only_before_the_rewrite(W, R, RT):
+    # the restructured Prose Structural Auditor page (2026-12-07, D78): a new per-chapter check on the THINK line,
+    # after the Voice and Style Check and before the Rewrite, which reads its findings; never on the drafter (P8)
+    audit, draft = W.by_step["NEW-44"], W.by_step["32"]
+    assert (audit.name, audit.phase, audit.runs, audit.gate_after) == ("Structure Check", "K", "per_chapter", None)
+    assert W.by_step["34"].flow_order + 1 == audit.flow_order == W.by_step["35"].flow_order - 1
+    assert audit.needs == ["32", "15", "27", "19"] and audit.judges == ["32", "35", "37", "38"]
+    assert [m.name for m in checker_models(audit, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                              "GLM-5.4", "Amazon Ergo"]
+    lead = experts(draft, R)[0][1]
+    assert choose_checker(audit, lead, R, RT).name == "GPT-6.2 Sol" != lead.name
+    assert choose_checker(audit, lead, R, RT, down_providers={"Concentrate AI"}).name == "Amazon Ergo"
+    assert audit.mature_fallback.split(", ")[1:] == ["Qwen4 35B A3B",
+                                                      "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP",
+                                                      "Mistral Large 4"]
+    assert same_model_report(W, R) == []

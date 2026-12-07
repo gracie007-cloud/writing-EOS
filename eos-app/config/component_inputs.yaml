@@ -560,10 +560,25 @@ components:
     - '38'
     - '38.3'
     - NEW-05b
+  NEW-44:
+    needs:
+    - '32'
+    - '15'
+    - '27'
+    - '19'
+    code:
+    - structural audit report checks
+    - prose rhythm and density metrics
+    judges:
+    - '32'
+    - '35'
+    - '37'
+    - '38'
   '35':
     needs:
     - '33'
     - '34'
+    - NEW-44
     code:
     - auto-fail checks
     - craft measures
@@ -572,6 +587,7 @@ components:
     needs:
     - '33'
     - '34'
+    - NEW-44
     code:
     - auto-fail checks
     - craft measures

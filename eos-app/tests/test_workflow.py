@@ -28,15 +28,15 @@ def raw():
 
 # ---------- the registry ----------
 
-def test_all_144_components_load(W):
-    assert len(W.components) == 144
-    assert len({c.step for c in W.components}) == 144
-    assert len({c.name for c in W.components}) == 144
+def test_all_145_components_load(W):
+    assert len(W.components) == 145
+    assert len({c.step for c in W.components}) == 145
+    assert len({c.name for c in W.components}) == 145
 
 
-def test_flow_order_is_1_to_137_and_word_count_has_none(W):
+def test_flow_order_is_1_to_138_and_word_count_has_none(W):
     orders = sorted(c.flow_order for c in W.components if c.flow_order is not None)
-    assert orders == list(range(1, 138))
+    assert orders == list(range(1, 139))
     assert W.by_step["PROP-02"].flow_order is None
 
 
@@ -147,7 +147,7 @@ def test_chapter_loop_matches_the_chapter_pipeline(W):
     assert [c.name for c in chapter_loop(W)] == [
         "Chapter Brief", "Cast Picks", "World Picks", "Scene Plan", "Setting Notes",
         "Character State", "Character Direction", "Character Notes", "Timeline Check", "Scene Plan Fix", "First Draft",
-        "Continuity Check", "Voice and Style Check", "Rewrite", "Polish", "Character Changes Log",
+        "Continuity Check", "Voice and Style Check", "Structure Check", "Rewrite", "Polish", "Character Changes Log",
         "Change Plausibility Check", "Change Canon Check", "Character Direction Fix", "Chapter Summary"]
 
 
