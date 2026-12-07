@@ -40,7 +40,7 @@ def test_the_shipped_file_is_exactly_what_the_tool_builds(current, inputs, rows,
 def test_the_export_uses_the_databases_own_columns_and_words(rows):
     assert list(rows[0]) == sync.COLUMNS
     assert row(rows, "33") == {
-        "Step": "33", "Component": "Chronology Check 2", "App Name": "Continuity Check", "Flow Order": "90",
+        "Step": "33", "Component": "Chronology Check 2", "App Name": "Continuity Check", "Flow Order": "91",
         "Phase": "K · Chapters", "Runs": "Per chapter", "Task Type": "Verdict / Check", "Swarm Tier": "Full",
         "Jev Model": "jev-1.14.0", "Author Gate After": "", "Category": "Prose Writing",
         "Frontier Model": "Gemini 4 Carbon",

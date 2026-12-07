@@ -127,10 +127,10 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored"}
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
         "1", "1.1", "2", "4.1", "5", "9", "10", "11", "15", "19", "20", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
-            "25", "NEW-14", "NEW-30", "NEW-31"}
+            "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -343,7 +343,30 @@ def test_outline_follows_the_outline_generator(W, R, RT):
     assert [m.name for m in writer_models(outline, R, RT, mature=True)] == [
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP",
         "DavidAU/Qwen3.5-21B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking"]
-    assert outline.needs == ["19.4", "NEW-31"] and outline.runs == "sequence"
+    # D63: the page's upstream inputs: Story Setup (Narrative Builder and Manuscript Type), the Genre Pack, Plot Blueprint,
+    # the Plot Selector (act structure), the Function Map, the Story Bible and its lock
+    assert outline.needs == ["2", "4.1", "8", "23", "NEW-31", "19", "19.4"] and outline.runs == "sequence"
+    assert W.by_step["23"].flow_order < outline.flow_order < W.by_step["22.5"].flow_order
+
+
+def test_outline_runs_in_two_phases_and_the_author_locks_it_before_chapters(W, R, RT):
+    # the Narrative Outliner applied (2026-12-07, D63): Outline is Phase 1 (macro arc, state transitions, 10-gate
+    # audit); Outline Ledgers is Phase 2, the page's MEASURE lane, emitting the 10-ledger package right after it
+    ledgers, outline = W.by_step["NEW-32"], W.by_step["20"]
+    assert (ledgers.name, ledgers.phase, ledgers.runs, ledgers.needs) == ("Outline Ledgers", "J", "sequence", ["20"])
+    assert ledgers.flow_order == outline.flow_order + 1 and ledgers.gate_after is None
+    assert [m.name for m in writer_models(ledgers, R, RT)] == ["GPT-6.2 Sol", "Muse Ember", "Hy4 Flash", "GPT-6 Luna",
+                                                               "Solar Mini 4"]
+    # serializing a dark outline must not be refused: it carries the Outliner's own dark lane
+    assert ledgers.mature_fallback == outline.mature_fallback
+    assert writer_models(ledgers, R, RT, mature=True) == writer_models(outline, R, RT, mature=True)
+    # the outline steps after it read the package, not Phase 1
+    assert all(W.by_step[s].needs == ["NEW-32"] for s in ("20.1", "20.2", "22"))
+    # the lock: the audited, revised outline, after the Scorecard and before the chapter stage
+    rev = W.by_step["21.2"]
+    assert rev.gate_after == "Outline lock (Author)"
+    assert W.by_step["21.1"].flow_order < rev.flow_order < W.by_step["22.6"].flow_order < W.by_step["22.5"].flow_order
+    assert not any(c.gate_after for c in W.ordered() if outline.flow_order <= c.flow_order < rev.flow_order)
 
 
 def test_function_map_is_new_and_follows_the_narrative_function_formulator(W, R, RT):

@@ -35,7 +35,7 @@ def names(rep, state):
 
 
 def test_every_component_has_a_state(rep):
-    assert rep["counts"] == {"ready": 126, "code": 6}
+    assert rep["counts"] == {"ready": 127, "code": 6}
 
 
 def test_media_components_run_now_their_models_have_ids(rep):
