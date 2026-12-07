@@ -139,7 +139,7 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
         "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "15", "19", "20", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
             "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38", "36",
-            "NEW-42", "NEW-43"}
+            "NEW-42", "NEW-43", "35"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -804,4 +804,23 @@ def test_character_direction_runs_before_character_notes_and_its_fix_only_on_a_f
         "DavidAU/MN-CaptainErisNebula-Chimera-v1.1-THINKING-ClaudeOpus4.5-12B-heretic-uncensored", "Grok 4.7"]
     assert "NEW-42" in timeline.needs and "NEW-42" in timeline.judges
     assert choose_checker(timeline, experts(direct, R)[0][1], R, RT).name != "Claude Fable 5.2"      # P8
+    assert same_model_report(W, R) == []
+
+
+def test_rewrite_is_the_controlled_revision_and_its_checks_verify_it(W, R, RT):
+    # the restructured Controlled Revision page (2026-12-07, D74): the EXPERIENCE Team Lead makes the smallest
+    # authorized edits under a locked contract; the checks that sent the chapter back verify the pass, on their own
+    # lines (P8); code holds the contract, the diff and the negative constraints
+    rw, cont, style = (W.by_step[s] for s in ("35", "33", "34"))
+    assert [m.name for m in writer_models(rw, R, RT)] == ["Claude Fable 5.2", "Qwen4-Max", "MiMo-V2.6 Pro",
+                                                          "MiniMax M4", "Qwen4 35B A3B"]
+    assert rw.runs == "on_failure" and rw.jev == "advises" and rw.needs == ["33", "34"]
+    assert rw.mature_fallback.split(", ") == [
+        "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking",
+        "DavidAU/Qwen3.5-9B-The-Deckard-Pro-Writer-Uncensored-Heretic", "TheDrummer/UnslopNemo-12B-v4.1",
+        "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP", "Mistral Large 4"]
+    lead = experts(rw, R)[0][1]
+    assert "35" in cont.judges and "35" in style.judges
+    assert choose_checker(cont, lead, R, RT).name != "Claude Fable 5.2"
+    assert choose_checker(style, lead, R, RT).name != "Claude Fable 5.2"
     assert same_model_report(W, R) == []

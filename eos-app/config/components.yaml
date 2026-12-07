@@ -2010,9 +2010,13 @@ components:
   code:
   - auto-fail checks
   - craft measures
+  - revision contract, diff and constraint checks
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2 (or Claude Opus 5.5)
+    comparable: Qwen4-Max
+    fallback: MiMo-V2.6 Pro, MiniMax M4, Qwen4 35B A3B
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.5-9B-The-Deckard-Pro-Writer-Uncensored-Heretic,
+    TheDrummer/UnslopNemo-12B-v4.1, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4
 - step: '37'
   name: Polish
   database_name: Prose Refinement (seven levels)
