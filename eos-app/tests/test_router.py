@@ -138,7 +138,8 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
         "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "15", "19", "20", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
-            "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38", "36"}
+            "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38", "36",
+            "NEW-42", "NEW-43"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -775,10 +776,32 @@ def test_character_changes_log_follows_the_character_state_delta_analyst(W, R, R
         "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking", "Qwen4 35B A3B",
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
     assert log.jev == "advises" and log.needs == ["37", "19"] and log.runs == feel.runs == canon.runs == "per_chapter"
-    assert log.flow_order + 1 == feel.flow_order == canon.flow_order - 1 == summary.flow_order - 2
+    assert log.flow_order + 1 == feel.flow_order == canon.flow_order - 1 == summary.flow_order - 3
     assert feel.judges == canon.judges == ["36"] and summary.needs == ["36", "NEW-40", "NEW-41"]
     lead = experts(log, R)[0][1]
     assert choose_checker(feel, lead, R, RT).name == "Claude Fable 5.2"
     assert choose_checker(canon, lead, R, RT).name == "Gemini 4 Carbon"
     assert feel.mature_fallback == canon.mature_fallback == "Venice Uncensored"
+    assert same_model_report(W, R) == []
+
+
+def test_character_direction_runs_before_character_notes_and_its_fix_only_on_a_failed_delta_check(W, R, RT):
+    # the restructured Character Director page (2026-12-07, D73): EXPERIENCE line directs each character per scene
+    # from the latest approved delta; Character Notes reads the brief; Timeline Check is its KNOW partner; when a
+    # delta check fails, the Fix diagnoses the discrepancy before the Chapter Summary (no silent identity mutation)
+    state, direct, notes, timeline = (W.by_step[s] for s in ("27.5", "NEW-42", "28", "30"))
+    fix, canon, summary = (W.by_step[s] for s in ("NEW-43", "NEW-41", "36.5"))
+    assert state.flow_order + 1 == direct.flow_order == notes.flow_order - 1
+    assert canon.flow_order + 1 == fix.flow_order == summary.flow_order - 1
+    assert direct.needs == ["24", "27", "27.5", "19"] and notes.needs == ["27.5", "NEW-42"]
+    assert fix.needs == ["NEW-40", "NEW-41"] and fix.gate_after is None
+    assert (direct.runs, fix.runs, direct.jev, fix.jev) == ("per_chapter", "on_failure", "advises", "advises")
+    line = ["Claude Fable 5.2", "Qwen4-Max", "MiMo-V2.6 Pro", "MiniMax M4", "Qwen4 35B A3B"]
+    assert [m.name for m in writer_models(direct, R, RT)] == [m.name for m in writer_models(fix, R, RT)] == line
+    assert direct.mature_fallback == fix.mature_fallback and direct.mature_fallback.split(", ") == [
+        "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking",
+        "DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking",
+        "DavidAU/MN-CaptainErisNebula-Chimera-v1.1-THINKING-ClaudeOpus4.5-12B-heretic-uncensored", "Grok 4.7"]
+    assert "NEW-42" in timeline.needs and "NEW-42" in timeline.judges
+    assert choose_checker(timeline, experts(direct, R)[0][1], R, RT).name != "Claude Fable 5.2"      # P8
     assert same_model_report(W, R) == []

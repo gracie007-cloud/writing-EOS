@@ -496,14 +496,24 @@ components:
     needs:
     - '24'
     - '27'
+  NEW-42:
+    needs:
+    - '24'
+    - '27'
+    - '27.5'
+    - '19'
+    code:
+    - direction brief inheritance and knowledge checks
   '28':
     needs:
     - '27.5'
+    - NEW-42
   '30':
     needs:
     - '27'
     - '28'
     - '29'
+    - NEW-42
     - '19'
     code:
     - dates, ages, elapsed time, travel math and entity IDs
@@ -511,6 +521,7 @@ components:
     - '27'
     - '28'
     - '29'
+    - NEW-42
   '31':
     needs:
     - '30'
@@ -578,6 +589,10 @@ components:
     - '19'
     judges:
     - '36'
+  NEW-43:
+    needs:
+    - NEW-40
+    - NEW-41
   '36.5':
     needs:
     - '36'
