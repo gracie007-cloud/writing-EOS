@@ -330,7 +330,8 @@ def test_worldbuilding_and_world_picks_follow_the_worldbuilding_selector(W, R, R
 
 
 def test_outline_follows_the_outline_generator(W, R, RT):
-    # the restructured Outline Generator (2026-12-06, D60): a THINK compiler, not an ideation step
+    # the restructured Outline Generator (2026-12-06, D60) and Narrative Outliner (2026-12-07, D62): a THINK
+    # compiler, not an ideation step; D62 left the routed line and the dark lane as they were
     outline = W.by_step["20"]
     assert [m.name for m in writer_models(outline, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
                                                                "GLM-5.4"]
