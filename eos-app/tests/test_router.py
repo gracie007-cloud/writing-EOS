@@ -124,10 +124,12 @@ def test_no_checker_shares_its_primary_with_what_it_judges(W, R):
 
 def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     evaluators = [c for c in W.components if c.is_evaluation]
-    assert len(evaluators) == 22
+    assert len(evaluators) == 23
     assert {c.step for c in evaluators if c.mature_fallback is None} == {"NEW-20", "NEW-25"}   # left open
-    # the Canon Check and its Second Opinion carry the Canon and Continuity Verification page's dark lane (D64)
-    assert {c.step for c in evaluators if c.mature_fallback and c.mature_fallback != "Venice Uncensored"} == {"19.3", "19.4"}
+    # the Canon Check, its Second Opinion and the Subtext Check carry the Canon and Continuity Verification page's dark
+    # lane (D64, D65)
+    assert {c.step for c in evaluators if c.mature_fallback and c.mature_fallback != "Venice Uncensored"} == {
+        "19.3", "19.4", "NEW-33"}
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored", (
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Qwen4 35B A3B, "
             "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Mistral Large 4")}
@@ -284,7 +286,7 @@ def test_story_bible_follows_the_story_bible_generator(W, R, RT):
     lane = R.resolve_all(sb.mature_fallback)
     assert [m.name for m in lane if mature_ok(m, RT)] == ["DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
     # the page's Author Final Canon Lock is the existing gate after the Canon Challenger
-    assert sb.gate_after is None and W.by_step["19.4"].gate_after == "Story Bible lock (Author)"
+    assert sb.gate_after is None and W.by_step["NEW-33"].gate_after == "Story Bible lock (Author)"
 
 
 def test_style_card_follows_the_literary_style_selector(W, R, RT):
@@ -650,6 +652,25 @@ def test_canon_check_and_second_opinion_follow_canon_and_continuity_verification
         refused = {m.key for m in checker_models(judge, R, RT)}
         assert choose_checker(judge, writer, R, RT, mature=True, refused=refused).name == (
             "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP")
-    # the lock stays where it was: the Author's gate after the Second Opinion, before the Outline
-    assert second.gate_after == "Story Bible lock (Author)" and check.gate_after is None
-    assert second.flow_order == check.flow_order + 1 < W.by_step["20"].flow_order
+    # the lock moved after the optional Subtext Check (D65), still before the Outline
+    assert second.gate_after is None and check.gate_after is None
+    assert W.by_step["NEW-33"].gate_after == "Story Bible lock (Author)"
+    assert second.flow_order == check.flow_order + 1 == W.by_step["NEW-33"].flow_order - 1 < W.by_step["20"].flow_order
+
+
+def test_subtext_check_and_the_chapter_checks_follow_canon_and_continuity_verification(W, R, RT):
+    # D65: Stage 2b of Canon and Continuity Verification is the Subtext Check, after the Second Opinion
+    sub, second = W.by_step["NEW-33"], W.by_step["19.4"]
+    assert (sub.name, sub.database_name, sub.runs, sub.phase) == ("Subtext Check", "Canon Exception Adjudicator",
+                                                                   "when_flagged", "I")
+    assert [m.name for m in checker_models(sub, R, RT)] == ["Claude Fable 5.2", "Qwen4-Max", "MiniMax M4",
+                                                            "MiMo-V2.6 Pro"]
+    for step in sub.judges:                                  # nothing it judges leads on its models (P8)
+        writer = experts(W.by_step[step], R)[0][1]
+        assert choose_checker(sub, writer, R, RT).name == "Claude Fable 5.2"
+    assert sub.mature_fallback == second.mature_fallback == W.by_step["19.3"].mature_fallback
+    assert same_model_report(W, R) == []
+    # the arithmetic checks are code: on the Bible, the scene briefs and the draft, each read against the Bible
+    label = "dates, ages, elapsed time, travel math and entity IDs"
+    for step in ("19.3", "30", "33"):
+        assert label in W.by_step[step].code and "19" in W.by_step[step].needs

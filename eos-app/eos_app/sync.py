@@ -32,7 +32,8 @@ TASK = {"Synthesis": "synthesis", "Extraction": "extraction", "Ideation": "ideat
         "Prose": "prose", "Prose + Verdict": "prose_verdict", "Media generation": "media",
         "No LLM (Code)": "code", "Deterministic tooling": "code"}
 RUNS = {"In sequence": "sequence", "Per chapter": "per_chapter", "Per chapter · only on a failed check": "on_failure",
-        "On demand": "on_demand", "Cross-cutting": "cross_cutting"}
+        "On demand": "on_demand", "Cross-cutting": "cross_cutting",
+        "In sequence · only when flagged": "when_flagged"}
 JEV = {"settles": "jev-1.14.0", "advises": "jev-1.14.0 (decision support only)", "none": ""}
 NO_MODEL = "Deterministic tooling — no LLM"
 PHASES = {"A": "Intake", "B": "Stage 0", "C": "Naming", "D": "Characters", "E": "Stage 1", "F": "Stage 2",

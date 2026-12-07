@@ -7,7 +7,8 @@ import yaml
 
 from eos_app.blueprint import load_tables
 from eos_app.workflow import (COMPONENTS_PATH, OrderError, chapter_loop, check_order, display_name, gates, needs_author_run,
-                              is_chapter_gate, jev_role, load_components, next_to_run, run_plan, validate,
+                              is_chapter_gate, jev_role, load_components, next_to_run, passed_over, run_plan, validate,
+                              audit_chain, impact_of,
                               waiting_on)
 
 
@@ -27,15 +28,15 @@ def raw():
 
 # ---------- the registry ----------
 
-def test_all_133_components_load(W):
-    assert len(W.components) == 133
-    assert len({c.step for c in W.components}) == 133
-    assert len({c.name for c in W.components}) == 133
+def test_all_134_components_load(W):
+    assert len(W.components) == 134
+    assert len({c.step for c in W.components}) == 134
+    assert len({c.name for c in W.components}) == 134
 
 
-def test_flow_order_is_1_to_127_and_word_count_has_none(W):
+def test_flow_order_is_1_to_128_and_word_count_has_none(W):
     orders = sorted(c.flow_order for c in W.components if c.flow_order is not None)
-    assert orders == list(range(1, 128))
+    assert orders == list(range(1, 129))
     assert W.by_step["PROP-02"].flow_order is None
 
 
@@ -154,9 +155,10 @@ def test_canon_updates_come_after_the_chapter_lock(W):
     assert W.by_step["37"].flow_order < lock[0].flow_order < W.by_step["36"].flow_order
 
 
-def test_story_bible_lock_is_after_the_second_opinion(W):
+def test_story_bible_lock_is_after_the_subtext_check(W):
+    # D65: the lock follows the optional Subtext Check, which follows the Second Opinion
     g = next(g for g in gates(W) if "Story Bible lock" in g[1])
-    assert g[0].name == "Canon Second Opinion"
+    assert g[0].name == "Subtext Check" and g[0].needs == ["19.4"] and not g[0].gate_when_run
 
 
 # ---------- how each component runs: Swarm Tier and Jev (D18) ----------
@@ -231,6 +233,10 @@ def test_the_whole_book_stops_at_every_gate(W):
             if nxt:
                 done.add(nxt[0].step)
                 continue
+            over = passed_over(W, done, approved)           # nothing flagged the Subtext Check (D65)
+            if over:
+                done.add(over[0].step)
+                continue
             tools = needs_author_run(W, done, approved)
             if tools:                                       # the queue waits for the Author to run a tool (D45)
                 done.add(tools[0][1].step)
@@ -276,3 +282,42 @@ def test_planning_runs_ahead_but_drafting_waits_for_the_previous_chapters_lock(W
     held = waiting_on(W, W.by_step["32"], done, approved=book, chapter=2)
     assert [(g.gate_after, ch) for g, ch in held] == [("Chapter lock (Author)", 1)]
     assert "First Draft" in [c.name for c in next_to_run(W, done, approved=book | {("38", 1)}, chapter=2)]
+
+
+# ---------- D65: the optional Subtext Check and the Canon Change Event ----------
+
+def _up_to(W, step):
+    return {c.step for c in W.ordered() if c.flow_order < W.by_step[step].flow_order and c.runs == "sequence"}
+
+
+def test_the_subtext_check_runs_only_when_the_second_opinion_flags_it(W):
+    done = _up_to(W, "NEW-33")
+    approved = {g.step for g, _ in gates(W) if g.step in done}
+    assert next_to_run(W, done, approved) == []                       # never queued by itself
+    assert [c.step for c in passed_over(W, done, approved)] == ["NEW-33"]
+    assert [c.step for c in next_to_run(W, done, approved, flagged={"NEW-33"})] == ["NEW-33"]
+    assert passed_over(W, done, approved, flagged={"NEW-33"}) == []
+    # run or passed over, the Story Bible lock still holds the Outline until the Author approves it
+    done.add("NEW-33")
+    assert "20" not in [c.step for c in next_to_run(W, done, approved)]
+    assert "20" in [c.step for c in next_to_run(W, done, approved | {"NEW-33"})]
+    assert next_to_run(W, done, approved, chapter=1, flagged={"NEW-33"}) == [] or all(
+        c.runs == "per_chapter" for c in next_to_run(W, done, approved, chapter=1, flagged={"NEW-33"}))
+
+
+def test_a_check_that_runs_when_flagged_reads_one_component_and_its_gate_always_holds(W):
+    raw = yaml.safe_load(COMPONENTS_PATH.read_text(encoding="utf-8"))
+    sub = next(d for d in raw["components"] if d["step"] == "NEW-33")
+    sub["needs"] = ["19.4", "19.3"]
+    with pytest.raises(OrderError, match="runs when flagged"):
+        validate(raw)
+    sub["needs"], sub["gate_when_run"] = ["19.4"], True
+    with pytest.raises(OrderError, match="runs when flagged"):
+        validate(raw)
+
+
+def test_a_canon_change_reaches_everything_that_reads_the_bible_and_reopens_its_audit(W):
+    reach = [c.step for c in impact_of(W, "19")]
+    assert {"19.3", "19.4", "NEW-33", "20", "NEW-32", "30", "33"} <= set(reach)
+    assert "19" not in reach and "18" not in reach and "NEW-04" not in reach    # upstream is untouched
+    assert [c.step for c in audit_chain(W, "19")] == ["19.3", "19.4", "NEW-33"]

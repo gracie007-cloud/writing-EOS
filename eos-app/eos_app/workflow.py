@@ -21,8 +21,10 @@ from .blueprint import who_decides
 
 COMPONENTS_PATH = Path(__file__).resolve().parent.parent / "config" / "components.yaml"
 PHASES = "ABCDEFGHIJKLMN"
-RUNS = ("sequence", "per_chapter", "on_failure", "on_demand", "cross_cutting")
+RUNS = ("sequence", "per_chapter", "on_failure", "on_demand", "cross_cutting", "when_flagged")
 QUEUED = ("sequence", "per_chapter")          # what the engine queues by itself
+# when_flagged: an optional check in the book's sequence that runs only when the component it reads flags the
+# need for it (D65); otherwise it is passed over, and its gate, if it has one, is still the Author's.
 SWARM = {"full": 2, "light": 1, "none": 0}    # models working on one run of the component
 JEV = ("settles", "advises", "none")
 SLOTS = ("primary", "comparable", "fallback")   # a component's line of experts (a Mixture of Experts, D27)
@@ -119,6 +121,9 @@ def validate(raw: dict) -> Workflow:
                              f"and no other component does")
         if c.gate_when_run and not c.gate_after:
             raise OrderError(f"{c.name}: gate_when_run is set, but it has no gate")
+        if c.runs == "when_flagged" and (len(c.needs) != 1 or c.gate_when_run):
+            raise OrderError(f"{c.name}: a check that runs when flagged reads the one component that flags it, "
+                             f"and its gate holds whether it ran or not")
     orders = sorted(c.flow_order for c in comps if c.flow_order is not None)
     if orders != list(range(1, len(orders) + 1)):
         raise OrderError("Flow Order must run 1, 2, 3 … with no gaps or repeats")
@@ -183,9 +188,10 @@ def waiting_on(w: Workflow, c: Component, done: set, approved=(), chapter: int |
     return held
 
 
-def next_to_run(w: Workflow, done: set, approved=(), chapter: int | None = None) -> list:
+def next_to_run(w: Workflow, done: set, approved=(), chapter: int | None = None, flagged=()) -> list:
     """What the engine may start now, in Flow Order: components whose inputs are done and whose earlier gates are
-    approved. Tools and loops are not queued.
+    approved. Tools and loops are not queued; a check that runs when flagged is queued only when its step is in
+    `flagged` (see passed_over for the rest).
 
     Without `chapter`: the work done once for the book. `done` holds a step for finished work; a per-chapter step
     in it means that step is finished for every chapter. With `chapter`: that chapter's own work, where `done` also
@@ -195,9 +201,47 @@ def next_to_run(w: Workflow, done: set, approved=(), chapter: int | None = None)
     def finished(step):
         return step in done or (chapter is not None and (step, chapter) in done)
 
+    def queued(c):
+        return c.runs == kind or (chapter is None and c.runs == "when_flagged" and c.step in flagged)
+
     return [c for c in w.ordered()
-            if c.runs == kind and not finished(c.step) and all(finished(n) for n in c.needs)
+            if queued(c) and not finished(c.step) and all(finished(n) for n in c.needs)
             and not waiting_on(w, c, done, approved, chapter)]
+
+
+def passed_over(w: Workflow, done: set, approved=(), flagged=()) -> list:
+    """The checks that run when flagged whose turn has come without a flag: the component they read is done and
+    did not ask for them. The engine counts them as done (passed over), so the queue moves on to their gate."""
+    return [c for c in w.ordered()
+            if c.runs == "when_flagged" and c.step not in done and c.step not in flagged
+            and all(n in done for n in c.needs) and not waiting_on(w, c, done, approved)]
+
+
+def impact_of(w: Workflow, step: str) -> list:
+    """Every component that reads the step's output, directly or through others, in Flow Order: what a change to
+    that output reaches (the impact analysis of a Canon Change Event, D65)."""
+    reach, grew = {step}, True
+    while grew:
+        more = {c.step for c in w.components if c.step not in reach and reach & set(c.needs)}
+        reach |= more
+        grew = bool(more)
+    reach.discard(step)
+    return [c for c in w.ordered() if c.step in reach] + [c for c in w.components
+                                                           if c.step in reach and c.flow_order is None]
+
+
+def audit_chain(w: Workflow, step: str) -> list:
+    """The checks that judge the step, and the checks that judge those, in Flow Order: what a change to the step
+    sends back for a fresh audit (a Canon Change Event re-runs Canon Check, its Second Opinion and Subtext Check)."""
+    chain, grew = {step}, True
+    while grew:
+        more = {c.step for c in w.components if c.step not in chain and c.judges and chain & set(c.judges)
+                and c.flow_order is not None and c.flow_order > (w.by_step[step].flow_order or 0)
+                and c.phase == w.by_step[step].phase}
+        chain |= more
+        grew = bool(more)
+    chain.discard(step)
+    return [c for c in w.ordered() if c.step in chain]
 
 
 def needs_author_run(w: Workflow, done: set, approved=(), chapter: int | None = None) -> list:

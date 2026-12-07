@@ -186,3 +186,27 @@ def test_replies_from_both_apis_are_read():
         live.read_reply({"error": {"message": "refused"}})
     assert live.parse_output("not json", ["a"])[0] is None
     assert live.parse_output('{"a": 1}', ["a", "b"]) == ({"a": 1}, ["keys left out: b"])
+
+
+def test_a_canon_change_reopens_the_audit_and_marks_what_it_reaches(tmp_path):
+    # D65: an approved change to canon re-runs Canon Check, its Second Opinion and the Subtext Check, withdraws the
+    # Story Bible lock, and keeps every later output that reads the Bible, marked for the Author's review
+    state = live.load_state(tmp_path)
+    for s in ("18", "19", "19.3", "19.4", "NEW-33", "20"):
+        state["outputs"][s], state["parsed"][s], state["results"][s] = f"out {s}", {}, {"component": s}
+    state["approved"] = ["2", "NEW-33"]
+    live.save_state(tmp_path, state)
+    with pytest.raises(live.LiveError, match="reason"):
+        live.canon_change(tmp_path, "new bible", " ")
+    ev = live.canon_change(tmp_path, "new bible", "the Author moved the wedding to spring")
+    assert ev["reaudit"] == ["19.3", "19.4", "NEW-33"] and ev["stale"] == ["20"]
+    state = live.load_state(tmp_path)
+    assert state["outputs"]["19"] == "new bible" and state["outputs"]["20"] == "out 20"
+    assert not {"19.3", "19.4", "NEW-33"} & set(state["outputs"]) and state["outputs"]["18"] == "out 18"
+    assert state["approved"] == ["2"] and state["stale"] == ["20"]
+    assert state["canon_changes"][0]["reason"] == "the Author moved the wedding to spring"
+
+
+def test_a_canon_change_needs_the_canon_to_exist(tmp_path):
+    with pytest.raises(live.LiveError, match="has not run yet"):
+        live.canon_change(tmp_path, "new bible", "a reason")

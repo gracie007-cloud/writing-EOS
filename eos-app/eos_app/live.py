@@ -45,7 +45,9 @@ from .library import load_map, load_pool
 from .prompts import DECISIONS, PromptError, build_prompt, check_agent, guard_path, load_agents, show_prompt
 from .registry import load_models
 from .router import RoutingError, load_routing, route, unusable, writer_models
-from .workflow import load_components, run_plan, waiting_on
+from .workflow import audit_chain, impact_of, load_components, run_plan, waiting_on
+
+FLAG = "possible_exception"   # the answer key with which a check asks for the check that runs when flagged (D65)
 
 APP = Path(__file__).resolve().parent.parent
 ENV_FILES = (APP / ".env", APP.parent / ".env")
@@ -261,6 +263,13 @@ def run(project, *, transport=http_transport, env=None, now=None, prices=None) -
         for n, c in enumerate(order, 1):
             if c.step in state["outputs"]:
                 continue
+            if c.runs == "when_flagged" and not (state["parsed"].get(c.needs[0]) or {}).get(FLAG):
+                state["outputs"][c.step] = ""                   # passed over: nothing asked for it
+                state["parsed"][c.step] = {}
+                state["results"][c.step] = {"n": n, "component": c.name, "passed_over": True,
+                                            "notes": [f"{w.by_step[c.needs[0]].name} flagged nothing for it"],
+                                            "gate_after": c.gate_after, "alternative": False}
+                continue
             held = waiting_on(w, c, set(state["outputs"]), approved)
             if held:
                 g = held[0][0]
@@ -417,6 +426,42 @@ def alternative(project, step: str, text: str) -> list:
     return cleared
 
 
+def canon_change(project, text: str, reason: str, step: str = "19") -> dict:
+    """A Canon Change Event (D65): the Author has approved a change to canon, given as the step's new text (by
+    default the Story Bible). The checks that audit the step run again, and their gates are withdrawn. Every
+    other output that reads the step, directly or not, is kept but marked stale for the Author to review: the
+    impact analysis. Nothing is repaired silently. Returns the event recorded."""
+    if not text.strip():
+        raise LiveError("a canon change needs the changed canon")
+    if not reason.strip():
+        raise LiveError("a canon change needs its reason")
+    state = load_state(project)
+    w = load_components()
+    if step not in w.by_step:
+        raise LiveError(f"{step} is not a component")
+    if step not in state["outputs"]:
+        raise LiveError(f"{w.by_step[step].name} has not run yet, so there is no canon to change")
+    reaudit = [c.step for c in audit_chain(w, step)]
+    impact = [c.step for c in impact_of(w, step) if c.step in state["outputs"]]
+    for s in reaudit:
+        for k in ("outputs", "parsed", "results"):
+            state[k].pop(s, None)
+    stale = [s for s in impact if s not in reaudit]
+    state["stale"] = sorted(set(state.get("stale", [])) | set(stale))
+    state["outputs"][step] = text
+    agents = load_agents()
+    if step in agents:
+        state["parsed"][step], _ = parse_output(text, agents[step].output)
+    r = state["results"].setdefault(step, {"component": w.by_step[step].name})
+    r.update(canon_change=True, model="the Author", provider="")
+    state["approved"] = [g for g in state["approved"] if g not in {step, *reaudit}]
+    event = {"step": step, "reason": reason, "time": datetime.now(timezone.utc).isoformat(), "reaudit": reaudit,
+             "stale": stale}
+    state.setdefault("canon_changes", []).append(event)
+    save_state(project, state)
+    return event
+
+
 # --- the page -----------------------------------------------------------------------------------------------------
 
 def render_html(project, state, order, status) -> str:
@@ -542,6 +587,11 @@ def main(argv) -> int:
     p.add_argument("--gate", required=True, help="the step the gate follows, such as 2")
     p.add_argument("--set", action="append", help="a decision, name=value (manuscript_type, genre_path, pen_name, "
                                                   "adapted_premise)")
+    k = sub.add_parser("canon-change", help="an approved change to canon: re-audit it and mark what it reaches")
+    k.add_argument("--project", required=True)
+    k.add_argument("--file", required=True, help="the changed canon (by default the Story Bible)")
+    k.add_argument("--reason", required=True)
+    k.add_argument("--step", default="19")
     t = sub.add_parser("alternative", help="your own answer for a step")
     t.add_argument("--project", required=True)
     t.add_argument("--step", required=True)
@@ -577,6 +627,10 @@ def main(argv) -> int:
             guard_path(x.file)
             cleared = alternative(x.project, x.step, Path(x.file).read_text(encoding="utf-8"))
             print("taken; these run again:", ", ".join(cleared) or "nothing")
+        elif x.cmd == "canon-change":
+            guard_path(x.file)
+            ev = canon_change(x.project, Path(x.file).read_text(encoding="utf-8"), x.reason, x.step)
+            print("re-audit:", ", ".join(ev["reaudit"]) or "nothing", "| review:", ", ".join(ev["stale"]) or "nothing")
         else:
             serve(x.project, port=x.port)
     except (LiveError, PromptError) as err:
