@@ -150,11 +150,11 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
             "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4")}   # D91
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76) and Arc Beats (D77) and Cast Picks (D80) and Character Type (D81) and Inner Life (D83) and Personality Type (D84) and Character State (D85) and Character Profile (D86) and Character Sheet (D87) and Character Notes (D88) and Character Polish (D89) and the Character Voice Guide (D90)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76) and Arc Beats (D77) and Cast Picks (D80) and Character Type (D81) and Inner Life (D83) and Personality Type (D84) and Character State (D85) and Character Profile (D86) and Character Sheet (D87) and Character Notes (D88) and Character Polish (D89) and the Character Voice Guide (D90) and Polish (D92)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
         "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "13", "15", "19", "20", "20.1", "22.5", "23", "24", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
             "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38", "36",
-            "NEW-42", "NEW-43", "35", "CD-05", "CD-03a", "CD-03b", "27.5", "CD-08", "CD-09", "CD-11", "CD-10"}
+            "NEW-42", "NEW-43", "35", "CD-05", "CD-03a", "CD-03b", "27.5", "CD-08", "CD-09", "CD-11", "CD-10", "37"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -1115,4 +1115,18 @@ def test_name_check_is_the_name_critique_on_the_experience_line(W, R, RT):
     assert choose_checker(check, ideas, R, RT, down_providers={"Concentrate AI"}).name == "Qwen4 35B A3B"
     assert check.mature_fallback.split(", ")[2:] == [
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP", "Mistral Large 4"]
+    assert same_model_report(W, R) == STEPPED_PAST
+
+
+def test_polish_refines_to_the_seven_levels_on_the_experience_line(W, R, RT):
+    # the restructured Prose Variation Style & Technique page (2026-12-11, D92): Polish works to the seven-level craft
+    # standard on the Rewrite's line and dark lane; the Structure Check audits Levels 1-3 read-only on its own line (P8)
+    polish, rewrite, audit = (W.by_step[s] for s in ("37", "35", "NEW-44"))
+    assert (polish.runs, polish.needs) == ("per_chapter", ["33", "34", "NEW-44"])
+    line = ["Claude Fable 5.2", "Qwen4-Max", "MiMo-V2.6 Pro", "MiniMax M4", "Qwen4 35B A3B"]
+    assert [m.name for m in writer_models(polish, R, RT)] == line
+    assert choose_writer(polish, R, RT, down_providers={"Concentrate AI"}).name == "Qwen4 35B A3B"
+    assert polish.mature_fallback == rewrite.mature_fallback
+    assert "37" in audit.judges
+    assert choose_checker(audit, experts(polish, R)[0][1], R, RT).name == "GPT-6.2 Sol"
     assert same_model_report(W, R) == STEPPED_PAST

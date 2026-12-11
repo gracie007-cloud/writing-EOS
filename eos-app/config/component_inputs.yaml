@@ -643,6 +643,8 @@ components:
     - auto-fail checks
     - craft measures
     - facts unchanged
+    - seven-level prose audit
+    - syntactic variation metrics
   '38':
     needs:
     - '37'
