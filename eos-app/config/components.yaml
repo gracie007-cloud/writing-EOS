@@ -4,7 +4,7 @@
 # comparable (Comparable Open-Weight) and fallback (Fallback Model). needs, code, judges, modality and
 # gate_when_run come from component_inputs.yaml. Built by `python -m eos_app.sync build <export.csv>`;
 # do not edit by hand.
-version: '2026-12-07'
+version: '2026-12-10'
 source: Notion database Narrative Components (5c6ac348379e4a3dadf8670b8869e6fa); the app follows its order (D18)
 phases:
   A: Intake
@@ -1217,6 +1217,9 @@ components:
   - '14'
   - '10.5'
   category: Building Blocks
+  code:
+  - logic audit matrix checks
+  - constraint ledger resource math
   judges:
   - '8'
   - '11'
@@ -1225,10 +1228,11 @@ components:
   - '14'
   - '10'
   candidates:
-    primary: MiMo-V2.6-Pro (least-gap — not parity)
-    comparable: Gemini 4 Carbon
-    fallback: Kimi K3
-  mature_fallback: Venice Uncensored
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for complex mystery and plot audits)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4, Amazon Ergo
+  mature_fallback: GLM-5.3-FlashX-Legal, MiniMax M4, DavidAU/gemma-4-31B-it-Mystery-Fine-Tune-HERETIC-UNCENSORED-Thinking,
+    DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, Mistral Large 4
 - step: '17'
   name: Emotion Check
   database_name: Emotional Critique

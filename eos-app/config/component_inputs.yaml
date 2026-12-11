@@ -294,6 +294,9 @@ components:
     - '13.4'
     - '14'
     - '10.5'
+    code:
+    - logic audit matrix checks
+    - constraint ledger resource math
     judges:
     - '8'
     - '11'

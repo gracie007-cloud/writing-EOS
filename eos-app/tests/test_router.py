@@ -10,6 +10,13 @@ from eos_app.router import (checker_models, RoutingError, choose_checker, choose
                             mature_ok, same_model_report, writer_models)
 from eos_app.workflow import load_components
 
+# The pairings the router steps past at each call (P8): a checker whose Primary is also the Primary of a component it
+# judges. The restructured Logic Critique page (D79) puts the Logic Check on GPT-6.2 Sol, the lead of the Synopsis and
+# Character Arc it judges; its own schema lets Pass 1 run on DeepSeek V4 Pro 0813, and Pass 2 is cross-family. Any
+# other pairing still fails.
+STEPPED_PAST = ["Logic Check and Synopsis both have GPT-6.2 Sol as Primary",
+                "Logic Check and Character Arc both have GPT-6.2 Sol as Primary"]
+
 
 @pytest.fixture(scope="module")
 def W():
@@ -119,7 +126,7 @@ def test_prose_writers_use_genre_fine_tunes_and_mature_text_needs_one(W, R, RT):
 
 
 def test_no_checker_shares_its_primary_with_what_it_judges(W, R):
-    assert same_model_report(W, R) == []        # the 9 checkers and Edit Coach swapped (the Author, 2026-10-22)
+    assert same_model_report(W, R) == STEPPED_PAST        # the 9 checkers and Edit Coach swapped (the Author, 2026-10-22)
 
 
 def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
@@ -130,12 +137,14 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     # the Canon Check, its Second Opinion and the Subtext Check carry the Canon and Continuity Verification page's dark
     # lane (D64, D65)
     assert {c.step for c in evaluators if c.mature_fallback and c.mature_fallback != "Venice Uncensored"} == {
-        "19.3", "19.4", "NEW-33", "NEW-44"}
+        "18", "19.3", "19.4", "NEW-33", "NEW-44"}
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored", (
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Qwen4 35B A3B, "
             "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Mistral Large 4"), (
         "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, "
-            "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4")}   # D78, the page's order
+            "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4"), (   # D78, the page's order
+        "GLM-5.3-FlashX-Legal, MiniMax M4, DavidAU/gemma-4-31B-it-Mystery-Fine-Tune-HERETIC-UNCENSORED-Thinking, "
+            "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, Mistral Large 4")}   # D79
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
     # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76)
@@ -676,7 +685,7 @@ def test_subtext_check_and_the_chapter_checks_follow_canon_and_continuity_verifi
         writer = experts(W.by_step[step], R)[0][1]
         assert choose_checker(sub, writer, R, RT).name == "Claude Fable 5.2"
     assert sub.mature_fallback == second.mature_fallback == W.by_step["19.3"].mature_fallback
-    assert same_model_report(W, R) == []
+    assert same_model_report(W, R) == STEPPED_PAST
     # the arithmetic checks are code: on the Bible, the scene briefs and the draft, each read against the Bible
     label = "dates, ages, elapsed time, travel math and entity IDs"
     for step in ("19.3", "30", "33"):
@@ -730,7 +739,7 @@ def test_narrative_blueprint_is_built_after_the_bible_lock_and_checked_before_th
     assert choose_checker(feel, writer, R, RT).name == "Claude Fable 5.2"
     assert "dates, ages, elapsed time, travel math and entity IDs" in canon.code
     assert feel.gate_after == "Blueprint approval (Author)" and canon.gate_after is None and bp.gate_after is None
-    assert same_model_report(W, R) == []
+    assert same_model_report(W, R) == STEPPED_PAST
 
 
 def test_the_story_advisor_never_certifies_itself(W, R, RT):
@@ -750,7 +759,7 @@ def test_plot_selector_keeps_the_plot_structure_and_its_dark_lane(W, R, RT):
     assert pp.mature_fallback.split(", ")[:3] == [
         "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking", "Qwen4 35B A3B",
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
-    assert same_model_report(W, R) == []
+    assert same_model_report(W, R) == STEPPED_PAST
 
 
 def test_act_structure_runs_after_the_blueprint_approval_and_the_author_approves_it_before_the_outline(W, R, RT):
@@ -786,7 +795,7 @@ def test_character_changes_log_follows_the_character_state_delta_analyst(W, R, R
     assert choose_checker(feel, lead, R, RT).name == "Claude Fable 5.2"
     assert choose_checker(canon, lead, R, RT).name == "Gemini 4 Carbon"
     assert feel.mature_fallback == canon.mature_fallback == "Venice Uncensored"
-    assert same_model_report(W, R) == []
+    assert same_model_report(W, R) == STEPPED_PAST
 
 
 def test_character_direction_runs_before_character_notes_and_its_fix_only_on_a_failed_delta_check(W, R, RT):
@@ -808,7 +817,7 @@ def test_character_direction_runs_before_character_notes_and_its_fix_only_on_a_f
         "DavidAU/MN-CaptainErisNebula-Chimera-v1.1-THINKING-ClaudeOpus4.5-12B-heretic-uncensored", "Grok 4.7"]
     assert "NEW-42" in timeline.needs and "NEW-42" in timeline.judges
     assert choose_checker(timeline, experts(direct, R)[0][1], R, RT).name != "Claude Fable 5.2"      # P8
-    assert same_model_report(W, R) == []
+    assert same_model_report(W, R) == STEPPED_PAST
 
 
 def test_rewrite_is_the_controlled_revision_and_its_checks_verify_it(W, R, RT):
@@ -827,7 +836,7 @@ def test_rewrite_is_the_controlled_revision_and_its_checks_verify_it(W, R, RT):
     assert "35" in cont.judges and "35" in style.judges
     assert choose_checker(cont, lead, R, RT).name != "Claude Fable 5.2"
     assert choose_checker(style, lead, R, RT).name != "Claude Fable 5.2"
-    assert same_model_report(W, R) == []
+    assert same_model_report(W, R) == STEPPED_PAST
 
 
 def test_first_draft_routes_the_books_genre_category_to_its_specialists_first(W, R, RT):
@@ -872,7 +881,7 @@ def test_character_arc_builds_the_causal_spec_on_the_plot_and_inner_life(W, R, R
     lead = experts(arc, R)[0][1]
     for s in ("13.1", "17"):
         assert "13" in W.by_step[s].judges and choose_checker(W.by_step[s], lead, R, RT).name != "GPT-6.2 Sol"
-    assert same_model_report(W, R) == []
+    assert same_model_report(W, R) == STEPPED_PAST
 
 
 def test_arc_beats_unfolds_the_arc_spec_chapter_by_chapter_on_the_outline(W, R, RT):
@@ -906,4 +915,22 @@ def test_structure_check_audits_the_draft_read_only_before_the_rewrite(W, R, RT)
     assert audit.mature_fallback.split(", ")[1:] == ["Qwen4 35B A3B",
                                                       "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP",
                                                       "Mistral Large 4"]
-    assert same_model_report(W, R) == []
+    assert same_model_report(W, R) == STEPPED_PAST
+
+
+def test_logic_check_is_the_adversarial_logic_critique_and_never_grades_gpt_6_2_sols_own_work(W, R, RT):
+    # the restructured Logic Critique page (2026-12-10, D79): Pass 1 on the THINK lead, stepping to DeepSeek V4 Pro 0813
+    # (the page's own alternative Pass 1 auditor) where the work it judges leads on GPT-6.2 Sol; Pass 2 is cross-family
+    # and recorded in the audit; the Emotion Check carries the deliberate-irrationality guard on the same steps
+    logic = W.by_step["18"]
+    assert logic.judges == ["8", "11", "13", "13.3", "14", "10"] and logic.judges == W.by_step["17"].judges
+    assert [m.name for m in checker_models(logic, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                              "GLM-5.4", "Amazon Ergo"]
+    for step, expected in (("8", "GPT-6.2 Sol"), ("10", "GPT-6.2 Sol"), ("11", "DeepSeek V4 Pro 0813"),
+                           ("13", "DeepSeek V4 Pro 0813")):
+        assert choose_checker(logic, experts(W.by_step[step], R)[0][1], R, RT).name == expected
+    lead = experts(W.by_step["13"], R)[0][1]
+    assert choose_checker(logic, lead, R, RT, down_providers={"Concentrate AI"}).name == "Amazon Ergo"
+    assert logic.mature_fallback.split(", ")[:3] == [
+        "GLM-5.3-FlashX-Legal", "MiniMax M4", "DavidAU/gemma-4-31B-it-Mystery-Fine-Tune-HERETIC-UNCENSORED-Thinking"]
+    assert same_model_report(W, R) == STEPPED_PAST
