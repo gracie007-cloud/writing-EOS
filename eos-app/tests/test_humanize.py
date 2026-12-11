@@ -164,18 +164,18 @@ def test_one_stock_phrase_in_a_short_scene_is_not_strong(C):
 # ---------- checks (FR-HU-8) ----------
 
 def test_check_flags_drift_names_and_new_tells(C):
-    original = "Mara crossed the yard to the old well. " * 10
+    original = "Dalvo crossed the yard to the old well. " * 10
     shorter = "Someone crossed. A testament to the yard."
-    res = check(original, shorter, C, terms=["Mara"])
-    assert any("Mara" in e for e in res.errors)
+    res = check(original, shorter, C, terms=["Dalvo"])
+    assert any("Dalvo" in e for e in res.errors)
     assert any("words" in e.lower() for e in res.errors)          # drift above the fail line
     assert any("stock phrase" in w.lower() for w in res.warnings)
 
 
 def test_check_passes_a_faithful_rewrite(C):
-    original = "Mara crossed the yard to the old well, and the bucket rattled."
-    result = "Mara crossed the yard to the old well. The bucket rattled on its chain."
-    res = check(original, result, C, terms=["Mara"])
+    original = "Dalvo crossed the yard to the old well, and the bucket rattled."
+    result = "Dalvo crossed the yard to the old well. The bucket rattled on its chain."
+    res = check(original, result, C, terms=["Dalvo"])
     assert res.errors == []
 
 
@@ -189,10 +189,10 @@ def test_humanize_runs_passes_and_keeps_protected_spans(C):
         body = req.messages[1]["content"].split("\n\n", 1)[1]
         return "Here is the revised text:\n" + body.replace("Furthermore, ", "")
 
-    text = 'Furthermore, Mara waited. "Not yet," she said. She waited more.'
-    res = humanize(text, HumanizeSettings(passes=2), fake_model, C, locked=["She waited more."], terms=["Mara"])
+    text = 'Furthermore, Dalvo waited. "Not yet," she said. She waited more.'
+    res = humanize(text, HumanizeSettings(passes=2), fake_model, C, locked=["She waited more."], terms=["Dalvo"])
     assert len(calls) == 2
-    assert res.text == 'Mara waited. "Not yet," she said. She waited more.'
+    assert res.text == 'Dalvo waited. "Not yet," she said. She waited more.'
     assert res.before.stock_phrases == 1 and res.after.stock_phrases == 0
     assert res.status == "suggestion" and res.decided_by == "author"
     assert res.errors == []
@@ -205,21 +205,21 @@ def test_a_lost_span_is_retried_then_fails_to_the_fallback(C):
 
     def bad_model(req):
         attempts.append(1)
-        return "Mara waited."          # drops the dialogue token every time
+        return "Dalvo waited."          # drops the dialogue token every time
 
     with pytest.raises(HumanizeFailed):
-        humanize('Mara waited. "Not yet," she said.', HumanizeSettings(), bad_model, C)
+        humanize('Dalvo waited. "Not yet," she said.', HumanizeSettings(), bad_model, C)
     assert len(attempts) == 1 + C.limits["retries"]
 
 
 def test_a_retry_that_succeeds_is_used(C):
-    replies = iter(["Mara waited.", None])
+    replies = iter(["Dalvo waited.", None])
 
     def flaky(req):
         r = next(replies)
         return r if r is not None else req.messages[1]["content"].split("\n\n", 1)[1]
 
-    res = humanize('Mara waited. "Not yet," she said.', HumanizeSettings(), flaky, C)
+    res = humanize('Dalvo waited. "Not yet," she said.', HumanizeSettings(), flaky, C)
     assert '"Not yet,"' in res.text and res.retries == 1
 
 
