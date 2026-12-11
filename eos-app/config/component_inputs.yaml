@@ -119,6 +119,9 @@ components:
   CD-03b:
     needs:
     - CD-03a
+    code:
+    - personality profile checks
+    - psychological dna agreement
   CD-04:
     needs:
     - CD-03b
