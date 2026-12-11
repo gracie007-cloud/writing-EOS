@@ -733,14 +733,21 @@ components:
   phase: D
   runs: sequence
   task_type: synthesis
-  swarm: light
+  swarm: full
   jev: advises
   needs:
   - CD-09
+  - CD-08
   category: Building Blocks
+  code:
+  - style bible checks
+  - style continuity ledgers
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2 (or Claude Opus 5.5)
+    comparable: Qwen4-Max
+    fallback: MiMo-V2.6 Pro, MiniMax M4, Qwen4 35B A3B
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/gemma-4-19B-A4B-it-The-DECKARD-Heretic-Uncensored-Thinking,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: CD-11
   name: Character Polish
   database_name: Fictional Character Refiner

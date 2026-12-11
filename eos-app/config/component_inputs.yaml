@@ -172,6 +172,10 @@ components:
   CD-10:
     needs:
     - CD-09
+    - CD-08
+    code:
+    - style bible checks
+    - style continuity ledgers
   CD-11:
     needs:
     - CD-10
