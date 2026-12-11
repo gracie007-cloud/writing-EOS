@@ -113,6 +113,9 @@ components:
   CD-03a:
     needs:
     - CD-02
+    code:
+    - psychological dna checks
+    - continuity qa gate
   CD-03b:
     needs:
     - CD-03a
