@@ -748,17 +748,23 @@ components:
   phase: D
   runs: sequence
   task_type: prose_verdict
-  swarm: light
+  swarm: full
   jev: advises
   needs:
   - CD-10
+  - CD-08
   category: Building Blocks
   gate_after: G5 · roster and canon promotion
   code:
   - pool write
+  - character refinement checks
+  - canon delta ledger
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2 (or Claude Sonnet 5.5 / Claude Opus 5.5)
+    comparable: Qwen4-Max
+    fallback: MiMo-V2.6 Pro, MiniMax M4, Qwen4 35B A3B
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.5-40B-RoughHouse-Claude-4.6-Opus-Polar-Deckard-Uncensored-Heretic-Thinking,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4
 - step: '38.3'
   name: Character Interview
   database_name: Character Interview

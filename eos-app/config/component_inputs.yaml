@@ -175,8 +175,11 @@ components:
   CD-11:
     needs:
     - CD-10
+    - CD-08
     code:
     - pool write
+    - character refinement checks
+    - canon delta ledger
   '38.3':
     needs:
     - CD-11
