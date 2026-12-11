@@ -147,11 +147,11 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
             "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, Mistral Large 4")}   # D79
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76) and Arc Beats (D77) and Cast Picks (D80)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76) and Arc Beats (D77) and Cast Picks (D80) and Character Type (D81)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
         "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "13", "15", "19", "20", "20.1", "22.5", "23", "24", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
             "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38", "36",
-            "NEW-42", "NEW-43", "35"}
+            "NEW-42", "NEW-43", "35", "CD-05"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -949,3 +949,17 @@ def test_cast_picks_is_the_character_selector_on_the_experience_line(W, R, RT):
     assert not any("40B" in n for n in dark)
     assert dark[:2] == ["DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking",
                         "DavidAU/MN-CaptainErisNebula-Chimera-v1.1-THINKING-ClaudeOpus4.5-12B-heretic-uncensored"]
+
+
+def test_character_type_is_the_type_classifier_on_the_think_line(W, R, RT):
+    # the restructured Character Type Classifier page (2026-12-11, D81): a descriptive six-axis type profile on the
+    # THINK line, kept apart from Archetype Check (CD-04), whose profile it references; its checks and the canon gate are
+    # code, and the dark lane's 40B model is a fine-tune base
+    ctype = W.by_step["CD-05"]
+    assert (ctype.name, ctype.needs, ctype.judges) == ("Character Type", ["CD-04"], None)
+    assert [m.name for m in writer_models(ctype, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                             "GLM-5.4", "Amazon Ergo"]
+    assert choose_writer(ctype, R, RT, down_providers={"Concentrate AI"}).name == "Amazon Ergo"
+    dark = [m.name for m in writer_models(ctype, R, RT, mature=True)]
+    assert not any("40B" in n for n in dark)
+    assert dark[0] == "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"

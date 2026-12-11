@@ -585,9 +585,15 @@ components:
   needs:
   - CD-04
   category: Building Blocks
+  code:
+  - type profile checks
+  - type drift and redundancy diagnostics
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for series flagships)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4, Amazon Ergo
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    Mistral Large 4
 - step: '6.61'
   name: Name Ideas
   database_name: Character Name Generator (Creation Mode)

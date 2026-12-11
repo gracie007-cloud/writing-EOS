@@ -124,6 +124,9 @@ components:
   CD-05:
     needs:
     - CD-04
+    code:
+    - type profile checks
+    - type drift and redundancy diagnostics
   '6.61':
     needs:
     - CD-05
