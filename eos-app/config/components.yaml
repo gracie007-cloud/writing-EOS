@@ -2039,10 +2039,13 @@ components:
   - auto-fail checks
   - craft measures
   - prose contract, length and leak checks
+  - prose plan and phase order
+  - style risk scanner
+  - creative delta and fidelity check
   candidates:
-    primary: Claude Fable 5.2 (or Claude Opus 5.5)
-    comparable: Qwen4-Max
-    fallback: MiMo-V2.6 Pro, MiniMax M4, Qwen4 35B A3B (local)
+    primary: Claude Fable 5.2 (or Claude Opus 5.5 / Claude Sonnet 5.5)
+    comparable: Kimi K3.1 Pro
+    fallback: Qwen4-Max, MiMo-V2.6 Pro, MiniMax M4, Qwen4 35B A3B (local)
 - step: '33'
   name: Continuity Check
   database_name: Chronology Check 2

@@ -590,6 +590,9 @@ components:
     - auto-fail checks
     - craft measures
     - prose contract, length and leak checks
+    - prose plan and phase order
+    - style risk scanner
+    - creative delta and fidelity check
   '33':
     needs:
     - '32'

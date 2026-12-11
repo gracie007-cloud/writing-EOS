@@ -586,7 +586,7 @@ def test_a_tagged_fine_tune_leads_and_the_components_experts_stay_as_the_safety_
     others = [m for m in R.models if m.ident != tuned.ident]                 # the same model on no other route
     reg = Registry(R.version, [tuned] + others, {m.key: m for m in [tuned] + others}, [])
     assert [m.name for m in writer_models(draft, reg, RT, genre="Epistolary Cookery")] == [tuned.name, "Claude Fable 5.2",
-                                                                                              "Qwen4-Max", "MiMo-V2.6 Pro", "MiniMax M4",
+                                                                                              "Kimi K3.1 Pro", "Qwen4-Max", "MiMo-V2.6 Pro", "MiniMax M4",
                                                                                               "Qwen4 35B A3B"]
     assert choose_writer(draft, reg, RT, genre="Epistolary Cookery", down={tuned.key}).name == "Claude Fable 5.2"
     assert writer_models(draft, reg, RT, genre="Epistolary Cookery", mature=True) == [tuned]   # never the stand-ins
@@ -852,10 +852,13 @@ def test_first_draft_routes_the_books_genre_category_to_its_specialists_first(W,
     plain = writer_models(draft, R, RT)
     assert writer_models(draft, R, RT, category=None) == plain
     dark = [m.name for m in writer_models(draft, R, RT, category="A")]
-    assert dark[:2] == ["DavidAU/gemma-4-31B-it-Grand-Horror-X-INTENSE-HERETIC-UNCENSORED-Thinking",
+    # the Prose Architect page's matrix leads (D93), then the D75 specialists the lane can call
+    assert dark[:7] == ["Grok 4.7", "Claude Opus 5.5", "Mistral Large 4", "Naphula/Goetia-26B-A4B-v1.7",
+                        "e-n-v-y/Legion-V2.1-LLaMa-70B-Elarablated-v0.8-hf",
+                        "DavidAU/gemma-4-31B-it-Grand-Horror-X-INTENSE-HERETIC-UNCENSORED-Thinking",
                         "Naphula/Goetia-26B-A4B-v1.3-Absolute-Heretic-ARA"]
     assert "DavidAU/Qwen3.5-40B-RoughHouse-Claude-4.6-Opus-Polar-Deckard-Uncensored-Heretic-Thinking" not in dark
-    assert dark[2:] == [m.name for m in plain if m.name not in dark[:2]]       # then everything it had before
+    assert dark[7:] == [m.name for m in plain if m.name not in dark[:7]]       # then everything it had before
     romance = writer_models(draft, R, RT, category="C", mature=True)
     assert [m.name for m in romance][:3] == ["Mantis2024/Dirty-Muse-Writer-v01-Uncensored-Erotica-NSFW",
                                              "Vortex5/Shadow-Siren-26B-A4B",
@@ -863,7 +866,7 @@ def test_first_draft_routes_the_books_genre_category_to_its_specialists_first(W,
                                              "-heretic-uncensored"]
     assert all(mature_ok(m, RT) for m in romance)
     assert "FallenMerick/MN-Violet-Lotus-12B" not in [m.name for m in romance]
-    assert choose_writer(draft, R, RT, category="H").name == "GPT-6.2 Sol"
+    assert choose_writer(draft, R, RT, category="H").name == "Claude Fable 5.2"
     with pytest.raises(RoutingError):
         writer_models(draft, R, RT, category="Z")
 
@@ -1129,4 +1132,26 @@ def test_polish_refines_to_the_seven_levels_on_the_experience_line(W, R, RT):
     assert polish.mature_fallback == rewrite.mature_fallback
     assert "37" in audit.judges
     assert choose_checker(audit, experts(polish, R)[0][1], R, RT).name == "GPT-6.2 Sol"
+    assert same_model_report(W, R) == STEPPED_PAST
+
+
+def test_first_draft_is_the_prose_architect_on_its_registry_line(W, R, RT):
+    # the restructured Prose Architect page (2026-12-11, D93): First Draft is the Prose Architecture & Realization
+    # Engine on Claude Fable 5.2 with Kimi K3.1 Pro as the registry comparable; D75's comparable Qwen4-Max leads the
+    # fallback; the page's genre matrix is tried first per category (a Hugging Face fine-tune base is skipped); the
+    # drafting model never judges its own prose (Style Check, Continuity Check judge it on other models)
+    draft = W.by_step["32"]
+    assert [m.name for m in writer_models(draft, R, RT)][:4] == ["Claude Fable 5.2", "Kimi K3.1 Pro", "Qwen4-Max",
+                                                                "MiMo-V2.6 Pro"]
+    assert "prose plan and phase order" in draft.code and "creative delta and fidelity check" in draft.code
+    lit = [m.name for m in writer_models(draft, R, RT, category="B")]
+    assert lit[:6] == ["Claude Fable 5.2", "Claude Opus 5.5", "GPT-6.2 Sol", "Kimi K3.1 Pro", "DeepSeek V4 Pro 0813",
+                       "Gemma 4 31B"]
+    assert "DavidAU/Qwen3.5-40B-Claude-4.5-Opus-High-Reasoning-Thinking" not in lit
+    assert choose_writer(draft, R, RT, category="G").name == "GPT-6.2 Astra"
+    dark = writer_models(draft, R, RT, category="A", mature=True)
+    assert dark[0].name == "Naphula/Goetia-26B-A4B-v1.7" and all(mature_ok(m, RT) for m in dark)
+    lead = experts(draft, R)[0][1]
+    for s in ("33", "34"):
+        assert "32" in W.by_step[s].judges and choose_checker(W.by_step[s], lead, R, RT).name != lead.name
     assert same_model_report(W, R) == STEPPED_PAST
