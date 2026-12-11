@@ -717,9 +717,15 @@ components:
   needs:
   - CD-08
   category: Building Blocks
+  code:
+  - character sheet checks
+  - sheet version history
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2 (or Claude Sonnet 5.5)
+    comparable: Qwen4-Max
+    fallback: GLM-5.4, MiniMax M4, Qwen4 35B A3B
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4
 - step: CD-10
   name: Character Voice Guide
   database_name: Character Style Bible

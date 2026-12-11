@@ -166,6 +166,9 @@ components:
   CD-09:
     needs:
     - CD-08
+    code:
+    - character sheet checks
+    - sheet version history
   CD-10:
     needs:
     - CD-09
