@@ -4,7 +4,7 @@
 # comparable (Comparable Open-Weight) and fallback (Fallback Model). needs, code, judges, modality and
 # gate_when_run come from component_inputs.yaml. Built by `python -m eos_app.sync build <export.csv>`;
 # do not edit by hand.
-version: '2026-12-10'
+version: '2026-12-11'
 source: Notion database Narrative Components (5c6ac348379e4a3dadf8670b8869e6fa); the app follows its order (D18)
 phases:
   A: Intake
@@ -1758,10 +1758,19 @@ components:
   jev: settles
   needs:
   - '22.5'
+  - '14'
+  - '19'
   category: Building Blocks
+  code:
+  - constellation record and stage 3 checks
+  - weighted casting dimensions
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2 (or Claude Opus 5.5 / Claude Sonnet 5.5)
+    comparable: Qwen4-Max
+    fallback: MiMo-V2.6 Pro, MiniMax M4, Qwen4 35B A3B
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.5-40B-RoughHouse-Claude-4.6-Opus-Polar-Deckard-Uncensored-Heretic-Thinking,
+    DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking, DavidAU/MN-CaptainErisNebula-Chimera-v1.1-THINKING-ClaudeOpus4.5-12B-heretic-uncensored,
+    Mistral Large 4
 - step: '25'
   name: World Picks
   database_name: Worldbuilding Selector (Chapter)

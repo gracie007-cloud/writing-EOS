@@ -487,6 +487,11 @@ components:
   '24':
     needs:
     - '22.5'
+    - '14'
+    - '19'
+    code:
+    - constellation record and stage 3 checks
+    - weighted casting dimensions
   '25':
     needs:
     - '22.5'

@@ -147,9 +147,9 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
             "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, Mistral Large 4")}   # D79
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76) and Arc Beats (D77) and Cast Picks (D80)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
-        "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "13", "15", "19", "20", "20.1", "22.5", "23", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
+        "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "13", "15", "19", "20", "20.1", "22.5", "23", "24", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
             "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38", "36",
             "NEW-42", "NEW-43", "35"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
@@ -934,3 +934,18 @@ def test_logic_check_is_the_adversarial_logic_critique_and_never_grades_gpt_6_2_
     assert logic.mature_fallback.split(", ")[:3] == [
         "GLM-5.3-FlashX-Legal", "MiniMax M4", "DavidAU/gemma-4-31B-it-Mystery-Fine-Tune-HERETIC-UNCENSORED-Thinking"]
     assert same_model_report(W, R) == STEPPED_PAST
+
+
+def test_cast_picks_is_the_character_selector_on_the_experience_line(W, R, RT):
+    # the restructured Character Selector page (2026-12-11, D80): per chapter, the EXPERIENCE lead casts the
+    # constellation from the Chapter Brief, the Cast Map's roles and the Story Bible's active cast; Stage 3 (the THINK
+    # co-leader) is enforced in the constellation record; the dark lane's two 40B models are fine-tune bases
+    picks = W.by_step["24"]
+    assert (picks.name, picks.runs, picks.needs) == ("Cast Picks", "per_chapter", ["22.5", "14", "19"])
+    assert [m.name for m in writer_models(picks, R, RT)] == ["Claude Fable 5.2", "Qwen4-Max", "MiMo-V2.6 Pro",
+                                                             "MiniMax M4", "Qwen4 35B A3B"]
+    assert choose_writer(picks, R, RT, down_providers={"Concentrate AI"}).name == "Qwen4 35B A3B"
+    dark = [m.name for m in writer_models(picks, R, RT, mature=True)]
+    assert not any("40B" in n for n in dark)
+    assert dark[:2] == ["DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking",
+                        "DavidAU/MN-CaptainErisNebula-Chimera-v1.1-THINKING-ClaudeOpus4.5-12B-heretic-uncensored"]

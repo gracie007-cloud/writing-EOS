@@ -72,8 +72,9 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
     # OpenRouter (Sonar Deep Research): 103, not 105; 104 with the Theme Selector (D57); 105 with the Function Map (D61); 106 with the Subtext Check (D65); 110 with the
     # Narrative Blueprint, its two checks and the Story Advisor Check (D68); 112 with Act Structure and its review (D70); 114 with the two
     # per-chapter checks of the Character Changes Log (D71); 113 once the Rewrite leads on Claude (D74); 112 once
-    # Character Arc falls back to Amazon Ergo on OpenRouter (D76); 111 once Arc Beats does too (D77); 110 once the Logic Check does (D79)
-    assert len(stopped) == 110 and sum(c.step in per_chapter for c in stopped) == 15
+    # Character Arc falls back to Amazon Ergo on OpenRouter (D76); 111 once Arc Beats does too (D77); 110 once the Logic Check does (D79);
+    # 109, 14 of them in every chapter, once Cast Picks falls back to Qwen4 35B A3B on OpenRouter (D80)
+    assert len(stopped) == 109 and sum(c.step in per_chapter for c in stopped) == 14
     assert [len(rep["outage"][p]) for p in ("OpenRouter", "Featherless AI", "Comfy Cloud")] == [0, 0, 5]
     # media is called on Comfy Cloud first (the Author, 2026-11-25), so these have no expert elsewhere; Sound Effects
     # falls back to ElevenLabs SFX v3 (the Author, 2026-11-27)
@@ -89,8 +90,9 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
     # 37 once Fiction Tropes moved to GPT-6.2 Sol / DeepSeek V4 Pro 0813, D58; the Function Map, D61, leads on
     # GPT-6.2 Sol, so it adds one stopped component and no rescued one; so does the Subtext Check, D65, on Claude Fable 5.2;
     # 36 once the Rewrite moved to Claude Fable 5.2 / Qwen4-Max, D74; Character Arc, D76, and Arc Beats, D77, survive both ways;
-    # 35 once the Logic Check left Kimi K3, D79: it now survives on Amazon Ergo either way)
-    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 110 - 35
+    # 35 once the Logic Check left Kimi K3, D79: it now survives on Amazon Ergo either way; 34 once Cast Picks left
+    # Claude Fable 5.1 / Kimi K3, D80: it survives on Qwen4 35B A3B)
+    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 109 - 34
 
 
 def test_open_items_are_named(rep, W):
@@ -102,4 +104,4 @@ def test_open_items_are_named(rep, W):
     assert "No route for mature material" not in text
     assert ("Mature tier: 62 models, 63 routes (Featherless AI 61, OpenRouter 2), fitted to 212 subgenres · "
             "40 fine-tune bases recorded, never called") in text
-    assert "Concentrate AI: 110 components (15 of them run in every chapter)" in text
+    assert "Concentrate AI: 109 components (14 of them run in every chapter)" in text
