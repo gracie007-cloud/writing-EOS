@@ -137,12 +137,12 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     # the Canon Check, its Second Opinion and the Subtext Check carry the Canon and Continuity Verification page's dark
     # lane (D64, D65)
     assert {c.step for c in evaluators if c.mature_fallback and c.mature_fallback != "Venice Uncensored"} == {
-        "18", "19.3", "19.4", "NEW-33", "NEW-44"}
+        "18", "19.3", "19.4", "NEW-33", "NEW-44", "CD-04"}
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored", (
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Qwen4 35B A3B, "
             "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Mistral Large 4"), (
         "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, "
-            "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4"), (   # D78, the page's order
+            "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4"), (   # D78 and D82, the pages' order
         "GLM-5.3-FlashX-Legal, MiniMax M4, DavidAU/gemma-4-31B-it-Mystery-Fine-Tune-HERETIC-UNCENSORED-Thinking, "
             "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, Mistral Large 4")}   # D79
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
@@ -963,3 +963,16 @@ def test_character_type_is_the_type_classifier_on_the_think_line(W, R, RT):
     dark = [m.name for m in writer_models(ctype, R, RT, mature=True)]
     assert not any("40B" in n for n in dark)
     assert dark[0] == "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"
+
+
+def test_archetype_check_is_the_archetype_detector_on_the_think_line(W, R, RT):
+    # the restructured Character Archetype Detector page (2026-12-11, D82): the Stage 2 THINK lead infers archetypes
+    # from behaviour and still checks Inner Life (CD-03a); its 15-dimension profile, distance and modes and the
+    # overdependence, collision and constellation diagnostics are code; Stage 1 reads the Claude-written profiles
+    arch = W.by_step["CD-04"]
+    assert (arch.name, arch.needs, arch.judges) == ("Archetype Check", ["CD-03b"], ["CD-03a"])
+    assert [m.name for m in checker_models(arch, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
+                                                              "GLM-5.4", "Amazon Ergo"]
+    inner_life = experts(W.by_step["CD-03a"], R)[0][1]
+    assert choose_checker(arch, inner_life, R, RT).name == "GPT-6.2 Sol"            # never the writer's model
+    assert choose_checker(arch, inner_life, R, RT, down_providers={"Concentrate AI"}).name == "Amazon Ergo"

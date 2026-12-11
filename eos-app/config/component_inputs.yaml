@@ -121,6 +121,9 @@ components:
     - CD-03b
     judges:
     - CD-03a
+    code:
+    - archetype profile checks
+    - archetype collision and constellation diagnostics
   CD-05:
     needs:
     - CD-04

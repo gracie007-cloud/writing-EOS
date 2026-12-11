@@ -566,13 +566,17 @@ components:
   needs:
   - CD-03b
   category: Building Blocks
+  code:
+  - archetype profile checks
+  - archetype collision and constellation diagnostics
   judges:
   - CD-03a
   candidates:
-    primary: Kimi K3
-    comparable: Claude Fable 5.1
-    fallback: Qwen 3.8 Max
-  mature_fallback: Venice Uncensored
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for series flagships)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, GLM-5.4, Amazon Ergo
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    Mistral Large 4
 - step: CD-05
   name: Character Type
   database_name: Character Type Classifier
