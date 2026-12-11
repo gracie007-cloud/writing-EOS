@@ -137,14 +137,17 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     # the Canon Check, its Second Opinion and the Subtext Check carry the Canon and Continuity Verification page's dark
     # lane (D64, D65)
     assert {c.step for c in evaluators if c.mature_fallback and c.mature_fallback != "Venice Uncensored"} == {
-        "18", "19.3", "19.4", "NEW-33", "NEW-44", "CD-04"}
+        "18", "19.3", "19.4", "NEW-33", "NEW-44", "CD-04", "16"}   # Name Check (D91)
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored", (
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Qwen4 35B A3B, "
             "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Mistral Large 4"), (
         "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, "
             "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4"), (   # D78 and D82, the pages' order
         "GLM-5.3-FlashX-Legal, MiniMax M4, DavidAU/gemma-4-31B-it-Mystery-Fine-Tune-HERETIC-UNCENSORED-Thinking, "
-            "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, Mistral Large 4")}   # D79
+            "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, Mistral Large 4"), (   # D79
+        "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, "
+            "DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking, "
+            "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4")}   # D91
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
     # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76) and Arc Beats (D77) and Cast Picks (D80) and Character Type (D81) and Inner Life (D83) and Personality Type (D84) and Character State (D85) and Character Profile (D86) and Character Sheet (D87) and Character Notes (D88) and Character Polish (D89) and the Character Voice Guide (D90)
@@ -1097,3 +1100,19 @@ def test_character_voice_guide_is_the_style_bible_on_the_experience_line(W, R, R
     dark = [m.name for m in writer_models(guide, R, RT, mature=True)]
     assert not any("40B" in n or "19B" in n for n in dark)          # both named bases are recorded, never called
     assert dark[0] == "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"
+
+
+def test_name_check_is_the_name_critique_on_the_experience_line(W, R, RT):
+    # the restructured Character Name Critique page (2026-12-11, D91): still the G2 critique gate over Name Ideas, now
+    # led on the EXPERIENCE line; the KNOW and THINK co-leads and the author-gated variants specialist are recorded
+    check = W.by_step["16"]
+    assert (check.name, check.is_evaluation, check.judges, check.gate_after) == ("Name Check", True, ["6.61"],
+                                                                                "G2 · name")
+    line = ["Claude Fable 5.2", "Qwen4-Max", "MiMo-V2.6 Pro", "MiniMax M4", "Qwen4 35B A3B"]
+    assert [m.name for m in checker_models(check, R, RT)] == line
+    ideas = experts(W.by_step["6.61"], R)[0][1]
+    assert choose_checker(check, ideas, R, RT).name == "Claude Fable 5.2" != ideas.name     # never the writer (P8)
+    assert choose_checker(check, ideas, R, RT, down_providers={"Concentrate AI"}).name == "Qwen4 35B A3B"
+    assert check.mature_fallback.split(", ")[2:] == [
+        "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP", "Mistral Large 4"]
+    assert same_model_report(W, R) == STEPPED_PAST

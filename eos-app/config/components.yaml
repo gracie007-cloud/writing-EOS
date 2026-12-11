@@ -640,12 +640,18 @@ components:
   - '10.1'
   category: Building Blocks
   gate_after: G2 · name
+  code:
+  - name critique checks
+  - cast collision audit
+  - name reserve
   judges:
   - '6.61'
   candidates:
-    primary: Gemini 4 Carbon
-    comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
-  mature_fallback: Venice Uncensored
+    primary: Claude Fable 5.2 (or Claude Opus 5.5 / Claude Sonnet 5.5)
+    comparable: Qwen4-Max
+    fallback: MiMo-V2.6 Pro, MiniMax M4, Qwen4 35B A3B
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4
 - step: CD-08
   name: Character Profile
   database_name: Character Profile Builder

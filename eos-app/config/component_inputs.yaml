@@ -146,6 +146,10 @@ components:
     - '10.1'
     judges:
     - '6.61'
+    code:
+    - name critique checks
+    - cast collision audit
+    - name reserve
   CD-08:
     needs:
     - CD-05
