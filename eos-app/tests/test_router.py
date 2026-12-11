@@ -1155,3 +1155,20 @@ def test_first_draft_is_the_prose_architect_on_its_registry_line(W, R, RT):
     for s in ("33", "34"):
         assert "32" in W.by_step[s].judges and choose_checker(W.by_step[s], lead, R, RT).name != lead.name
     assert same_model_report(W, R) == STEPPED_PAST
+
+
+def test_scene_plan_is_the_plot_scene_brief_on_the_think_line(W, R, RT):
+    # the restructured Plot Scene Brief page (2026-12-11, D94): Scene Plan stays on GPT-6.2 Sol with the page's
+    # comparable Gemini 4 Neon and fallback GPT-6.1 Sol ahead of the earlier line; Amazon Ergo keeps a route off
+    # Concentrate AI; the page's low-refusal pair (Mistral Large 4, Grok 4.7) leads the dark lane but is not a
+    # mature-writer route, so mature scenes go to the uncensored list that follows
+    plan = W.by_step["27"]
+    assert [m.name for m in writer_models(plan, R, RT)] == ["GPT-6.2 Sol", "Gemini 4 Neon", "GPT-6.1 Sol",
+                                                            "DeepSeek V4 Pro 0813", "Amazon Ergo", "GLM-5.4"]
+    assert choose_writer(plan, R, RT, down_providers={"Concentrate AI"}).name == "Amazon Ergo"
+    assert plan.mature_fallback.startswith("Mistral Large 4, Grok 4.7")
+    dark = [m.name for m in writer_models(plan, R, RT, mature=True)]
+    assert dark[0] == "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"
+    assert "Mistral Large 4" not in dark and "Grok 4.7" not in dark
+    assert plan.code == ["plot scene brief checks", "scene contract and provenance audit"]
+    assert same_model_report(W, R) == STEPPED_PAST

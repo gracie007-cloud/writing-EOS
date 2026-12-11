@@ -535,6 +535,9 @@ components:
   '27':
     needs:
     - '22.5'
+    code:
+    - plot scene brief checks
+    - scene contract and provenance audit
   '29':
     needs:
     - '25'
