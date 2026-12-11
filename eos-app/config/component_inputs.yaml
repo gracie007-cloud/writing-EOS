@@ -541,6 +541,10 @@ components:
   '29':
     needs:
     - '25'
+    - '27'
+    code:
+    - world scene brief checks
+    - six worldbuilding tests and lore locks
   '27.5':
     needs:
     - '24'

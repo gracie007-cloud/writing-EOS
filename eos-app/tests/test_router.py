@@ -1172,3 +1172,24 @@ def test_scene_plan_is_the_plot_scene_brief_on_the_think_line(W, R, RT):
     assert "Mistral Large 4" not in dark and "Grok 4.7" not in dark
     assert plan.code == ["plot scene brief checks", "scene contract and provenance audit"]
     assert same_model_report(W, R) == STEPPED_PAST
+
+
+def test_setting_notes_is_the_world_scene_brief_on_gemini_4_neon(W, R, RT):
+    # the restructured Worldbuilding Scene Brief page (2026-12-11, D95): Setting Notes moves its lead from Gemini 4
+    # Carbon to Gemini 4 Neon (thinking level medium, routing.yaml), with Kimi K3.1 Pro and DeepSeek V4 Pro 0813;
+    # Carbon becomes the canon audit counterpart; it now needs the Scene Plan (27) for its hooks and withholding locks;
+    # the Timeline Check (30) judges it on another model (P8)
+    notes = W.by_step["29"]
+    assert notes.needs == ["25", "27"]
+    assert [m.name for m in writer_models(notes, R, RT)] == ["Gemini 4 Neon", "Kimi K3.1 Pro", "DeepSeek V4 Pro 0813",
+                                                             "MiniMax M4", "Hy4"]
+    import yaml
+    from pathlib import Path
+    settings = yaml.safe_load((Path(__file__).resolve().parent.parent / "config" / "routing.yaml").read_text())
+    assert settings["model_settings"]["gemini-4-neon"]["reasoning_effort"] == "medium"
+    assert notes.mature_fallback.startswith("Mistral Large 4, Grok 4.7")
+    assert writer_models(notes, R, RT, mature=True)[0].name == \
+        "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"
+    lead = experts(notes, R)[0][1]
+    assert "29" in W.by_step["30"].judges and choose_checker(W.by_step["30"], lead, R, RT).name != lead.name
+    assert same_model_report(W, R) == STEPPED_PAST
