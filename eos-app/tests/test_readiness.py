@@ -75,8 +75,9 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
     # Character Arc falls back to Amazon Ergo on OpenRouter (D76); 111 once Arc Beats does too (D77); 110 once the Logic Check does (D79);
     # 109, 14 of them in every chapter, once Cast Picks falls back to Qwen4 35B A3B on OpenRouter (D80); 108 once
     # Character Type falls back to Amazon Ergo (D81); 107 once Archetype Check does too (D82); 106 once Inner Life
-    # falls back to Qwen4 35B A3B on OpenRouter (D83); 105 once Personality Type does too (D84)
-    assert len(stopped) == 105 and sum(c.step in per_chapter for c in stopped) == 14
+    # falls back to Qwen4 35B A3B on OpenRouter (D83); 105 once Personality Type does too (D84); 104, 13 of them in
+    # every chapter, once Character State does too (D85)
+    assert len(stopped) == 104 and sum(c.step in per_chapter for c in stopped) == 13
     assert [len(rep["outage"][p]) for p in ("OpenRouter", "Featherless AI", "Comfy Cloud")] == [0, 0, 5]
     # media is called on Comfy Cloud first (the Author, 2026-11-25), so these have no expert elsewhere; Sound Effects
     # falls back to ElevenLabs SFX v3 (the Author, 2026-11-27)
@@ -95,8 +96,9 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
     # 35 once the Logic Check left Kimi K3, D79: it now survives on Amazon Ergo either way; 34 once Cast Picks left
     # Claude Fable 5.1 / Kimi K3, D80: it survives on Qwen4 35B A3B; 33 once Character Type did too, D81: it survives
     # on Amazon Ergo; 32 once Archetype Check left Kimi K3 / Claude Fable 5.1, D82: it survives on Amazon Ergo too;
-    # 31 once Inner Life left them, D83: it survives on Qwen4 35B A3B; 30 once Personality Type did too, D84)
-    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 105 - 30
+    # 31 once Inner Life left them, D83: it survives on Qwen4 35B A3B; 30 once Personality Type did too, D84; 29 once
+    # Character State did too, D85)
+    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 104 - 29
 
 
 def test_open_items_are_named(rep, W):
@@ -108,4 +110,4 @@ def test_open_items_are_named(rep, W):
     assert "No route for mature material" not in text
     assert ("Mature tier: 62 models, 63 routes (Featherless AI 61, OpenRouter 2), fitted to 212 subgenres · "
             "40 fine-tune bases recorded, never called") in text
-    assert "Concentrate AI: 105 components (14 of them run in every chapter)" in text
+    assert "Concentrate AI: 104 components (13 of them run in every chapter)" in text

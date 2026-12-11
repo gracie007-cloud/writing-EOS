@@ -522,6 +522,11 @@ components:
     needs:
     - '24'
     - '27'
+    - CD-03b
+    - CD-03a
+    code:
+    - personality state exam checks
+    - append-only personality state ledger
   NEW-42:
     needs:
     - '24'

@@ -1876,15 +1876,23 @@ components:
   phase: K
   runs: per_chapter
   task_type: synthesis
-  swarm: light
+  swarm: full
   jev: advises
   needs:
   - '24'
   - '27'
+  - CD-03b
+  - CD-03a
   category: Building Blocks
+  code:
+  - personality state exam checks
+  - append-only personality state ledger
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2 (or Claude Sonnet 5.5 / Claude Opus 5.5)
+    comparable: Qwen4-Max
+    fallback: GLM-5.4, MiniMax M4, Qwen4 35B A3B
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking,
+    DavidAU/Qwen3.5-40B-RoughHouse-Claude-4.6-Opus-Polar-Deckard-Uncensored-Heretic-Thinking, Mistral Large 4
 - step: NEW-42
   name: Character Direction
   database_name: Character Director
