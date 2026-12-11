@@ -548,6 +548,12 @@ components:
     needs:
     - '27.5'
     - NEW-42
+    - '27'
+    - CD-09
+    - '13'
+    code:
+    - character scene brief checks
+    - scene brief structural audit
   '30':
     needs:
     - '27'

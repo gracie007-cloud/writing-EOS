@@ -77,8 +77,8 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
     # Character Type falls back to Amazon Ergo (D81); 107 once Archetype Check does too (D82); 106 once Inner Life
     # falls back to Qwen4 35B A3B on OpenRouter (D83); 105 once Personality Type does too (D84); 104, 13 of them in
     # every chapter, once Character State does too (D85); 103 once Character Profile does too (D86); 102 once
-    # Character Sheet does too (D87)
-    assert len(stopped) == 102 and sum(c.step in per_chapter for c in stopped) == 13
+    # Character Sheet does too (D87); 101, 12 of them in every chapter, once Character Notes does too (D88)
+    assert len(stopped) == 101 and sum(c.step in per_chapter for c in stopped) == 12
     assert [len(rep["outage"][p]) for p in ("OpenRouter", "Featherless AI", "Comfy Cloud")] == [0, 0, 5]
     # media is called on Comfy Cloud first (the Author, 2026-11-25), so these have no expert elsewhere; Sound Effects
     # falls back to ElevenLabs SFX v3 (the Author, 2026-11-27)
@@ -99,8 +99,8 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
     # on Amazon Ergo; 32 once Archetype Check left Kimi K3 / Claude Fable 5.1, D82: it survives on Amazon Ergo too;
     # 31 once Inner Life left them, D83: it survives on Qwen4 35B A3B; 30 once Personality Type did too, D84; 29 once
     # Character State did too, D85; 28 once Character Profile did too, D86; 27 once
-    # Character Sheet did too, D87)
-    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 102 - 27
+    # Character Sheet did too, D87; Character Notes, D88, was never on them but now survives on Qwen4 35B A3B)
+    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 101 - 27
 
 
 def test_open_items_are_named(rep, W):
@@ -112,4 +112,4 @@ def test_open_items_are_named(rep, W):
     assert "No route for mature material" not in text
     assert ("Mature tier: 62 models, 63 routes (Featherless AI 61, OpenRouter 2), fitted to 212 subgenres · "
             "40 fine-tune bases recorded, never called") in text
-    assert "Concentrate AI: 102 components (13 of them run in every chapter)" in text
+    assert "Concentrate AI: 101 components (12 of them run in every chapter)" in text

@@ -147,7 +147,7 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
             "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, Mistral Large 4")}   # D79
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76) and Arc Beats (D77) and Cast Picks (D80) and Character Type (D81) and Inner Life (D83) and Personality Type (D84) and Character State (D85) and Character Profile (D86) and Character Sheet (D87)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76) and Arc Beats (D77) and Cast Picks (D80) and Character Type (D81) and Inner Life (D83) and Personality Type (D84) and Character State (D85) and Character Profile (D86) and Character Sheet (D87) and Character Notes (D88)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
         "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "13", "15", "19", "20", "20.1", "22.5", "23", "24", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
             "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38", "36",
@@ -806,7 +806,7 @@ def test_character_direction_runs_before_character_notes_and_its_fix_only_on_a_f
     fix, canon, summary = (W.by_step[s] for s in ("NEW-43", "NEW-41", "36.5"))
     assert state.flow_order + 1 == direct.flow_order == notes.flow_order - 1
     assert canon.flow_order + 1 == fix.flow_order == summary.flow_order - 1
-    assert direct.needs == ["24", "27", "27.5", "19"] and notes.needs == ["27.5", "NEW-42"]
+    assert direct.needs == ["24", "27", "27.5", "19"] and notes.needs == ["27.5", "NEW-42", "27", "CD-09", "13"]
     assert fix.needs == ["NEW-40", "NEW-41"] and fix.gate_after is None
     assert (direct.runs, fix.runs, direct.jev, fix.jev) == ("per_chapter", "on_failure", "advises", "advises")
     line = ["Claude Fable 5.2", "Qwen4-Max", "MiMo-V2.6 Pro", "MiniMax M4", "Qwen4 35B A3B"]
@@ -1049,3 +1049,17 @@ def test_character_sheet_is_the_sheet_generator_on_the_experience_line(W, R, RT)
     dark = [m.name for m in writer_models(sheet, R, RT, mature=True)]
     assert not any("40B" in n for n in dark)
     assert dark[0] == "DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking"
+
+
+def test_character_notes_is_the_scene_brief_on_the_experience_line(W, R, RT):
+    # the restructured Character Scene Brief page (2026-12-11, D88): Pass 1 and the Leader QA Gate on the EXPERIENCE
+    # line; MiMo-V2.6 Pro, the page's second comparable, leads the fallbacks; the THINK Pass 2 auditor is code-checked
+    notes = W.by_step["28"]
+    line = ["Claude Fable 5.2", "Qwen4-Max", "MiMo-V2.6 Pro", "MiniMax M4", "GLM-5.4", "Qwen4 35B A3B"]
+    assert [m.name for m in writer_models(notes, R, RT)] == line
+    assert choose_writer(notes, R, RT, down_providers={"Concentrate AI"}).name == "Qwen4 35B A3B"
+    assert notes.mature_fallback.split(", ") == [
+        "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking", "Qwen4 35B A3B",
+        "DavidAU/Qwen3.5-40B-RoughHouse-Claude-4.6-Opus-Polar-Deckard-Uncensored-Heretic-Thinking", "Mistral Large 4"]
+    assert writer_models(notes, R, RT, mature=True)        # the named 40B bases are never called; the tier stands behind
+    assert same_model_report(W, R) == STEPPED_PAST
