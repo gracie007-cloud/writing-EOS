@@ -653,14 +653,23 @@ components:
   phase: D
   runs: sequence
   task_type: synthesis
-  swarm: light
+  swarm: full
   jev: advises
   needs:
   - CD-05
+  - CD-03a
+  - CD-03b
+  - CD-04
   category: Building Blocks
+  code:
+  - character profile checks
+  - canon status register
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2 (or Claude Sonnet 5.5 / Claude Opus 5.5)
+    comparable: Qwen4-Max
+    fallback: MiMo-V2.6 Pro, MiniMax M4, Qwen4 35B A3B
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4
 - step: CD-08a
   name: Mirror Map
   database_name: Mirror Map

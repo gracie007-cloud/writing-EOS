@@ -149,6 +149,12 @@ components:
   CD-08:
     needs:
     - CD-05
+    - CD-03a
+    - CD-03b
+    - CD-04
+    code:
+    - character profile checks
+    - canon status register
   CD-08a:
     needs:
     - CD-08
