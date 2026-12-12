@@ -2164,7 +2164,12 @@ components:
   jev: settles
   needs:
   - '32'
+  - '15'
+  - '3'
   category: Prose Writing
+  code:
+  - drift vector and style audit report
+  - line scans and drift routing
   judges:
   - '32'
   - '35'
@@ -2175,9 +2180,11 @@ components:
   - NEW-45
   - NEW-46
   candidates:
-    primary: GPT-6.1 Sol
-    comparable: MiMo-V2.6-Pro (least-gap — not parity)
-  mature_fallback: Venice Uncensored
+    primary: Claude Fable 5.2 (or Claude Opus 5.5 / Claude Sonnet 5.5)
+    comparable: Kimi K3.1 Pro
+    fallback: Gemini 4 Carbon, Kimi K3, GPT-6.2 Sol, MiMo-V2.6 Pro
+  mature_fallback: Mistral Large 4, Grok 4.7, Qwen4 35B A3B, DavidAU/Qwen3.5-40B-Claude-4.5-Opus-High-Reasoning-Thinking,
+    e-n-v-y/L3.3-Electra-R1-70b-Elarablated-v0.1, Venice Uncensored
 - step: NEW-44
   name: Structure Check
   database_name: Prose Structural Auditor

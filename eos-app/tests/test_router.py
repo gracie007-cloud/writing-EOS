@@ -18,6 +18,13 @@ from eos_app.workflow import load_components
 # router steps past to its comparable, Kimi K3.1 Pro, for each of them.
 STEPPED_PAST = ["Logic Check and Synopsis both have GPT-6.2 Sol as Primary",
                 "Logic Check and Character Arc both have GPT-6.2 Sol as Primary",
+                # D103: the Voice and Style Check now leads on Claude Fable 5.2 like the writers it judges
+                "Voice and Style Check and First Draft both have Claude Fable 5.2 as Primary",
+                "Voice and Style Check and Rewrite both have Claude Fable 5.2 as Primary",
+                "Voice and Style Check and Polish both have Claude Fable 5.2 as Primary",
+                "Voice and Style Check and Character Interview both have Claude Fable 5.2 as Primary",
+                "Voice and Style Check and Dialogue both have Claude Fable 5.2 as Primary",
+                "Voice and Style Check and Passage Composer both have Claude Fable 5.2 as Primary",
                 "Chapter Feel Check and First Draft both have Claude Fable 5.2 as Primary",
                 "Chapter Feel Check and Rewrite both have Claude Fable 5.2 as Primary",
                 "Chapter Feel Check and Polish both have Claude Fable 5.2 as Primary",
@@ -144,7 +151,7 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     # the Canon Check, its Second Opinion and the Subtext Check carry the Canon and Continuity Verification page's dark
     # lane (D64, D65)
     assert {c.step for c in evaluators if c.mature_fallback and c.mature_fallback != "Venice Uncensored"} == {
-        "18", "19.3", "19.4", "NEW-33", "NEW-44", "CD-04", "16", "NEW-47"}   # Name Check (D91), Chapter Feel Check (D100)
+        "18", "19.3", "19.4", "NEW-33", "NEW-44", "CD-04", "16", "NEW-47", "34"}   # Name Check (D91), Chapter Feel Check (D100)
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored", (
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Qwen4 35B A3B, "
             "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Mistral Large 4"), (
@@ -156,7 +163,9 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
             "DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking, "
             "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4"), (   # D91
         "Mistral Large 4, Grok 4.7, Qwen4 35B A3B, DavidAU/Qwen3.5-40B-Claude-4.5-Opus-High-Reasoning-Thinking, "
-            "e-n-v-y/L3.3-Electra-R1-70b-Elarablated-v0.1")}   # D100, the page's dark lane in its order
+            "e-n-v-y/L3.3-Electra-R1-70b-Elarablated-v0.1"), (   # D100, the page's dark lane in its order
+        "Mistral Large 4, Grok 4.7, Qwen4 35B A3B, DavidAU/Qwen3.5-40B-Claude-4.5-Opus-High-Reasoning-Thinking, "
+            "e-n-v-y/L3.3-Electra-R1-70b-Elarablated-v0.1, Venice Uncensored")}   # D103, ahead of the earlier lane
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
     # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76) and Arc Beats (D77) and Cast Picks (D80) and Character Type (D81) and Inner Life (D83) and Personality Type (D84) and Character State (D85) and Character Profile (D86) and Character Sheet (D87) and Character Notes (D88) and Character Polish (D89) and the Character Voice Guide (D90) and Polish (D92) and First Draft and Dialogue (D97, D98) and the Passage Composer (D99) and the Book Constructor (D101)
