@@ -8,6 +8,7 @@ from eos_app.positioning import (BIBLE, CONFLICT, CONFLICT_OPTIONS, COMP_PROFILE
                                  check_bible, check_equation, check_hierarchy, check_publisher_fit, detect_conflicts,
                                  distance, export_query, propagate, recency, require_upstream, slop, statement,
                                  tier_comp, why_this_comp)
+from eos_app import positioning_bible
 from eos_app.workflow import check_order, load_components
 
 TODAY = dt.date(2026, 12, 12)
@@ -51,9 +52,9 @@ def bible(**kw):
 def test_the_row_sits_first_in_sales_and_gates_everything_after_it():
     W = load_components()
     c = W.by_step["NEW-51"]
-    assert c.code == list(LABELS) and c.needs == list(UPSTREAM) and c.flow_order == 127 and c.phase == "N"
+    assert c.code == list(LABELS) + list(positioning_bible.LABELS) and c.needs == list(UPSTREAM) and c.flow_order == 127 and c.phase == "N"
     assert c.gate_after.startswith("Author approves the Positioning Bible")
-    assert c.candidates["primary"].startswith("GPT-6.2 Sol") and c.candidates["comparable"] == "DeepSeek V4 Pro 0813"
+    assert c.candidates["primary"].startswith("GPT-6.2 Sol") and c.candidates["comparable"] == "Gemini 4 Neon"
     for step in ("NEW-49", "40", "NEW-09", "NEW-10"):
         assert "NEW-51" in W.by_step[step].needs
     assert check_order(W) == [] and W.by_step["NEW-48"].flow_order < c.flow_order < W.by_step["NEW-49"].flow_order

@@ -861,6 +861,7 @@ components:
     code:
     - comp tiers and why-this-comp test
     - positioning bible and conflict detection
+    - versioned bible, boundaries and review cascade
   NEW-49:
     needs:
     - NEW-48

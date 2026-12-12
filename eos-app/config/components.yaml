@@ -2737,10 +2737,11 @@ components:
   code:
   - comp tiers and why-this-comp test
   - positioning bible and conflict detection
+  - versioned bible, boundaries and review cascade
   candidates:
     primary: GPT-6.2 Sol (strict structured outputs)
-    comparable: DeepSeek V4 Pro 0813
-    fallback: GPT-6.1 Sol, GLM-5.3, Kimi K3
+    comparable: Gemini 4 Neon
+    fallback: GPT-6.1 Sol, Muse Wonder, DeepSeek V4 Pro 0813, GLM-5.3, Kimi K3
   mature_fallback: DeepSeek V4 Pro 0813, Qwen4 35B A3B, Hy4 Flash
 - step: NEW-49
   name: Media Director
