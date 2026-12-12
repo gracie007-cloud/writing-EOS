@@ -674,11 +674,30 @@ components:
     - '35'
     - '37'
     - '38'
+  NEW-47:
+    needs:
+    - '32'
+    - '27'
+    - '28'
+    - '13'
+    - '3'
+    - '19'
+    code:
+    - critique matrix and diagnostic classifications
+    - repetition, restraint and scope checks
+    judges:
+    - '32'
+    - '35'
+    - '37'
+    - '38'
+    - NEW-45
+    - NEW-46
   '35':
     needs:
     - '33'
     - '34'
     - NEW-44
+    - NEW-47
     code:
     - auto-fail checks
     - craft measures
@@ -688,6 +707,7 @@ components:
     - '33'
     - '34'
     - NEW-44
+    - NEW-47
     code:
     - auto-fail checks
     - craft measures

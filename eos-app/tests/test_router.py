@@ -13,9 +13,16 @@ from eos_app.workflow import load_components
 # The pairings the router steps past at each call (P8): a checker whose Primary is also the Primary of a component it
 # judges. The restructured Logic Critique page (D79) puts the Logic Check on GPT-6.2 Sol, the lead of the Synopsis and
 # Character Arc it judges; its own schema lets Pass 1 run on DeepSeek V4 Pro 0813, and Pass 2 is cross-family. Any
-# other pairing still fails.
+# other pairing still fails. The restructured Emotional Critique page (D100) puts the Chapter Feel Check on Claude Fable
+# 5.2, the lead of the chapter writers it judges, as a stateless adversarial audit with cross-model triangulation; the
+# router steps past to its comparable, Kimi K3.1 Pro, for each of them.
 STEPPED_PAST = ["Logic Check and Synopsis both have GPT-6.2 Sol as Primary",
-                "Logic Check and Character Arc both have GPT-6.2 Sol as Primary"]
+                "Logic Check and Character Arc both have GPT-6.2 Sol as Primary",
+                "Chapter Feel Check and First Draft both have Claude Fable 5.2 as Primary",
+                "Chapter Feel Check and Rewrite both have Claude Fable 5.2 as Primary",
+                "Chapter Feel Check and Polish both have Claude Fable 5.2 as Primary",
+                "Chapter Feel Check and Dialogue both have Claude Fable 5.2 as Primary",
+                "Chapter Feel Check and Passage Composer both have Claude Fable 5.2 as Primary"]
 
 
 @pytest.fixture(scope="module")
@@ -131,13 +138,13 @@ def test_no_checker_shares_its_primary_with_what_it_judges(W, R):
 
 def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     evaluators = [c for c in W.components if c.is_evaluation]
-    assert len(evaluators) == 30                # Act Structure Review (D70), the two Character Changes Log checks (D71),
-    # the Structure Check (D78)
+    assert len(evaluators) == 31                # Act Structure Review (D70), the two Character Changes Log checks (D71),
+    # the Structure Check (D78), the Chapter Feel Check (D100)
     assert {c.step for c in evaluators if c.mature_fallback is None} == {"NEW-20", "NEW-25"}   # left open
     # the Canon Check, its Second Opinion and the Subtext Check carry the Canon and Continuity Verification page's dark
     # lane (D64, D65)
     assert {c.step for c in evaluators if c.mature_fallback and c.mature_fallback != "Venice Uncensored"} == {
-        "18", "19.3", "19.4", "NEW-33", "NEW-44", "CD-04", "16"}   # Name Check (D91)
+        "18", "19.3", "19.4", "NEW-33", "NEW-44", "CD-04", "16", "NEW-47"}   # Name Check (D91), Chapter Feel Check (D100)
     assert {c.mature_fallback for c in evaluators if c.mature_fallback} == {"Venice Uncensored", (
         "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Qwen4 35B A3B, "
             "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Mistral Large 4"), (
@@ -147,7 +154,9 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
             "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, Mistral Large 4"), (   # D79
         "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, "
             "DavidAU/gemma-4-31B-it-The-DECKARD-HERETIC-UNCENSORED-Thinking, "
-            "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4")}   # D91
+            "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4"), (   # D91
+        "Mistral Large 4, Grok 4.7, Qwen4 35B A3B, DavidAU/Qwen3.5-40B-Claude-4.5-Opus-High-Reasoning-Thinking, "
+            "e-n-v-y/L3.3-Electra-R1-70b-Elarablated-v0.1")}   # D100, the page's dark lane in its order
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
     # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76) and Arc Beats (D77) and Cast Picks (D80) and Character Type (D81) and Inner Life (D83) and Personality Type (D84) and Character State (D85) and Character Profile (D86) and Character Sheet (D87) and Character Notes (D88) and Character Polish (D89) and the Character Voice Guide (D90) and Polish (D92) and First Draft and Dialogue (D97, D98)
@@ -830,7 +839,7 @@ def test_rewrite_is_the_controlled_revision_and_its_checks_verify_it(W, R, RT):
     rw, cont, style = (W.by_step[s] for s in ("35", "33", "34"))
     assert [m.name for m in writer_models(rw, R, RT)] == ["Claude Fable 5.2", "Qwen4-Max", "MiMo-V2.6 Pro",
                                                           "MiniMax M4", "Qwen4 35B A3B"]
-    assert rw.runs == "on_failure" and rw.jev == "advises" and rw.needs == ["33", "34", "NEW-44"]
+    assert rw.runs == "on_failure" and rw.jev == "advises" and rw.needs == ["33", "34", "NEW-44", "NEW-47"]
     assert rw.mature_fallback.split(", ") == [
         "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking",
         "DavidAU/Qwen3.5-9B-The-Deckard-Pro-Writer-Uncensored-Heretic", "TheDrummer/UnslopNemo-12B-v4.1",
@@ -911,7 +920,7 @@ def test_structure_check_audits_the_draft_read_only_before_the_rewrite(W, R, RT)
     # after the Voice and Style Check and before the Rewrite, which reads its findings; never on the drafter (P8)
     audit, draft = W.by_step["NEW-44"], W.by_step["32"]
     assert (audit.name, audit.phase, audit.runs, audit.gate_after) == ("Structure Check", "K", "per_chapter", None)
-    assert W.by_step["34"].flow_order + 1 == audit.flow_order == W.by_step["35"].flow_order - 1
+    assert W.by_step["34"].flow_order + 1 == audit.flow_order == W.by_step["NEW-47"].flow_order - 1  # D100
     assert audit.needs == ["32", "15", "27", "19"] and audit.judges == ["32", "35", "37", "38"]
     assert [m.name for m in checker_models(audit, R, RT)] == ["GPT-6.2 Sol", "DeepSeek V4 Pro 0813", "GPT-6.1 Sol",
                                                               "GLM-5.4", "Amazon Ergo"]
@@ -1125,7 +1134,7 @@ def test_polish_refines_to_the_seven_levels_on_the_experience_line(W, R, RT):
     # the restructured Prose Variation Style & Technique page (2026-12-11, D92): Polish works to the seven-level craft
     # standard on the Rewrite's line and dark lane; the Structure Check audits Levels 1-3 read-only on its own line (P8)
     polish, rewrite, audit = (W.by_step[s] for s in ("37", "35", "NEW-44"))
-    assert (polish.runs, polish.needs) == ("per_chapter", ["33", "34", "NEW-44"])
+    assert (polish.runs, polish.needs) == ("per_chapter", ["33", "34", "NEW-44", "NEW-47"])
     line = ["Claude Fable 5.2", "Qwen4-Max", "MiMo-V2.6 Pro", "MiniMax M4", "Qwen4 35B A3B"]
     assert [m.name for m in writer_models(polish, R, RT)] == line
     assert choose_writer(polish, R, RT, down_providers={"Concentrate AI"}).name == "Qwen4 35B A3B"
@@ -1214,6 +1223,26 @@ def test_the_passage_composer_is_a_new_on_demand_prose_writer_after_first_draft(
     for s in ("33", "34"):
         assert "NEW-46" in W.by_step[s].judges and choose_checker(W.by_step[s], lead, R, RT).name != lead.name
     assert same_model_report(W, R) == STEPPED_PAST
+
+
+def test_the_chapter_feel_check_is_the_per_chapter_emotional_critique_before_the_rewrite(W, R, RT):
+    # the restructured Emotional Critique page (2026-12-12, D100): a new per-chapter checker, Chapter Feel Check
+    # (NEW-47), in the parallel diagnostic gate after the Structure Check and before Rewrite, which (with Polish) needs
+    # its diagnosis; the story-stage Emotion Check (17) keeps its role and line. It leads on Claude Fable 5.2 as the
+    # page says, so for the Fable-led chapter writers it judges the router steps past to Kimi K3.1 Pro (P8)
+    from eos_app.workflow import chapter_loop
+    feel, rw = W.by_step["NEW-47"], W.by_step["35"]
+    assert feel.is_evaluation and feel in chapter_loop(W) and not feel.writes_prose
+    assert W.by_step["NEW-44"].flow_order + 1 == feel.flow_order == rw.flow_order - 1
+    assert "NEW-47" in rw.needs and "NEW-47" in W.by_step["37"].needs
+    assert {"32", "13", "3", "19"} <= set(feel.needs)
+    assert set(feel.judges) == {"32", "35", "37", "38", "NEW-45", "NEW-46"}
+    assert [m.name for _, m in experts(feel, R)][:2] == ["Claude Fable 5.2", "Kimi K3.1 Pro"]
+    for s in ("32", "35", "37", "NEW-45", "NEW-46"):
+        lead = experts(W.by_step[s], R)[0][1]
+        assert lead.name == "Claude Fable 5.2" and choose_checker(feel, lead, R, RT).name == "Kimi K3.1 Pro"
+    assert W.by_step["17"].phase == "I" and W.by_step["17"].judges == W.by_step["18"].judges
+    assert [m.strip() for m in feel.mature_fallback.split(",")][:2] == ["Mistral Large 4", "Grok 4.7"]
 
 
 def test_scene_plan_is_the_plot_scene_brief_on_the_think_line(W, R, RT):

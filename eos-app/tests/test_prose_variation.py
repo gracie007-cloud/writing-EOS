@@ -33,7 +33,7 @@ def audit(**over):
 
 def test_polish_is_wired_to_the_prose_variation_page():
     c = load_components().by_step["37"]
-    assert (c.name, c.runs, c.needs) == ("Polish", "per_chapter", ["33", "34", "NEW-44"])
+    assert (c.name, c.runs, c.needs) == ("Polish", "per_chapter", ["33", "34", "NEW-44", "NEW-47"])
     assert c.code == ["auto-fail checks", "craft measures", "facts unchanged", *pv.LABELS]
     assert len(pv.LEVELS) == 7 and len(pv.LEVERS) == 7 and len(pv.REVISION_MODES) == 5
     assert pv.lengths(PASSAGE) == [7, 30, 3, 9]
