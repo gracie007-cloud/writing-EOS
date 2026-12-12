@@ -2697,10 +2697,34 @@ components:
     primary: Gemini 4 Carbon, Claude Fable 5.2
     comparable: Kimi K3.1 Pro, Mistral Large 4
     fallback: GPT-6.1 Sol, Pareto Latest
+- step: NEW-49
+  name: Media Director
+  database_name: Audio-Visual Production Director
+  flow_order: 127
+  phase: N
+  runs: sequence
+  task_type: synthesis
+  swarm: full
+  jev: advises
+  needs:
+  - NEW-48
+  - NEW-05b
+  - '19'
+  - NEW-18
+  category: Building Blocks
+  gate_after: Author approves the Media Bible and every promotion to Media Canon
+  code:
+  - media canon lock and promotion gate
+  - production contracts and asset QA
+  candidates:
+    primary: GPT-6.2 Sol (1.05M context; vision QA of covers and thumbnails)
+    comparable: Gemini 4 Neon
+    fallback: GPT-6.1 Sol
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: '40'
   name: Blurb
   database_name: Book Blurb
-  flow_order: 127
+  flow_order: 128
   phase: N
   runs: sequence
   task_type: ideation
@@ -2709,14 +2733,17 @@ components:
   needs:
   - '36.5'
   - NEW-13.2
+  - NEW-49
   category: Sales & Marketing
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: GPT-6.2 Sol
+    comparable: Gemini 4 Neon
+    fallback: GPT-6.1 Sol, Kimi K3
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: NEW-09
   name: Agent Submission
   database_name: Query / Submission Synopsis & Pitch
-  flow_order: 128
+  flow_order: 129
   phase: N
   runs: on_demand
   task_type: ideation
@@ -2733,7 +2760,7 @@ components:
 - step: NEW-08
   name: Cover Brief
   database_name: Cover Brief
-  flow_order: 129
+  flow_order: 130
   phase: N
   runs: sequence
   task_type: ideation
@@ -2741,14 +2768,17 @@ components:
   jev: advises
   needs:
   - '40'
+  - NEW-49
   category: Sales & Marketing
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: GPT-6.2 Sol (with Gemini 4 Neon at thinking_level medium for visual reasoning)
+    comparable: Gemini 4 Neon
+    fallback: GPT-6.1 Sol, Kimi K3
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: NEW-22
   name: Cover Art
   database_name: Cover Art
-  flow_order: 130
+  flow_order: 131
   phase: N
   runs: sequence
   task_type: media
@@ -2761,13 +2791,13 @@ components:
   gate_after: Author picks the cover
   modality: Image
   candidates:
-    primary: GPT Image 2
+    primary: FLUX.2 Pro
     comparable: 'Ideogram v4: Text to Image'
-    fallback: 'Qwen-Image: Text to Image'
+    fallback: 'Nano Banana Pro, GPT Image 2, Z-Image-Turbo Text to Image, Qwen-Image: Text to Image'
 - step: NEW-10
   name: Launch Plan
   database_name: Author Bio / Platform / ARC / Pricing / Distribution
-  flow_order: 131
+  flow_order: 132
   phase: N
   runs: sequence
   task_type: synthesis
@@ -2782,7 +2812,7 @@ components:
 - step: '43'
   name: Marketing Copy
   database_name: Marketing, Promotion & Sales Copy
-  flow_order: 132
+  flow_order: 133
   phase: N
   runs: sequence
   task_type: ideation
@@ -2797,7 +2827,7 @@ components:
 - step: NEW-23
   name: Marketing Visuals
   database_name: Marketing Visuals
-  flow_order: 133
+  flow_order: 134
   phase: N
   runs: sequence
   task_type: media
@@ -2806,16 +2836,17 @@ components:
   needs:
   - '43'
   - NEW-22
+  - NEW-49
   category: Sales & Marketing
   modality: Image
   candidates:
-    primary: FLUX.2 Pro
-    comparable: 'Qwen-Image: Text to Image'
-    fallback: Z-Image-Turbo Text to Image
+    primary: 'Ideogram v4: Text to Image'
+    comparable: FLUX.2 Pro
+    fallback: 'Qwen-Image 3.0: Text to Image, Z-Image-Turbo Text to Image'
 - step: '41'
   name: Audiobook Script
   database_name: Audiobook Script
-  flow_order: 134
+  flow_order: 135
   phase: N
   runs: on_demand
   task_type: prose
@@ -2823,14 +2854,18 @@ components:
   jev: advises
   needs:
   - NEW-05b
+  - NEW-49
   category: Sales & Marketing
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2 (or Claude Sonnet 5.5)
+    comparable: Kimi K3.1 Pro
+    fallback: Kimi K3
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.5-9B-The-Deckard-Pro-Writer-Uncensored-Heretic,
+    TheDrummer/UnslopNemo-12B-v4.1, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4
 - step: NEW-24
   name: Audiobook Narration
   database_name: Audiobook Narration
-  flow_order: 135
+  flow_order: 136
   phase: N
   runs: on_demand
   task_type: media
@@ -2841,13 +2876,13 @@ components:
   category: Sales & Marketing
   modality: Speech
   candidates:
-    primary: Fish Audio S2 Pro
-    comparable: Gemini 3.1 Flash TTS Preview
+    primary: Gemini 3.1 Flash TTS Preview
+    comparable: Fish Audio S2 Pro
     fallback: Chatterbox
 - step: NEW-25
   name: Narration Check
   database_name: Narration Check
-  flow_order: 136
+  flow_order: 137
   phase: N
   runs: on_demand
   task_type: verdict
@@ -2869,7 +2904,7 @@ components:
 - step: '42'
   name: Book Trailer
   database_name: Cinematic Storyboard & Trailer Script
-  flow_order: 137
+  flow_order: 138
   phase: N
   runs: on_demand
   task_type: ideation
@@ -2877,14 +2912,17 @@ components:
   jev: advises
   needs:
   - '36.5'
+  - NEW-49
   category: Sales & Marketing
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: GPT-6.2 Sol (with Gemini 4 Neon at thinking_level medium for visual reasoning)
+    comparable: Gemini 4 Neon
+    fallback: GPT-6.1 Sol, MiMo-V2.6 Pro, Kimi K3
+  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: NEW-27
   name: Music
   database_name: Music
-  flow_order: 138
+  flow_order: 139
   phase: N
   runs: on_demand
   task_type: media
@@ -2901,7 +2939,7 @@ components:
 - step: NEW-28
   name: Sound Effects
   database_name: Sound Effects
-  flow_order: 139
+  flow_order: 140
   phase: N
   runs: on_demand
   task_type: media
@@ -2918,7 +2956,7 @@ components:
 - step: NEW-26
   name: Trailer Video
   database_name: Trailer Video
-  flow_order: 140
+  flow_order: 141
   phase: N
   runs: on_demand
   task_type: media
@@ -2937,7 +2975,7 @@ components:
 - step: NEW-29
   name: Trailer Assembly
   database_name: Trailer Assembly
-  flow_order: 141
+  flow_order: 142
   phase: N
   runs: on_demand
   task_type: code
@@ -2953,7 +2991,7 @@ components:
 - step: NEW-11
   name: Translations
   database_name: Translation & Other Derivatives
-  flow_order: 142
+  flow_order: 143
   phase: N
   runs: on_demand
   task_type: ideation

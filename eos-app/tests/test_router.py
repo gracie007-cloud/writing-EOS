@@ -184,7 +184,8 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
         "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "13", "15", "19", "20", "20.1", "22.5", "23", "24", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
             "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38", "36",
             "NEW-42", "NEW-43", "35", "CD-05", "CD-03a", "CD-03b", "27.5", "CD-08", "CD-09", "CD-11", "CD-10", "37", "32", "NEW-45", "NEW-46", "NEW-48",
-            "PROP-02"}   # D107: the Word Count Estimator's local pipeline lane
+            "PROP-02",   # D107: the Word Count Estimator's local pipeline lane
+            "NEW-49", "40", "NEW-08", "42", "41"}   # D108: the Media Director and its text sub-roles (41 on Polish's lane)
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -518,17 +519,20 @@ def test_editing_tools_run_on_their_own_experts_not_the_genre_fine_tunes(W, R, R
 
 def test_media_components_use_media_models_through_their_providers(W, R, RT):
     cover, narration = W.by_step["NEW-22"], W.by_step["NEW-24"]
+    # D108: FLUX.2 Pro leads the cover render, Ideogram v4 sets the title lettering, then the page's stand-ins
     assert cover.makes_media and [m.name for m in writer_models(cover, R, RT)] == [
-        "GPT Image 2", "Ideogram v4: Text to Image", "Qwen-Image: Text to Image"]
-    assert [route(m, RT) for m in writer_models(cover, R, RT)] == ["openrouter", "comfy_cloud", "comfy_cloud"]
-    # narration: Fish Audio S2 Pro, Gemini 3.1 Flash TTS Preview, Chatterbox (ElevenLabs left the roster)
+        "FLUX.2 Pro", "Ideogram v4: Text to Image", "Nano Banana Pro", "GPT Image 2", "Z-Image-Turbo Text to Image",
+        "Qwen-Image: Text to Image"]
+    assert [route(m, RT) for m in writer_models(cover, R, RT)] == ["comfy_cloud"] * 3 + ["openrouter"] + ["comfy_cloud"] * 2
+    # narration (D108): Gemini 3.1 Flash TTS Preview, Fish Audio S2 Pro for full cast, Chatterbox (ElevenLabs left the roster)
     assert [route(m, RT) for m in writer_models(narration, R, RT)] == ["openrouter", "openrouter", "featherless"]
 
 
 def test_mature_media_runs_only_on_open_models_on_comfy_cloud(W, R, RT):
     assert [m.name for m in writer_models(W.by_step["NEW-26"], R, RT, mature=True)] == [
         "Wan 3.0: Text to Video", "LTX-2.5: Text to Video"]
-    assert [m.name for m in writer_models(W.by_step["NEW-22"], R, RT, mature=True)] == ["Qwen-Image: Text to Image"]
+    assert [m.name for m in writer_models(W.by_step["NEW-22"], R, RT, mature=True)] == [
+        "Z-Image-Turbo Text to Image", "Qwen-Image: Text to Image"]
     assert [m.name for m in writer_models(W.by_step["NEW-24"], R, RT, mature=True)] == ["Chatterbox"]
     assert [m.name for m in writer_models(W.by_step["NEW-18"], R, RT, mature=True)] == [
         "Qwen-Image: Text to Image", "Z-Image-Turbo Text to Image"]           # FLUX.2 Pro is not open-weight
@@ -561,7 +565,8 @@ def test_media_is_called_on_comfy_cloud_first(W, R, RT):
     assert [m.provider for m in writer_models(W.by_step["NEW-18"], R, RT)] == ["Comfy Cloud"] * 3
     assert writer_models(W.by_step["NEW-18"], R, RT)[0].name == "FLUX.2 Pro"
     reg, twin = also_on(R, "GPT Image 2", "Comfy Cloud", "GPT Image 2")       # were it listed on Comfy Cloud too
-    assert writer_models(W.by_step["NEW-22"], reg, RT)[0] is twin
+    ms = writer_models(W.by_step["NEW-22"], reg, RT)
+    assert ms[ms.index(twin) + 1] is model(R, "GPT Image 2")                  # its Comfy Cloud twin goes first
 
 
 def test_an_open_mature_fallback_stops_mature_judging_with_a_reason(W, R, RT):
@@ -583,13 +588,15 @@ def also_on(R, name, provider, model_id):
 
 def test_a_model_with_no_provider_id_is_never_chosen(W, R, RT):
     cover = W.by_step["NEW-22"]
-    assert choose_writer(cover, R, RT).name == "GPT Image 2"
-    assert choose_writer(cover, R, RT, down={model(R, "GPT Image 2").key}).name == "Ideogram v4: Text to Image"
-    no_id = [replace(m, model_id="") if m.name in ("Ideogram v4: Text to Image", "Qwen-Image: Text to Image") else m
+    assert choose_writer(cover, R, RT).name == "FLUX.2 Pro"
+    assert choose_writer(cover, R, RT, down={model(R, "FLUX.2 Pro").key}).name == "Ideogram v4: Text to Image"
+    no_id = [replace(m, model_id="") if m.name in ("Ideogram v4: Text to Image", "Nano Banana Pro",
+                                                    "Z-Image-Turbo Text to Image", "Qwen-Image: Text to Image") else m
              for m in R.models]
     reg = Registry(R.version, no_id, {m.key: m for m in no_id}, [])
+    down = {model(R, "FLUX.2 Pro").key, model(R, "GPT Image 2").key}
     with pytest.raises(RoutingError, match="Ideogram v4: Text to Image has no provider model ID yet"):
-        choose_writer(cover, reg, RT, down={model(R, "GPT Image 2").key})
+        choose_writer(cover, reg, RT, down=down)
 
 
 def test_an_outage_is_met_by_the_same_model_on_another_provider_first(W, R, RT):
@@ -637,7 +644,7 @@ def test_a_model_on_a_provider_outside_the_lane_is_not_called(W, R, RT):
 def test_a_media_component_only_takes_models_that_make_what_it_makes(W, R, RT):
     cover = W.by_step["NEW-22"]
     assert cover.modality == "Image" and W.by_step["NEW-27"].modality == "Music"
-    with pytest.raises(RoutingError, match="makes music, but GPT Image 2 makes image"):
+    with pytest.raises(RoutingError, match="makes music, but FLUX.2 Pro makes image"):
         writer_models(replace(cover, modality="Music"), R, RT)
 
 

@@ -845,10 +845,20 @@ components:
   NEW-05b:
     needs:
     - NEW-07
+  NEW-49:
+    needs:
+    - NEW-48
+    - NEW-05b
+    - '19'
+    - NEW-18
+    code:
+    - media canon lock and promotion gate
+    - production contracts and asset QA
   '40':
     needs:
     - '36.5'
     - NEW-13.2
+    - NEW-49
   NEW-09:
     needs:
     - '11'
@@ -857,6 +867,7 @@ components:
   NEW-08:
     needs:
     - '40'
+    - NEW-49
   NEW-22:
     needs:
     - NEW-08
@@ -872,10 +883,12 @@ components:
     needs:
     - '43'
     - NEW-22
+    - NEW-49
     modality: Image
   '41':
     needs:
     - NEW-05b
+    - NEW-49
   NEW-24:
     needs:
     - '41'
@@ -892,6 +905,7 @@ components:
   '42':
     needs:
     - '36.5'
+    - NEW-49
   NEW-27:
     needs:
     - '42'
