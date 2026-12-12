@@ -2789,8 +2789,8 @@ components:
     fallback: GPT-6.1 Sol, Kimi K3
   mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: NEW-09
-  name: Agent Submission
-  database_name: Query / Submission Synopsis & Pitch
+  name: Sales Pitch
+  database_name: Book Sales Pitch Generator (Query, Submission & Decision-Maker Pitches)
   flow_order: 130
   phase: N
   runs: on_demand
@@ -2802,10 +2802,19 @@ components:
   - '36.5'
   - NEW-13.2
   - NEW-51
+  - '4.1'
+  - NEW-48
   category: Sales & Marketing
+  gate_after: Author approves each pitch before external use
+  gate_when_run: true
+  code:
+  - five pitch modes and the pitch packet
+  - zero-fabrication locks and the specificity gate
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: GPT-6.2 Sol (all five pitch modes)
+    comparable: Gemini 4 Neon
+    fallback: GPT-6.1 Sol, Claude Sonnet 5.5, Kimi K3
+  mature_fallback: DeepSeek V4 Pro 0813, Qwen4 35B A3B, Hy4 Flash
 - step: NEW-08
   name: Cover Brief
   database_name: Cover Brief

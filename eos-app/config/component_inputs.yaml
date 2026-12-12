@@ -884,6 +884,12 @@ components:
     - '36.5'
     - NEW-13.2
     - NEW-51
+    - '4.1'
+    - NEW-48
+    code:
+    - five pitch modes and the pitch packet
+    - zero-fabrication locks and the specificity gate
+    gate_when_run: true
   NEW-08:
     needs:
     - '40'
