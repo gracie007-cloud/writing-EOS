@@ -28,15 +28,15 @@ def raw():
 
 # ---------- the registry ----------
 
-def test_all_145_components_load(W):
-    assert len(W.components) == 145
-    assert len({c.step for c in W.components}) == 145
-    assert len({c.name for c in W.components}) == 145
+def test_all_146_components_load(W):
+    assert len(W.components) == 146
+    assert len({c.step for c in W.components}) == 146
+    assert len({c.name for c in W.components}) == 146
 
 
-def test_flow_order_is_1_to_138_and_word_count_has_none(W):
+def test_flow_order_is_1_to_139_and_word_count_has_none(W):
     orders = sorted(c.flow_order for c in W.components if c.flow_order is not None)
-    assert orders == list(range(1, 139))
+    assert orders == list(range(1, 140))
     assert W.by_step["PROP-02"].flow_order is None
 
 
@@ -146,7 +146,7 @@ def test_on_demand_and_cross_cutting_are_not_queued(W):
 def test_chapter_loop_matches_the_chapter_pipeline(W):
     assert [c.name for c in chapter_loop(W)] == [
         "Chapter Brief", "Cast Picks", "World Picks", "Scene Plan", "Setting Notes",
-        "Character State", "Character Direction", "Character Notes", "Timeline Check", "Scene Plan Fix", "First Draft",
+        "Character State", "Character Direction", "Character Notes", "Timeline Check", "Scene Plan Fix", "Dialogue", "First Draft",
         "Continuity Check", "Voice and Style Check", "Structure Check", "Rewrite", "Polish", "Character Changes Log",
         "Change Plausibility Check", "Change Canon Check", "Character Direction Fix", "Chapter Summary"]
 
@@ -279,10 +279,12 @@ def test_planning_runs_ahead_but_drafting_waits_for_the_previous_chapters_lock(W
             break
         done.add((nxt[0].step, 2))
     assert ("22.5", 2) in done and ("28", 2) in done        # Chapter Brief and Character Notes: planned ahead
-    assert ("32", 2) not in done                            # First Draft waits (FR-GEN-5)
+    assert ("32", 2) not in done and ("NEW-45", 2) not in done   # Dialogue and First Draft wait (FR-GEN-5)
     held = waiting_on(W, W.by_step["32"], done, approved=book, chapter=2)
     assert [(g.gate_after, ch) for g, ch in held] == [("Chapter lock (Author)", 1)]
-    assert "First Draft" in [c.name for c in next_to_run(W, done, approved=book | {("38", 1)}, chapter=2)]
+    assert "Dialogue" in [c.name for c in next_to_run(W, done, approved=book | {("38", 1)}, chapter=2)]
+    held = waiting_on(W, W.by_step["NEW-45"], done, approved=book, chapter=2)
+    assert [(g.gate_after, ch) for g, ch in held] == [("Chapter lock (Author)", 1)]
 
 
 # ---------- D65: the optional Subtext Check and the Canon Change Event ----------

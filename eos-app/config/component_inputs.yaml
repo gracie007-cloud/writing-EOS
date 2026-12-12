@@ -595,10 +595,23 @@ components:
     code:
     - mutability contract and fidelity diff
     - embellishment and provenance locks
+  NEW-45:
+    needs:
+    - '30'
+    - '27'
+    - '28'
+    - '29'
+    - NEW-42
+    - '19'
+    - CD-10
+    code:
+    - dialogue contract and speech fingerprints
+    - exchange leak checks and line audit
   '32':
     needs:
     - '30'
     - NEW-42
+    - NEW-45
     code:
     - auto-fail checks
     - craft measures
@@ -619,6 +632,7 @@ components:
     - '35'
     - '37'
     - '38'
+    - NEW-45
   '34':
     needs:
     - '32'
@@ -629,6 +643,7 @@ components:
     - '38'
     - '38.3'
     - NEW-05b
+    - NEW-45
   NEW-44:
     needs:
     - '32'

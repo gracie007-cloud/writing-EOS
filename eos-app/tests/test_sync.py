@@ -40,7 +40,7 @@ def test_the_shipped_file_is_exactly_what_the_tool_builds(current, inputs, rows,
 def test_the_export_uses_the_databases_own_columns_and_words(rows):
     assert list(rows[0]) == sync.COLUMNS
     assert row(rows, "33") == {
-        "Step": "33", "Component": "Chronology Check 2", "App Name": "Continuity Check", "Flow Order": "98",
+        "Step": "33", "Component": "Chronology Check 2", "App Name": "Continuity Check", "Flow Order": "99",
         "Phase": "K · Chapters", "Runs": "Per chapter", "Task Type": "Verdict / Check", "Swarm Tier": "Full",
         "Jev Model": "jev-1.14.0", "Author Gate After": "", "Category": "Prose Writing",
         "Frontier Model": "Gemini 4 Carbon",
@@ -52,7 +52,7 @@ def test_the_export_uses_the_databases_own_columns_and_words(rows):
 def test_every_component_has_an_inputs_entry_and_nothing_else_does(current, inputs):
     assert set(inputs) == {c["step"] for c in current["components"]}
     assert inputs["NEW-22"]["modality"] == "Image" and inputs["22.6"]["gate_when_run"] is True
-    assert inputs["33"]["judges"] == ["32", "35", "37", "38"]
+    assert inputs["33"]["judges"] == ["32", "35", "37", "38", "NEW-45"]
 
 
 def test_a_change_in_the_database_is_listed_in_plain_words(current, inputs, rows):
