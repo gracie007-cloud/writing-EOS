@@ -908,9 +908,19 @@ components:
     needs:
     - '40'
     - NEW-51
+    - NEW-49
+    - NEW-48
+    code:
+    - eleven sub-agents and the five mandatory artifacts
+    - claims provenance, author financial locks and evidence-driven analytics
   '43':
     needs:
     - '40'
+    - NEW-10
+    - NEW-51
+    code:
+    - KDP conversion kit, keyword blocks and ad hypotheses
+    - anti-sludge ban list and claims tagging
   NEW-23:
     needs:
     - '43'

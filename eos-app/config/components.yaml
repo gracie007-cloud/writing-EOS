@@ -2860,8 +2860,8 @@ components:
     comparable: 'Ideogram v4: Text to Image'
     fallback: 'Nano Banana Pro, GPT Image 2, Z-Image-Turbo Text to Image, Qwen-Image: Text to Image'
 - step: NEW-10
-  name: Launch Plan
-  database_name: Author Bio / Platform / ARC / Pricing / Distribution
+  name: Marketing Director
+  database_name: Book Marketing, Promotion & Sales Director (Bio, Platform, ARC, Pricing, Distribution)
   flow_order: 133
   phase: N
   runs: sequence
@@ -2871,10 +2871,18 @@ components:
   needs:
   - '40'
   - NEW-51
+  - NEW-49
+  - NEW-48
   category: Sales & Marketing
+  gate_after: Author approves all pricing, offers, ad spend and outward marketing claims
+  code:
+  - eleven sub-agents and the five mandatory artifacts
+  - claims provenance, author financial locks and evidence-driven analytics
   candidates:
-    primary: GPT-6.1 Sol
-    comparable: MiMo-V2.6-Pro (least-gap — not parity)
+    primary: GPT-6.2 Sol (+ deterministic data layer)
+    comparable: Gemini 4 Neon
+    fallback: GPT-6.1 Sol, Hy4, MiniMax M4, MiMo-V2.6-Pro
+  mature_fallback: Grok 4.7, Mistral Large 4, Qwen4 35B A3B, Hy4 Flash
 - step: '43'
   name: Marketing Copy
   database_name: Marketing, Promotion & Sales Copy
@@ -2886,10 +2894,17 @@ components:
   jev: advises
   needs:
   - '40'
+  - NEW-10
+  - NEW-51
   category: Sales & Marketing
+  code:
+  - KDP conversion kit, keyword blocks and ad hypotheses
+  - anti-sludge ban list and claims tagging
   candidates:
-    primary: Claude Fable 5.1
-    comparable: Kimi K3
+    primary: Claude Fable 5.2 (brand voice, author letters, social copy and ARC emails from a Director brief)
+    comparable: Claude Sonnet 5.5
+    fallback: Kimi K3.1 Pro, GLM-5.3, Kimi K3
+  mature_fallback: Grok 4.7, Mistral Large 4, Qwen4 35B A3B, Hy4 Flash
 - step: NEW-23
   name: Marketing Visuals
   database_name: Marketing Visuals
