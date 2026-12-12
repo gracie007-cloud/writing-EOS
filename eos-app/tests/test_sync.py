@@ -50,7 +50,8 @@ def test_the_export_uses_the_databases_own_columns_and_words(rows):
         "Mature Fallback": "Qwen4 35B A3B, DavidAU/Qwen2.5-7B-Instruct-1M-Thinking-Claude-Gemini-GPT5.2-DISTILL, "
                            "DavidAU/Qwen3.5-27B-Gemini3-Pro-High-Reasoning-Compact-Thinking, Hy4 Flash, "
                            "DavidAU/Qwen3.5-27B-Claude-4.6-OS-INSTRUCT, Venice Uncensored"}   # D104, D105
-    assert row(rows, "PROP-02")["Frontier Model"] == "Deterministic tooling — no LLM"
+    assert row(rows, "PROP-03")["Frontier Model"] == "Deterministic tooling — no LLM"
+    assert row(rows, "PROP-02")["Frontier Model"].startswith("GPT-6 Luna")          # D107: a model budgets, code counts
 
 
 def test_every_component_has_an_inputs_entry_and_nothing_else_does(current, inputs):

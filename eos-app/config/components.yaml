@@ -30,13 +30,25 @@ components:
   flow_order: null
   phase: All
   runs: cross_cutting
-  task_type: code
-  swarm: none
-  jev: none
-  needs: []
+  task_type: synthesis
+  swarm: light
+  jev: advises
+  needs:
+  - '2'
+  - NEW-13
+  - '23'
+  - NEW-38
+  - '20'
   category: Building Blocks
   code:
   - word count estimate
+  - word counter, budget ranges and variance reconciliation
+  candidates:
+    primary: GPT-6 Luna (reasoning none for metering; low or medium for full-manuscript, multi-POV and act budgeting)
+    comparable: GLM 5.3 Flash
+    fallback: Muse Ember
+  mature_fallback: DavidAU/Qwen3-53B-A3B-2507-TOTAL-RECALL-v2-MASTER-CODER, Qwen4 35B A3B, DavidAU/LFM2-8B-A1B-GLM-4.7-Flash-Thinking-Quantum-IQ1C-P,
+    Hy4 Flash
 - step: '1.2'
   name: Note Taker Sync
   database_name: Narrative Note-Taker Sync

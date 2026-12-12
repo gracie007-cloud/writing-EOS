@@ -8,9 +8,15 @@
 # export to build components.yaml. A new database row needs an entry here before it can be built.
 components:
   PROP-02:
-    needs: []
+    needs:
+    - '2'
+    - NEW-13
+    - '23'
+    - NEW-38
+    - '20'
     code:
     - word count estimate
+    - word counter, budget ranges and variance reconciliation
   '0.5':
     needs: []
   '38.5':

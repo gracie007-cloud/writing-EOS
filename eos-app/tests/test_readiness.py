@@ -35,7 +35,7 @@ def names(rep, state):
 
 
 def test_every_component_has_a_state(rep):
-    assert rep["counts"] == {"ready": 143, "code": 6}
+    assert rep["counts"] == {"ready": 144, "code": 5}   # D107: the Word Count Estimator calls a model
 
 
 def test_media_components_run_now_their_models_have_ids(rep):
@@ -85,8 +85,9 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
     # 99 once the on-demand Passage Composer joins that line too (D99), still 12 in every chapter;
     # 100, 13 of them in every chapter, once the Chapter Feel Check leads on Claude Fable 5.2 too (D100);
     # 101, still 13 in every chapter, once the Book Constructor joins Finishing on GPT-6.2 Sol (D101); 100, 12 of them in
-    # every chapter, once the Chapter Brief falls back to Amazon Ergo on OpenRouter (D102)
-    assert len(stopped) == 100 and sum(c.step in per_chapter for c in stopped) == 12
+    # every chapter, once the Chapter Brief falls back to Amazon Ergo on OpenRouter (D102); 101, still 12 in every chapter,
+    # once the cross-cutting Word Count Estimator budgets on GPT-6 Luna (D107)
+    assert len(stopped) == 101 and sum(c.step in per_chapter for c in stopped) == 12
     assert [len(rep["outage"][p]) for p in ("OpenRouter", "Featherless AI", "Comfy Cloud")] == [0, 0, 5]
     # media is called on Comfy Cloud first (the Author, 2026-11-25), so these have no expert elsewhere; Sound Effects
     # falls back to ElevenLabs SFX v3 (the Author, 2026-11-27)
@@ -125,4 +126,4 @@ def test_open_items_are_named(rep, W):
     assert "No route for mature material" not in text
     assert ("Mature tier: 62 models, 63 routes (Featherless AI 61, OpenRouter 2), fitted to 212 subgenres · "
             "40 fine-tune bases recorded, never called") in text
-    assert "Concentrate AI: 100 components (12 of them run in every chapter)" in text
+    assert "Concentrate AI: 101 components (12 of them run in every chapter)" in text

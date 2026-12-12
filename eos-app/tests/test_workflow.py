@@ -167,7 +167,8 @@ def test_story_bible_lock_is_after_the_subtext_check(W):
 def test_run_plan(W):
     assert run_plan(W.by_step["33"]) == {"models": 2, "cross_check": True, "jev": "settles"}       # a check
     assert run_plan(W.by_step["32"]) == {"models": 1, "cross_check": False, "jev": "advises"}      # the draft
-    assert run_plan(W.by_step["PROP-02"]) == {"models": 0, "cross_check": False, "jev": "none"}    # code
+    assert run_plan(W.by_step["PROP-03"]) == {"models": 0, "cross_check": False, "jev": "none"}    # code
+    assert run_plan(W.by_step["PROP-02"]) == {"models": 1, "cross_check": False, "jev": "advises"}  # D107: light
 
 
 def test_jev_settles_only_what_agents_may_settle(W, T):
@@ -175,7 +176,7 @@ def test_jev_settles_only_what_agents_may_settle(W, T):
     assert jev_role(check, "return_to_braindump", T) == "settles"
     assert jev_role(check, "core_pick", T) == "recommends"   # always the Author's
     assert jev_role(W.by_step["32"], "file_runner_up", T) == "recommends"   # an advising component
-    assert jev_role(W.by_step["PROP-02"], "file_runner_up", T) is None
+    assert jev_role(W.by_step["PROP-03"], "file_runner_up", T) is None
 
 
 def test_every_model_component_has_candidates_and_code_has_none(W):
