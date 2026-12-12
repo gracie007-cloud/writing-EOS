@@ -189,7 +189,8 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
             "NEW-50",   # D109: Market Research on its local lane
             "NEW-51",   # D110: the Positioning Moderator on its open-weight lane
             "NEW-09",   # D112: the Sales Pitch on its open-weight and local lane
-            "NEW-10", "43"}   # D114: the Marketing Director and Marketing Copy on the dark-ad and local lane
+            "NEW-10", "43",   # D114: the Marketing Director and Marketing Copy on the dark-ad and local lane
+            "NEW-52"}   # D115: Creator Outreach on its open-weight cloud and local lane
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 

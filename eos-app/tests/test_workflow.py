@@ -28,15 +28,15 @@ def raw():
 
 # ---------- the registry ----------
 
-def test_all_152_components_load(W):
-    assert len(W.components) == 152
-    assert len({c.step for c in W.components}) == 152
-    assert len({c.name for c in W.components}) == 152
+def test_all_153_components_load(W):                                  # + Creator Outreach (D115)
+    assert len(W.components) == 153
+    assert len({c.step for c in W.components}) == 153
+    assert len({c.name for c in W.components}) == 153
 
 
-def test_flow_order_is_1_to_144_and_word_count_has_none(W):
+def test_flow_order_is_1_to_145_and_word_count_has_none(W):
     orders = sorted(c.flow_order for c in W.components if c.flow_order is not None)
-    assert orders == list(range(1, 145))
+    assert orders == list(range(1, 146))
     assert W.by_step["PROP-02"].flow_order is None
 
 

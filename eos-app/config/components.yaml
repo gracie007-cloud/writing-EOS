@@ -3084,3 +3084,28 @@ components:
   candidates:
     primary: Claude Fable 5.1
     comparable: Kimi K3
+- step: NEW-52
+  name: Creator Outreach
+  database_name: Book Influencer Partnership Query Generator (Creator Outreach)
+  flow_order: 145
+  phase: N
+  runs: on_demand
+  task_type: synthesis
+  swarm: light
+  jev: advises
+  needs:
+  - NEW-51
+  - '40'
+  - '4.1'
+  - NEW-10
+  category: Sales & Marketing
+  gate_after: Author approves each outreach packet, offer and compensation before sending
+  gate_when_run: true
+  code:
+  - six outreach modes, four arrangement types and the outreach packet
+  - creator-book fit, the seven safeguards and the approval gate
+  candidates:
+    primary: GPT-6.2 Sol (fit assessment, mutual-value rationale and outreach packet)
+    comparable: Gemini 4 Neon
+    fallback: GPT-6.1 Sol, GPT-6 Luna
+  mature_fallback: DeepSeek V4 Pro 0813, Amazon Ergo, Qwen4 35B A3B, Hy4 Flash

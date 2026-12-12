@@ -969,6 +969,16 @@ components:
     - NEW-28
     code:
     - trailer assembly
+  NEW-52:
+    needs:
+    - NEW-51
+    - '40'
+    - '4.1'
+    - NEW-10
+    code:
+    - six outreach modes, four arrangement types and the outreach packet
+    - creator-book fit, the seven safeguards and the approval gate
+    gate_when_run: true
   NEW-11:
     needs:
     - NEW-05b
