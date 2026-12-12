@@ -2782,12 +2782,19 @@ components:
   - NEW-13.2
   - NEW-49
   - NEW-51
+  - NEW-48
+  - '4.1'
   category: Sales & Marketing
+  gate_after: Author approves the blurb set
+  code:
+  - two-stage compression and the four formats
+  - spoiler firewall, sentence-function audit and ban list
   candidates:
     primary: GPT-6.2 Sol
     comparable: Gemini 4 Neon
-    fallback: GPT-6.1 Sol, Kimi K3
-  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4 35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
+    fallback: GPT-6.1 Sol, Claude Sonnet 5.5, Kimi K3
+  mature_fallback: Grok 4.7, Mistral Large 4, DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, Qwen4
+    35B A3B, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: NEW-09
   name: Sales Pitch
   database_name: Book Sales Pitch Generator (Query, Submission & Decision-Maker Pitches)

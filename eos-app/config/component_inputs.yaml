@@ -878,6 +878,11 @@ components:
     - NEW-13.2
     - NEW-49
     - NEW-51
+    - NEW-48
+    - '4.1'
+    code:
+    - two-stage compression and the four formats
+    - spoiler firewall, sentence-function audit and ban list
   NEW-09:
     needs:
     - '11'

@@ -265,7 +265,8 @@ def test_the_whole_book_stops_at_every_gate(W):
     approved.add(lock.step)                                 # every chapter is locked
     run_book()
     assert all(c.step in done for c in W.ordered() if c.runs == "sequence")
-    assert len(stops) == len(book_gates) + len(chapters) == 27          # + the Book Constructor's conflict gate (D101)
+    assert len(stops) == len(book_gates) + len(chapters) == 28          # + the Book Constructor's conflict gate (D101)
+    assert "Author approves the blurb set" in stops                  # + the Blurb Generator (D113)
     assert "Author approves the Positioning Bible and resolves every positioning conflict" in stops   # + Positioning (D110)
     assert "Author approves the Media Bible and every promotion to Media Canon" in stops   # + the Media Director (D108)
     assert not any(s.startswith("Author runs") for s in stops)       # no step waits on an on-demand tool
