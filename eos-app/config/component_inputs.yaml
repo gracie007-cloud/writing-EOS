@@ -589,6 +589,12 @@ components:
   '31':
     needs:
     - '30'
+    - '27'
+    - '28'
+    - '29'
+    code:
+    - mutability contract and fidelity diff
+    - embellishment and provenance locks
   '32':
     needs:
     - '30'

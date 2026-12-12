@@ -1193,3 +1193,19 @@ def test_setting_notes_is_the_world_scene_brief_on_gemini_4_neon(W, R, RT):
     lead = experts(notes, R)[0][1]
     assert "29" in W.by_step["30"].judges and choose_checker(W.by_step["30"], lead, R, RT).name != lead.name
     assert same_model_report(W, R) == STEPPED_PAST
+
+
+def test_scene_plan_fix_is_the_scene_brief_rewrite_on_the_experience_line(W, R, RT):
+    # the restructured Scene Brief Rewrite page (2026-12-12, D96): Scene Plan Fix rewrites the Plot, Character and
+    # Worldbuilding briefs (27, 28, 29) on the Timeline Check's (30) feedback; the page's line is Claude Fable 5.2 with
+    # Kimi K3.1 Pro, and the earlier comparable Qwen4-Max leads the fallback; the dark lane follows the page's order,
+    # so Goetia v1.7 (Featherless) is the first mature rewriter, and the Hugging Face 40B fine-tune base is skipped
+    fix = W.by_step["31"]
+    assert fix.needs == ["30", "27", "28", "29"]
+    assert [m.name for m in writer_models(fix, R, RT)] == ["Claude Fable 5.2", "Kimi K3.1 Pro", "Qwen4-Max",
+                                                           "MiMo-V2.6 Pro", "MiniMax M4"]
+    dark = [m.name for m in writer_models(fix, R, RT, mature=True)]
+    assert dark[0] == "Naphula/Goetia-26B-A4B-v1.7" and all(mature_ok(m, RT) for m in
+                                                            writer_models(fix, R, RT, mature=True))
+    assert "DavidAU/Qwen3.5-40B-Claude-4.5-Opus-High-Reasoning-Thinking" not in dark
+    assert same_model_report(W, R) == STEPPED_PAST

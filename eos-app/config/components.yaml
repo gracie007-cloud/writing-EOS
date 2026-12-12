@@ -4,7 +4,7 @@
 # comparable (Comparable Open-Weight) and fallback (Fallback Model). needs, code, judges, modality and
 # gate_when_run come from component_inputs.yaml. Built by `python -m eos_app.sync build <export.csv>`;
 # do not edit by hand.
-version: '2026-12-11'
+version: '2026-12-12'
 source: Notion database Narrative Components (5c6ac348379e4a3dadf8670b8869e6fa); the app follows its order (D18)
 phases:
   A: Intake
@@ -2021,12 +2021,19 @@ components:
   jev: advises
   needs:
   - '30'
+  - '27'
+  - '28'
+  - '29'
   category: Building Blocks
+  code:
+  - mutability contract and fidelity diff
+  - embellishment and provenance locks
   candidates:
-    primary: Claude Fable 5.2
-    comparable: Qwen4-Max
-    fallback: MiMo-V2.6 Pro, MiniMax M4
-  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
+    primary: Claude Fable 5.2 (or Claude Opus 5.5 / Claude Sonnet 5.5)
+    comparable: Kimi K3.1 Pro
+    fallback: Qwen4-Max, MiMo-V2.6 Pro, MiniMax M4
+  mature_fallback: Mistral Large 4, Grok 4.7, Naphula/Goetia-26B-A4B-v1.7, DavidAU/Qwen3.5-40B-Claude-4.5-Opus-High-Reasoning-Thinking,
+    DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
     DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking, DavidAU/gemma-3-12b-it-vl-GLM-4.7-Flash-INSTRUCT-Thinking-Hybrid-Heretic-Uncensored,
     DavidAU/Qwen3.5-9B-Claude-4.6-HighIQ-THINKING-HERETIC-UNCENSORED
 - step: '32'
