@@ -722,6 +722,7 @@ components:
     - auto-fail checks
     - craft measures
     - revision contract, diff and constraint checks
+    - rewrite envelope, creative delta and fidelity gate
   '37':
     needs:
     - '33'

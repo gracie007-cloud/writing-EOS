@@ -2277,12 +2277,14 @@ components:
   - auto-fail checks
   - craft measures
   - revision contract, diff and constraint checks
+  - rewrite envelope, creative delta and fidelity gate
   candidates:
-    primary: Claude Fable 5.2 (or Claude Opus 5.5)
-    comparable: Qwen4-Max
-    fallback: MiMo-V2.6 Pro, MiniMax M4, Qwen4 35B A3B
-  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.5-9B-The-Deckard-Pro-Writer-Uncensored-Heretic,
-    TheDrummer/UnslopNemo-12B-v4.1, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4
+    primary: Claude Fable 5.2 (or Claude Opus 5.5 / Claude Sonnet 5.5)
+    comparable: Kimi K3.1 Pro
+    fallback: Kimi K3, GLM-5.3, Qwen4-Max, MiMo-V2.6 Pro, MiniMax M4, Qwen4 35B A3B
+  mature_fallback: Qwen4 35B A3B, DavidAU/Qwen3.5-40B-Claude-4.5-Opus-High-Reasoning-Thinking, e-n-v-y/L3.3-Electra-R1-70b-Elarablated-v0.1,
+    Naphula/Goetia-26B-A4B-v1.7, Mistral Large 4, Hy4 Flash, e-n-v-y/Legion-V2.1-LLaMa-70B-Elarablated-v0.8-hf, DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking,
+    DavidAU/Qwen3.5-9B-The-Deckard-Pro-Writer-Uncensored-Heretic, TheDrummer/UnslopNemo-12B-v4.1, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
 - step: '37'
   name: Polish
   database_name: Prose Refinement (seven levels)

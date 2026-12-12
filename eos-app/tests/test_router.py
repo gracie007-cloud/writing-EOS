@@ -859,13 +859,18 @@ def test_rewrite_is_the_controlled_revision_and_its_checks_verify_it(W, R, RT):
     # authorized edits under a locked contract; the checks that sent the chapter back verify the pass, on their own
     # lines (P8); code holds the contract, the diff and the negative constraints
     rw, cont, style = (W.by_step[s] for s in ("35", "33", "34"))
-    assert [m.name for m in writer_models(rw, R, RT)] == ["Claude Fable 5.2", "Qwen4-Max", "MiMo-V2.6 Pro",
-                                                          "MiniMax M4", "Qwen4 35B A3B"]
+    # the restructured Rewrite page (2026-12-12, D106): Kimi K3.1 Pro is the comparable; the page's fallbacks, then
+    # the prior comparable, lead the fallback list; the page's local and dark rewriter lane comes before the D74 lane
+    assert [m.name for m in writer_models(rw, R, RT)] == ["Claude Fable 5.2", "Kimi K3.1 Pro", "Kimi K3", "GLM-5.3",
+                                                          "Qwen4-Max", "MiMo-V2.6 Pro", "MiniMax M4", "Qwen4 35B A3B"]
     assert rw.runs == "on_failure" and rw.jev == "advises" and rw.needs == ["33", "34", "NEW-44", "NEW-47"]
     assert rw.mature_fallback.split(", ") == [
+        "Qwen4 35B A3B", "DavidAU/Qwen3.5-40B-Claude-4.5-Opus-High-Reasoning-Thinking",
+        "e-n-v-y/L3.3-Electra-R1-70b-Elarablated-v0.1", "Naphula/Goetia-26B-A4B-v1.7", "Mistral Large 4", "Hy4 Flash",
+        "e-n-v-y/Legion-V2.1-LLaMa-70B-Elarablated-v0.8-hf",
         "DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking",
         "DavidAU/Qwen3.5-9B-The-Deckard-Pro-Writer-Uncensored-Heretic", "TheDrummer/UnslopNemo-12B-v4.1",
-        "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP", "Mistral Large 4"]
+        "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP"]
     lead = experts(rw, R)[0][1]
     assert "35" in cont.judges and "35" in style.judges
     assert choose_checker(cont, lead, R, RT).name != "Claude Fable 5.2"
@@ -1160,7 +1165,8 @@ def test_polish_refines_to_the_seven_levels_on_the_experience_line(W, R, RT):
     line = ["Claude Fable 5.2", "Qwen4-Max", "MiMo-V2.6 Pro", "MiniMax M4", "Qwen4 35B A3B"]
     assert [m.name for m in writer_models(polish, R, RT)] == line
     assert choose_writer(polish, R, RT, down_providers={"Concentrate AI"}).name == "Qwen4 35B A3B"
-    assert polish.mature_fallback == rewrite.mature_fallback
+    # D106 gave the Rewrite its own dark lane ahead of the shared one; Polish keeps the D92 lane, all of it still there
+    assert set(polish.mature_fallback.split(", ")) < set(rewrite.mature_fallback.split(", "))
     assert "37" in audit.judges
     assert choose_checker(audit, experts(polish, R)[0][1], R, RT).name == "GPT-6.2 Sol"
     assert same_model_report(W, R) == STEPPED_PAST
