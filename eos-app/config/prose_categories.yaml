@@ -1,0 +1,115 @@
+# Genre-Category prose routing. D93 (the restructured Prose Architect page, 2026-12-11, the Author): each category
+# lists the page's section 6.2 matrix first, in its column order (primary proprietary, high-speed tier, open/near-frontier
+# fallback, specialized open-weight), then the D75 specialists (the Prose Realization page, 2026-12-07) not already named.
+# A Prose Writing component that writes prose tries these first for the book's genre category, then the models the
+# catalogs tag for its subgenre, then its own experts as the safety net.
+# Mature text goes only to those of them that may write it (uncensored, on a mature-tier provider: P10, D33).
+# A model that cannot be called (Hugging Face only, a fine-tune base, a local machine outside the lane) is skipped,
+# never replaced by guesswork.
+version: "2026-12-11"
+categories:
+  A:
+    name: Dark Fantasy / Gothic / Horror / Grimdark
+    models:
+    - Grok 4.7
+    - Claude Opus 5.5
+    - Mistral Large 4
+    - Naphula/Goetia-26B-A4B-v1.7
+    - e-n-v-y/Legion-V2.1-LLaMa-70B-Elarablated-v0.8-hf
+    - DavidAU/gemma-4-31B-it-Grand-Horror-X-INTENSE-HERETIC-UNCENSORED-Thinking
+    - DavidAU/Qwen3.5-40B-RoughHouse-Claude-4.6-Opus-Polar-Deckard-Uncensored-Heretic-Thinking
+    - Naphula/Goetia-26B-A4B-v1.3-Absolute-Heretic-ARA
+  B:
+    name: High-End Literary / Complex Drama / Poetry / Atmospheric
+    models:
+    - Claude Fable 5.2
+    - Claude Opus 5.5
+    - GPT-6.2 Sol
+    - Kimi K3.1 Pro
+    - DeepSeek V4 Pro 0813
+    - Gemma 4 31B
+    - DavidAU/Qwen3.5-40B-Claude-4.5-Opus-High-Reasoning-Thinking
+    - DavidAU/Qwen3.6-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking
+    - DavidAU/Qwen3.5-9B-The-Deckard-Pro-Writer-Uncensored-Heretic
+    - Naphula/Goetia-26B-A4B-v1.6
+  C:
+    name: Romance / Erotica / Character Drama / Manga and Graphic Novels
+    models:
+    - Claude Sonnet 5.5
+    - Claude Haiku 5.5
+    - Muse Ember
+    - GPT-6 Luna
+    - MiniMax-M3
+    - MiMo-V2.6 Pro
+    - FallenMerick/MN-Violet-Lotus-12B
+    - TheDrummer/UnslopNemo-12B-v1
+    - Mantis2024/Dirty-Muse-Writer-v01-Uncensored-Erotica-NSFW
+    - Vortex5/Shadow-Siren-26B-A4B
+    - DavidAU/MN-CaptainErisNebula-Chimera-v1.1-THINKING-ClaudeOpus4.5-12B-heretic-uncensored
+  D:
+    name: Speculative / Sci-Fi / Cyberpunk / LitRPG
+    models:
+    - Claude Fable 5.2
+    - Gemini 4 Neon
+    - MiniMax M3.1 Flash
+    - DeepSeek V4.1 Flash 1017
+    - Kimi K3.1 Pro
+    - GLM-5.4
+    - Amazon Ergo
+    - DavidAU/Qwen3.5-27B-Claude-4.6-OS-INSTRUCT
+    - DavidAU/Qwen3.5-27B-Deckard-PKD-Heretic-Uncensored-Thinking
+    - DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP
+    - MiniMax M4
+  E:
+    name: Humor / Satire / Slice-of-Life / Cozy / Children's and MG
+    models:
+    - Claude Sonnet 5.5
+    - Claude Haiku 5.5
+    - Grok 4.7
+    - Muse Ember
+    - GPT-6 Luna
+    - Mercury 2.5
+    - Hy4 Flash
+    - Qwen4 35B A3B
+    - TheDrummer/UnslopNemo-12B-v3
+    - TheDrummer/UnslopNemo-12B-v4.1
+    - Gemma 4 26B-A4B
+    - DavidAU/gemma-4-E4B-it-The-DECKARD-V3-Expresso-HERETIC-UNCENSORED-Thinking
+  F:
+    name: Mystery / Noir Crime / Espionage / Thrillers
+    models:
+    - Claude Fable 5.2
+    - Claude Opus 5
+    - GLM-5.3-FlashX-Legal
+    - Mistral Large 4
+    - Kimi K3.1 Pro
+    - MiniMax M4
+    - Gryphe/Pantheon-Reasoning-31B-1.1
+    - Naphula/Goetia-26B-A4B-v1.7
+    - DavidAU/gemma-4-31B-it-Mystery-Fine-Tune-HERETIC-UNCENSORED-Thinking
+  G:
+    name: Epic Fantasy / Wuxia and Xianxia / Historical Fiction / Mythic Sagas
+    models:
+    - GPT-6.2 Astra
+    - Qwen4-Max
+    - Kimi K3.1 Pro Highspeed
+    - Kimi K3
+    - MiniMax M4
+    - Hy4
+    - Naphula/Goetia-26B-A4B-v1.6
+    - TheDrummer:Cydonia-24b-v4.1
+    - DavidAU/Mistral-Small-3.2-46B-The-Brilliant-Raconteur-II-Instruct-2506
+    - Kimi K3.1 Pro
+  H:
+    name: Nonfiction / Essay / Biography / Memoir / Travel / Self-Help
+    models:
+    - Claude Fable 5.2
+    - Muse Wonder
+    - GPT-6.2 Sol
+    - Pareto 26.10
+    - Kimi K3.1 Pro
+    - Qwen4-Max
+    - Command A+
+    - Gemma 4 31B
+    - GPT-6.2 Astra
+    - Gemini 4 Carbon

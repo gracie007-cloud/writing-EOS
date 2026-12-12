@@ -1,6 +1,7 @@
 # How the app's own router (D22) picks a model for a component and where it sends the call. The Author's rules,
-# 2026-10-22. Model facts (provider, ID, checkboxes, experts) come from config/models.yaml.
-version: "2026-10-22"
+# 2026-10-22; the mature tier as the Author set it on 2026-11-25 (D33). Model facts (provider, ID, checkboxes,
+# experts, genre tags, fine-tune bases) come from config/models.yaml; pen name fits from no source yet (the register was deleted, 2026-11-27).
+version: "2026-11-25"
 
 # Each roster provider and the route the router calls.
 providers:
@@ -14,23 +15,66 @@ providers:
 
 # Lanes. Building Blocks, Sales & Marketing and the evaluation components (the checkers) use the general lane: the
 # component's line of experts (Primary, Comparable, Fallback). Prose Writing components that write use the prose
-# lane: a model fine-tuned for the book's genre, via Featherless AI or Unsloth Desktop, then the component's own
-# experts as the safety net (the only choice until a fine-tune is tagged for the genre).
+# lane: the models the catalogs tag for the book's subgenre, then the component's own experts as the safety net.
+# OpenRouter carries a fine-tune's second route where the catalogs record one (Dolphin Venice, UnslopNemo).
+# A fine-tune base (a GGUF kept to fine-tune later) is never called on any lane (the Author, 2026-11-25).
 # The router enforces each list: a model on a provider outside its lane is never called for that lane.
 lanes:
   general:
     providers: [Concentrate AI, OpenRouter]
   prose:
-    providers: [Featherless AI, Unsloth Desktop]
+    providers: [Featherless AI, Unsloth Desktop, OpenRouter]
     interim: component_candidates
   media:
-    providers: [OpenRouter, Hugging Face, ElevenLabs, Comfy Cloud, Featherless AI]
+    # In order: a media model on more than one of these is called on the first (the Author, 2026-11-25: Comfy
+    # Cloud, then Concentrate AI, then OpenRouter). ElevenLabs: SFX v3, Sound Effects' Fallback (the Author, 2026-11-27).
+    providers: [Comfy Cloud, Concentrate AI, OpenRouter, Featherless AI, Hugging Face, ElevenLabs]
 
-# Mature content (P10).
+# Mature content (P10, D33).
 mature:
-  # A writer of mature text must have the Uncensored box ticked and be hosted by one of these providers.
+  # A writer of mature text must be a route the Notion catalog Abliterated & Uncensored Models lists (provider and
+  # model ID; the tier draws from that database only, the Author 2026-12-05, D36) and served by an inference provider
+  # or an aggregator: the mature tier (the Author, 2026-11-25). Local models and Hugging Face GGUFs are not in it. A text component with no mature expert hands a
+  # mature passage to the mature tier for the book's pen name and subgenre.
   # An evaluation component's own Mature Fallback (components.yaml) takes over when its experts refuse mature text.
-  writer_providers: [Featherless AI]
+  # A writing component's Mature Fallback is its dark lane (D34): its mature_ok models write mature text before the
+  # mature tier is asked.
+  writer_providers: [Featherless AI, OpenRouter]
   # Mature media: only open-weight models on these providers. Comfy's terms ban only illegal content; fal.ai's ban
   # sexually explicit content and OpenRouter defers to models that refuse it (checked 2026-10-22).
   media_providers: [Comfy Cloud, Featherless AI]   # Featherless: Chatterbox narration (the Author, 2026-10-22)
+
+# Where each route that serves chat completions is called (all OpenAI-compatible) and the .env variable that holds
+# its key, checked against each provider's own documentation on 2026-11-25. A route with no URL cannot be called:
+# the dry run says so. Keys live in .env only and never appear in a prompt, a request preview or a run record.
+# Media routes (ElevenLabs, Comfy Cloud, Hugging Face video) are not chat completions and get their own clients.
+endpoints:
+  concentrate: {url: "https://api.concentrate.ai/v1/chat/completions", key_env: CONCENTRATE_API_KEY}
+  openrouter: {url: "https://openrouter.ai/api/v1/chat/completions", key_env: OPENROUTER_API_KEY}
+  featherless: {url: "https://api.featherless.ai/v1/chat/completions", key_env: FEATHERLESS_API_KEY}
+  unsloth_desktop: {url: null, key_env: UNSLOTH_DESKTOP_API_KEY}   # local (D30); not in use while local work waits
+  # Concentrate AI's Responses API: the call that can carry its built-in web search tool (D39).
+  concentrate_responses: {url: "https://api.concentrate.ai/v1/responses", key_env: CONCENTRATE_API_KEY, api: responses}
+# Extra request-body fields for a model, keyed by its Provider Model ID. Added to every call to that model.
+model_settings:
+  # Neon thinks at "high" by default; the Author set it to medium (2026-12-05). Concentrate AI sets a
+  # model's thinking level with reasoning_effort (concentrate.ai/docs, chat completions, checked 2026-12-05).
+  gemini-4-neon: {reasoning_effort: medium}
+
+# Settings for one component's calls to one model, keyed by step, then Provider Model ID: the endpoint to call
+# instead of the route's own, and fields added to the body. They apply to that component only.
+component_settings:
+  NEW-03.1:   # Web Research (D39): Gemini 4 Carbon searches the web itself, with Google's own search. Concentrate AI
+              # turns it on with the web_search tool on its Responses API; engine native = the provider's search
+              # (concentrate.ai/docs, Web Search, checked 2026-12-05). Sonar Deep Research searches by design.
+    gemini-4-carbon:
+      endpoint: concentrate_responses
+      tools: [{type: web_search, engine: {type: native}}]
+  '5.1':      # Comp Check (D41): the same live search as Web Research, for the Story Pitch Generator's comp lane
+    gemini-4-carbon:
+      endpoint: concentrate_responses
+      tools: [{type: web_search, engine: {type: native}}]
+  NEW-13.1:   # Audience Comp Check (D47): the same live search as Comp Check, for the Target Audience Selector's comps
+    gemini-4-carbon:
+      endpoint: concentrate_responses
+      tools: [{type: web_search, engine: {type: native}}]

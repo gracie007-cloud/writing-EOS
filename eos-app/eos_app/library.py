@@ -935,7 +935,7 @@ def uncast_roles(relationships, library_root, lmap: LibraryMap) -> list:
 
 def write_arc_entry(fields: dict, project: str, library_root, lmap: LibraryMap, approval: Approval | None,
                     themes: Pool | None = None, lead: bool = False) -> Path:
-    """One Character Arc and Theme entry, in the Author's template shape. Cast and Structure drafts it on the chosen
+    """One Character Arc and Theme entry, in the Author's template shape. Cast Map drafts it on the chosen
     structure's beats; the Story Bible Builder finishes it, where characters get their finishing build, and it is
     written only at the Author's Story Bible lock. With the Themes in Literature pool,
     the theme must be one of its themes and is written in its spelling; a lead character's arc (Hero or Shadow

@@ -8,9 +8,21 @@
 # export to build components.yaml. A new database row needs an entry here before it can be built.
 components:
   PROP-02:
-    needs: []
+    needs:
+    - '2'
+    - NEW-13
+    - '23'
+    - NEW-38
+    - '20'
     code:
     - word count estimate
+    - word counter, budget ranges and variance reconciliation
+  NEW-50:
+    needs:
+    - '1'
+    code:
+    - market dossier and evidence ledger
+    - research safeguards and confidence grades
   '0.5':
     needs: []
   '38.5':
@@ -19,7 +31,12 @@ components:
     needs: []
   '1.1':
     needs: []
+  '1.2':
+    needs:
+    - '1.1'
   NEW-03:
+    needs: []
+  NEW-03.1:
     needs: []
   '2':
     needs:
@@ -36,6 +53,13 @@ components:
     - '1'
     - '3'
     - '4.1'
+  NEW-13.1:
+    needs:
+    - NEW-13
+  NEW-13.2:
+    needs:
+    - '36.5'
+    - NEW-48
   '4':
     needs:
     - '3'
@@ -56,6 +80,18 @@ components:
     - '1'
     - '3.5'
     - NEW-13
+  '5.1':
+    needs:
+    - '5'
+  '5.2':
+    needs:
+    - '5'
+  '5.3':
+    needs:
+    - '5'
+    judges:
+    - '5'
+    - '5.2'
   '6':
     needs:
     - '5'
@@ -90,17 +126,29 @@ components:
   CD-03a:
     needs:
     - CD-02
+    code:
+    - psychological dna checks
+    - continuity qa gate
   CD-03b:
     needs:
     - CD-03a
+    code:
+    - personality profile checks
+    - psychological dna agreement
   CD-04:
     needs:
     - CD-03b
     judges:
     - CD-03a
+    code:
+    - archetype profile checks
+    - archetype collision and constellation diagnostics
   CD-05:
     needs:
     - CD-04
+    code:
+    - type profile checks
+    - type drift and redundancy diagnostics
   '6.61':
     needs:
     - CD-05
@@ -111,9 +159,19 @@ components:
     - '10.1'
     judges:
     - '6.61'
+    code:
+    - name critique checks
+    - cast collision audit
+    - name reserve
   CD-08:
     needs:
     - CD-05
+    - CD-03a
+    - CD-03b
+    - CD-04
+    code:
+    - character profile checks
+    - canon status register
   CD-08a:
     needs:
     - CD-08
@@ -125,14 +183,24 @@ components:
   CD-09:
     needs:
     - CD-08
+    code:
+    - character sheet checks
+    - sheet version history
   CD-10:
     needs:
     - CD-09
+    - CD-08
+    code:
+    - style bible checks
+    - style continuity ledgers
   CD-11:
     needs:
     - CD-10
+    - CD-08
     code:
     - pool write
+    - character refinement checks
+    - canon delta ledger
   '38.3':
     needs:
     - CD-11
@@ -170,8 +238,10 @@ components:
   '13':
     needs:
     - '8'
+    - CD-03a
     code:
     - arc skeleton from the conversion table
+    - arc spec checks
   '13.1':
     needs:
     - '13'
@@ -192,12 +262,18 @@ components:
     code:
     - oscillation rule
     - stage 2 guardrail
+  NEW-30:
+    needs:
+    - '8'
+    - '13'
+    - '13.2'
+    - '13.3'
+    - '13.4'
   '14':
     needs:
     - '13.4'
+    - '23'
     code:
-    - structure fit totals
-    - Kishotenketsu flag
     - vacancy rule
   '15':
     needs:
@@ -263,6 +339,9 @@ components:
     - '13.4'
     - '14'
     - '10.5'
+    code:
+    - logic audit matrix checks
+    - constraint ledger resource math
     judges:
     - '8'
     - '11'
@@ -297,6 +376,14 @@ components:
   '19.2':
     needs:
     - '10.4'
+  NEW-31:
+    needs:
+    - '8'
+    - '13.4'
+    - '14'
+    - '23'
+    - '10.5'
+    - NEW-30
   '19':
     needs:
     - '15'
@@ -305,12 +392,16 @@ components:
     - '18.6'
     - '19.1'
     - '19.2'
+    - NEW-30
+    - NEW-31
   NEW-01:
     needs:
     - '19'
   '19.3':
     needs:
     - '19'
+    code:
+    - dates, ages, elapsed time, travel math and entity IDs
     judges:
     - '19'
     - NEW-01
@@ -320,15 +411,85 @@ components:
     judges:
     - '19.3'
     - '19'
-  '20':
+  NEW-33:
     needs:
     - '19.4'
+    judges:
+    - '19.4'
+    - '19.3'
+    - '19'
+  NEW-34:
+    needs:
+    - '8'
+    - '13.4'
+    - '14'
+    - '23'
+    - '10.5'
+    - NEW-30
+    - NEW-04
+    - NEW-31
+    - '19'
+    - NEW-33
+  NEW-35:
+    needs:
+    - NEW-34
+    code:
+    - dates, ages, elapsed time, travel math and entity IDs
+    judges:
+    - NEW-34
+    - '19'
+  NEW-36:
+    needs:
+    - NEW-35
+    judges:
+    - NEW-34
+  NEW-37:
+    needs:
+    - '0.5'
+    code:
+    - dates, ages, elapsed time, travel math and entity IDs
+    judges:
+    - '0.5'
+  NEW-38:
+    needs:
+    - NEW-34
+    - '23'
+    - '2'
+    - '4.1'
+    - '13'
+    - NEW-30
+    - '19'
+    code:
+    - act shares, coverage, boundary spacing and pressure points
+    - spec seal
+  NEW-39:
+    needs:
+    - NEW-38
+    judges:
+    - NEW-38
+  '20':
+    needs:
+    - '2'
+    - '4.1'
+    - '8'
+    - NEW-38
+    - NEW-31
+    - '19'
+    - '19.4'
+    - NEW-34
+  NEW-32:
+    needs:
+    - '20'
   '20.1':
     needs:
-    - '20'
+    - NEW-32
+    - '13'
+    - '13.4'
+    code:
+    - arc development map checks
   '20.2':
     needs:
-    - '20'
+    - NEW-32
     code:
     - reveal order check
   '21':
@@ -341,7 +502,7 @@ components:
     - '20.2'
   '22':
     needs:
-    - '20'
+    - NEW-32
   '21.1':
     needs:
     - '21'
@@ -361,12 +522,27 @@ components:
   '22.5':
     needs:
     - '21.2'
+    - '19'
+    - '13'
+    - '3'
+    code:
+    - chapter architecture and state delta
+    - quality gates, removal test and anti-formula lock
   '23':
     needs:
-    - '22.5'
+    - '13.4'
+    - NEW-30
+    code:
+    - structure fit totals
+    - Kishotenketsu flag
   '24':
     needs:
     - '22.5'
+    - '14'
+    - '19'
+    code:
+    - constellation record and stage 3 checks
+    - weighted casting dimensions
   '25':
     needs:
     - '22.5'
@@ -377,66 +553,200 @@ components:
     - '19'
   '27':
     needs:
-    - '23'
+    - '22.5'
+    code:
+    - plot scene brief checks
+    - scene contract and provenance audit
   '29':
     needs:
     - '25'
+    - '27'
+    code:
+    - world scene brief checks
+    - six worldbuilding tests and lore locks
   '27.5':
     needs:
     - '24'
     - '27'
+    - CD-03b
+    - CD-03a
+    code:
+    - personality state exam checks
+    - append-only personality state ledger
+  NEW-42:
+    needs:
+    - '24'
+    - '27'
+    - '27.5'
+    - '19'
+    code:
+    - direction brief inheritance and knowledge checks
   '28':
     needs:
     - '27.5'
+    - NEW-42
+    - '27'
+    - CD-09
+    - '13'
+    code:
+    - character scene brief checks
+    - scene brief structural audit
   '30':
     needs:
     - '27'
     - '28'
     - '29'
+    - NEW-42
+    - '19'
+    - '22.5'
+    - NEW-04
+    code:
+    - dates, ages, elapsed time, travel math and entity IDs
+    - temporal assertions, story-order ledger and audit tickets
     judges:
     - '27'
     - '28'
     - '29'
+    - NEW-42
   '31':
     needs:
     - '30'
+    - '27'
+    - '28'
+    - '29'
+    code:
+    - mutability contract and fidelity diff
+    - embellishment and provenance locks
+  NEW-45:
+    needs:
+    - '30'
+    - '27'
+    - '28'
+    - '29'
+    - NEW-42
+    - '19'
+    - CD-10
+    code:
+    - dialogue contract and speech fingerprints
+    - exchange leak checks and line audit
   '32':
     needs:
     - '30'
+    - NEW-42
+    - NEW-45
     code:
     - auto-fail checks
     - craft measures
+    - prose contract, length and leak checks
+    - prose plan and phase order
+    - style risk scanner
+    - creative delta and fidelity check
+    - scene packet and dialogue mode
+    - realization rubric and manuscript gate
+  NEW-46:
+    needs:
+    - '32'
+    - '30'
+    - '27'
+    - '28'
+    - '29'
+    - NEW-42
+    - NEW-45
+    - '19'
+    - CD-10
+    code:
+    - excerpt contract and composition mode
+    - excerpt state delta and fidelity test
   '33':
     needs:
     - '32'
+    - '19'
+    - '30'
+    - NEW-04
+    - NEW-45
+    code:
+    - dates, ages, elapsed time, travel math and entity IDs
+    - temporal assertions, story-order ledger and audit tickets
+    - blind reconstruction, conflict merger and evidence tickets
     judges:
     - '32'
     - '35'
     - '37'
     - '38'
+    - NEW-45
+    - NEW-46
   '34':
     needs:
     - '32'
+    - '15'
+    - '3'
+    code:
+    - drift vector and style audit report
+    - line scans and drift routing
     judges:
     - '32'
     - '35'
     - '37'
     - '38'
+    - '38.3'
+    - NEW-05b
+    - NEW-45
+    - NEW-46
+  NEW-44:
+    needs:
+    - '32'
+    - '15'
+    - '27'
+    - '19'
+    code:
+    - structural audit report checks
+    - prose rhythm and density metrics
+    judges:
+    - '32'
+    - '35'
+    - '37'
+    - '38'
+  NEW-47:
+    needs:
+    - '32'
+    - '27'
+    - '28'
+    - '13'
+    - '3'
+    - '19'
+    code:
+    - critique matrix and diagnostic classifications
+    - repetition, restraint and scope checks
+    judges:
+    - '32'
+    - '35'
+    - '37'
+    - '38'
+    - NEW-45
+    - NEW-46
   '35':
     needs:
     - '33'
     - '34'
+    - NEW-44
+    - NEW-47
     code:
     - auto-fail checks
     - craft measures
+    - revision contract, diff and constraint checks
+    - rewrite envelope, creative delta and fidelity gate
   '37':
     needs:
     - '33'
     - '34'
+    - NEW-44
+    - NEW-47
     code:
     - auto-fail checks
     - craft measures
     - facts unchanged
+    - seven-level prose audit
+    - syntactic variation metrics
   '38':
     needs:
     - '37'
@@ -445,9 +755,29 @@ components:
   '36':
     needs:
     - '37'
+    - '19'
+    code:
+    - delta record schema and safeguards
+  NEW-40:
+    needs:
+    - '36'
+    judges:
+    - '36'
+  NEW-41:
+    needs:
+    - '36'
+    - '19'
+    judges:
+    - '36'
+  NEW-43:
+    needs:
+    - NEW-40
+    - NEW-41
   '36.5':
     needs:
     - '36'
+    - NEW-40
+    - NEW-41
   '38.1':
     needs: []
   '38.2':
@@ -488,9 +818,22 @@ components:
     needs:
     - NEW-12
     - NEW-06
+  NEW-48:
+    needs:
+    - '36.5'
+    - '36'
+    - '37'
+    - '19'
+    - NEW-32
+    - NEW-47
+    - '33'
+    code:
+    - state propagation and entry gates
+    - book package and conflict escalation
   PROP-01:
     needs:
     - NEW-05a
+    - NEW-48
     code:
     - assembly
     - export
@@ -508,16 +851,54 @@ components:
   NEW-05b:
     needs:
     - NEW-07
+  NEW-51:
+    needs:
+    - NEW-48
+    - '2'
+    - '4.1'
+    - '3'
+    - NEW-13
+    code:
+    - comp tiers and why-this-comp test
+    - positioning bible and conflict detection
+    - versioned bible, boundaries and review cascade
+  NEW-49:
+    needs:
+    - NEW-48
+    - NEW-51
+    - NEW-05b
+    - '19'
+    - NEW-18
+    code:
+    - media canon lock and promotion gate
+    - production contracts and asset QA
   '40':
     needs:
     - '36.5'
+    - NEW-13.2
+    - NEW-49
+    - NEW-51
+    - NEW-48
+    - '4.1'
+    code:
+    - two-stage compression and the four formats
+    - spoiler firewall, sentence-function audit and ban list
   NEW-09:
     needs:
     - '11'
     - '36.5'
+    - NEW-13.2
+    - NEW-51
+    - '4.1'
+    - NEW-48
+    code:
+    - five pitch modes and the pitch packet
+    - zero-fabrication locks and the specificity gate
+    gate_when_run: true
   NEW-08:
     needs:
     - '40'
+    - NEW-49
   NEW-22:
     needs:
     - NEW-08
@@ -526,17 +907,30 @@ components:
   NEW-10:
     needs:
     - '40'
+    - NEW-51
+    - NEW-49
+    - NEW-48
+    code:
+    - eleven sub-agents and the five mandatory artifacts
+    - claims provenance, author financial locks and evidence-driven analytics
   '43':
     needs:
     - '40'
+    - NEW-10
+    - NEW-51
+    code:
+    - KDP conversion kit, keyword blocks and ad hypotheses
+    - anti-sludge ban list and claims tagging
   NEW-23:
     needs:
     - '43'
     - NEW-22
+    - NEW-49
     modality: Image
   '41':
     needs:
     - NEW-05b
+    - NEW-49
   NEW-24:
     needs:
     - '41'
@@ -548,9 +942,12 @@ components:
     - script comparison
     judges:
     - NEW-24
+    - NEW-27
+    - NEW-28
   '42':
     needs:
     - '36.5'
+    - NEW-49
   NEW-27:
     needs:
     - '42'
@@ -572,6 +969,16 @@ components:
     - NEW-28
     code:
     - trailer assembly
+  NEW-52:
+    needs:
+    - NEW-51
+    - '40'
+    - '4.1'
+    - NEW-10
+    code:
+    - six outreach modes, four arrangement types and the outreach packet
+    - creator-book fit, the seven safeguards and the approval gate
+    gate_when_run: true
   NEW-11:
     needs:
     - NEW-05b

@@ -45,14 +45,14 @@ elements:
   - id: plot_structure
     title: Plot and Structure
     holds: [outline by acts, chapters or scenes, key plot points and turning points, subplots and where they meet]
-    filled_by: ["8", "8.1", "8.2", "18.5", "14", "20", "20.2"]
+    filled_by: ["8", "8.1", "8.2", "18.5", "23", "14", "20", "20.2"]
     sources: [{pool: conflict_map}, {pool: themes, fields: [structure_good, structure_situational, structure_not_ideal]}]
     registers: [Plot threads, Premise and Blueprints]
 
   - id: themes_symbolism
     title: Themes and Symbolism
     holds: [core themes (Canon), recurring symbols, motifs (Motif themes) and imagery]
-    filled_by: ["5", "13", "13.3", "15"]
+    filled_by: ["5", "13", "13.3", "NEW-30", "15"]
     sources: [{pool: themes, fields: [theme_type, definition, complementary_theme, colours]}]
     registers: []
 
@@ -80,8 +80,8 @@ elements:
 
   - id: research
     title: Research and References
-    holds: [notes from the Author's own sources, the influences behind the book (the Author's eyes only)]
-    filled_by: ["NEW-03", "18.6"]         # Fact Base (the Author's sources only, D13), Reference Check
+    holds: [notes from the Author's own sources and from cited web research, the influences behind the book (the Author's eyes only)]
+    filled_by: ["NEW-03", "NEW-03.1", "18.6"]   # Fact Base, Web Research (live web, D39), Reference Check
     sources: [{pool: story_pitches, fields: [scholarship_anchor]}, {pool: pen_names, fields: [literary_style, cinematic_style]}]
     registers: []
 

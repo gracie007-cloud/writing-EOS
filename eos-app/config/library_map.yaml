@@ -188,7 +188,7 @@ pools:
     required: [axis, descriptor, best_fit_plot_structures]
     core_axis: Conflict Core
     # The standing order for Structure Fit (Q10): its 21 structures are the ones the formula scores.
-    read_by: ["6", "14", "8", "20"]
+    read_by: ["6", "23", "8", "20"]   # the Plot Selector picks the structure (the Author, 2026-12-06)
     written_by: []
 
   arc_themes:
@@ -208,7 +208,7 @@ pools:
       basic_information: "Basic Information (Name, Age, Gender)"
       relationships: Relationships with Other Characters
       character_arc: Character Arc or Development
-    write_gate: Story Bible lock       # Cast and Structure drafts it on the structure's beats; the Story Bible finishes it
+    write_gate: Story Bible lock       # Cast Map drafts it on the chosen structure's beats; the Story Bible finishes it
     new_folder: new                      # entries land in arc-and-theme/new/<project>/ for the Author to copy to the vault
     read_by: ["20.1", "28", "38.3"]
     written_by: ["19"]
@@ -294,7 +294,7 @@ pools:
     genre_aliases:
       Contemporary: [Contemporary Literary Fiction]
       Nonfiction: [Autobiography, Biography, Essay, Self-Help, Travel]
-    read_by: ["5", "6", "13", "13.3", "14", "19", "20.1"]   # Story Pitch proposes the book's Canon theme; confirmed with the Conflict Core
+    read_by: ["5", "6", "13", "13.3", "NEW-30", "23", "14", "19", "20.1"]   # Story Pitch proposes the book's Canon theme; confirmed with the Conflict Core
     written_by: []
 
   # The Author's Fictional Character Development knowledge base (2026-10-22). SCAFFOLDING: brainstorming material with

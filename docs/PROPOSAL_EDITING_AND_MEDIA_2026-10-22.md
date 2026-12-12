@@ -71,7 +71,7 @@ The end-of-book passes (NEW-05a, NEW-05b) stay as they are; the Proofreader give
 | Music | ElevenLabs Music | Lyria 3 Pro | Both licensed for commercial use. Suno has no official API and its terms vary by plan. |
 | Sound effects | ElevenLabs Sound Effects | MMAudio (open) | |
 | Trailer Video | Seedance 2.0 or Gemini Omni (Veo line) | Wan 3.0 (open) | The top of the video arenas is close to a statistical tie. Image-to-video from the approved art keeps characters consistent. |
-| Visual Consistency Check | Gemini 4 Argon (vision) | GPT-6.1 Sol | Text-and-vision judges from the existing roster |
+| Visual Consistency Check | Gemini 4 Carbon (vision) | GPT-6.1 Sol | Text-and-vision judges from the existing roster |
 | Narration Check | A speech-to-text model (ElevenLabs Scribe or Whisper-class) | | Transcription only; code does the comparing |
 
 ### 3.4 Routes
