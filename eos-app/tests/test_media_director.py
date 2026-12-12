@@ -13,7 +13,7 @@ from eos_app.workflow import load_components
 def test_the_director_sits_after_book_assembly_and_owns_the_sales_phase():
     W = load_components()
     d = W.by_step["NEW-49"]
-    assert d.code == list(LABELS) and d.needs == list(UPSTREAM) and d.phase == "N" and d.flow_order == 127
+    assert d.code == list(LABELS) and d.needs == list(UPSTREAM) and d.phase == "N" and d.flow_order == 128
     assert d.candidates["primary"].startswith("GPT-6.2 Sol") and d.gate_after.startswith("Author approves the Media Bible")
     assert W.by_step["NEW-48"].flow_order < d.flow_order < W.by_step["40"].flow_order
     for step in ("40", "NEW-08", "NEW-23", "41", "42"):
@@ -22,6 +22,7 @@ def test_the_director_sits_after_book_assembly_and_owns_the_sales_phase():
     require_upstream(UPSTREAM)
     with pytest.raises(GateRefused):
         require_upstream(("NEW-48", "19"))
+    assert W.by_step["NEW-51"].flow_order == 127 < d.flow_order              # positioning is approved first (D110)
 
 
 def test_media_may_interpret_canon_but_never_create_it():

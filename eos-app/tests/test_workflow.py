@@ -28,15 +28,15 @@ def raw():
 
 # ---------- the registry ----------
 
-def test_all_151_components_load(W):
-    assert len(W.components) == 151
-    assert len({c.step for c in W.components}) == 151
-    assert len({c.name for c in W.components}) == 151
+def test_all_152_components_load(W):
+    assert len(W.components) == 152
+    assert len({c.step for c in W.components}) == 152
+    assert len({c.name for c in W.components}) == 152
 
 
-def test_flow_order_is_1_to_143_and_word_count_has_none(W):
+def test_flow_order_is_1_to_144_and_word_count_has_none(W):
     orders = sorted(c.flow_order for c in W.components if c.flow_order is not None)
-    assert orders == list(range(1, 144))
+    assert orders == list(range(1, 145))
     assert W.by_step["PROP-02"].flow_order is None
 
 
@@ -265,7 +265,8 @@ def test_the_whole_book_stops_at_every_gate(W):
     approved.add(lock.step)                                 # every chapter is locked
     run_book()
     assert all(c.step in done for c in W.ordered() if c.runs == "sequence")
-    assert len(stops) == len(book_gates) + len(chapters) == 26          # + the Book Constructor's conflict gate (D101)
+    assert len(stops) == len(book_gates) + len(chapters) == 27          # + the Book Constructor's conflict gate (D101)
+    assert "Author approves the Positioning Bible and resolves every positioning conflict" in stops   # + Positioning (D110)
     assert "Author approves the Media Bible and every promotion to Media Canon" in stops   # + the Media Director (D108)
     assert not any(s.startswith("Author runs") for s in stops)       # no step waits on an on-demand tool
     assert stops[:4] == ["Author confirms manuscript type", "Author approves the genre", "Author picks the pen name",

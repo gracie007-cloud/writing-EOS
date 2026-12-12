@@ -25,7 +25,8 @@ from eos_app.plot_scene_brief import GateRefused, _blank, _f, _norm
 from eos_app.prose_contract import word_count
 
 LABELS = ("media canon lock and promotion gate", "production contracts and asset QA")
-UPSTREAM = ("NEW-48", "NEW-05b", "19", "NEW-18")   # book package, proofed pages, Story Bible, visual references
+UPSTREAM = ("NEW-48", "NEW-51", "NEW-05b", "19", "NEW-18")   # book package, approved positioning (D110), proofed pages,
+#                                                          Story Bible, visual references
 
 STAGES = ("GENERATED", "REVIEWED", "CANON-COMPATIBLE", "AUTHOR APPROVED", "MEDIA CANON")
 PENDING = "Pending Author Approval"

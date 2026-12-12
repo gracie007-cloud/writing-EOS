@@ -35,7 +35,7 @@ def names(rep, state):
 
 
 def test_every_component_has_a_state(rep):
-    assert rep["counts"] == {"ready": 146, "code": 5}   # D107: the Word Count Estimator calls a model; D108: the Media Director; D109: Market Research
+    assert rep["counts"] == {"ready": 147, "code": 5}   # D107: the Word Count Estimator calls a model; D108: the Media Director; D109: Market Research; D110: Positioning
 
 
 def test_media_components_run_now_their_models_have_ids(rep):
@@ -87,8 +87,8 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
     # 101, still 13 in every chapter, once the Book Constructor joins Finishing on GPT-6.2 Sol (D101); 100, 12 of them in
     # every chapter, once the Chapter Brief falls back to Amazon Ergo on OpenRouter (D102); 101, still 12 in every chapter,
     # once the cross-cutting Word Count Estimator budgets on GPT-6 Luna (D107); 102, still 12 in every chapter, once the
-    # Media Director directs the sales phase on GPT-6.2 Sol (D108)
-    assert len(stopped) == 102 and sum(c.step in per_chapter for c in stopped) == 12
+    # Media Director directs the sales phase on GPT-6.2 Sol (D108); 103 once the Positioning Moderator joins it (D110)
+    assert len(stopped) == 103 and sum(c.step in per_chapter for c in stopped) == 12
     assert [len(rep["outage"][p]) for p in ("OpenRouter", "Featherless AI", "Comfy Cloud")] == [0, 0, 5]
     # media is called on Comfy Cloud first (the Author, 2026-11-25), so these have no expert elsewhere; Sound Effects
     # falls back to ElevenLabs SFX v3 (the Author, 2026-11-27)
@@ -127,4 +127,4 @@ def test_open_items_are_named(rep, W):
     assert "No route for mature material" not in text
     assert ("Mature tier: 62 models, 63 routes (Featherless AI 61, OpenRouter 2), fitted to 212 subgenres · "
             "40 fine-tune bases recorded, never called") in text
-    assert "Concentrate AI: 102 components (12 of them run in every chapter)" in text
+    assert "Concentrate AI: 103 components (12 of them run in every chapter)" in text
