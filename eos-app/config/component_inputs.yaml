@@ -586,8 +586,11 @@ components:
     - '29'
     - NEW-42
     - '19'
+    - '22.5'
+    - NEW-04
     code:
     - dates, ages, elapsed time, travel math and entity IDs
+    - temporal assertions, story-order ledger and audit tickets
     judges:
     - '27'
     - '28'
@@ -646,8 +649,12 @@ components:
     needs:
     - '32'
     - '19'
+    - '30'
+    - NEW-04
+    - NEW-45
     code:
     - dates, ages, elapsed time, travel math and entity IDs
+    - temporal assertions, story-order ledger and audit tickets
     judges:
     - '32'
     - '35'
@@ -805,6 +812,7 @@ components:
     - '19'
     - NEW-32
     - NEW-47
+    - '33'
     code:
     - state propagation and entry gates
     - book package and conflict escalation

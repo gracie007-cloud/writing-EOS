@@ -43,9 +43,14 @@ def test_the_export_uses_the_databases_own_columns_and_words(rows):
         "Step": "33", "Component": "Chronology Check 2", "App Name": "Continuity Check", "Flow Order": "100",
         "Phase": "K · Chapters", "Runs": "Per chapter", "Task Type": "Verdict / Check", "Swarm Tier": "Full",
         "Jev Model": "jev-1.14.0", "Author Gate After": "", "Category": "Prose Writing",
-        "Frontier Model": "Gemini 4 Carbon",
-        "Comparable Open-Weight": "None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)",
-        "Fallback Model": "", "Mature Fallback": "Venice Uncensored"}
+        "Frontier Model": "Gemini 4 Carbon (strict scope; Gemini 4 Neon at thinking_level medium for world geography "
+                          "and travel physics)",
+        "Comparable Open-Weight": "Kimi K3.1 Pro",
+        "Fallback Model": "Gemini 4 Neon, DeepSeek V4 Pro 0813, Kimi K3, Muse Wonder, MiMo-V2.6 Pro",
+        "Mature Fallback": "DavidAU/Qwen3.5-27B-Gemini3-Pro-High-Reasoning-Compact-Thinking, "
+                           "DavidAU/Qwen3.5-27B-Claude-4.6-OS-INSTRUCT, "
+                           "DavidAU/Qwen2.5-7B-Instruct-1M-Thinking-Claude-Gemini-GPT5.2-DISTILL, Qwen4 35B A3B, "
+                           "Venice Uncensored"}   # D104
     assert row(rows, "PROP-02")["Frontier Model"] == "Deterministic tooling — no LLM"
 
 

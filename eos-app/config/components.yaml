@@ -2003,19 +2003,23 @@ components:
   - '29'
   - NEW-42
   - '19'
+  - '22.5'
+  - NEW-04
   category: Building Blocks
   code:
   - dates, ages, elapsed time, travel math and entity IDs
+  - temporal assertions, story-order ledger and audit tickets
   judges:
   - '27'
   - '28'
   - '29'
   - NEW-42
   candidates:
-    primary: MiMo-V2.6-Pro (least-gap — not parity)
-    comparable: Gemini 4 Carbon
-    fallback: Kimi K3
-  mature_fallback: Venice Uncensored
+    primary: GPT-6.2 Sol (or GPT-6.2 Astra for time-travel loops, time dilation and multi-POV single-day math)
+    comparable: DeepSeek V4 Pro 0813
+    fallback: GPT-6.1 Sol, Gemini 4 Neon, Gemini 4 Carbon
+  mature_fallback: DavidAU/Qwen3.5-27B-Gemini3-Pro-High-Reasoning-Compact-Thinking, DavidAU/Qwen3.5-27B-Claude-4.6-OS-INSTRUCT,
+    DavidAU/Qwen2.5-7B-Instruct-1M-Thinking-Claude-Gemini-GPT5.2-DISTILL, Qwen4 35B A3B, Venice Uncensored
 - step: '31'
   name: Scene Plan Fix
   database_name: Scene Brief Rewrite
@@ -2139,9 +2143,13 @@ components:
   needs:
   - '32'
   - '19'
+  - '30'
+  - NEW-04
+  - NEW-45
   category: Prose Writing
   code:
   - dates, ages, elapsed time, travel math and entity IDs
+  - temporal assertions, story-order ledger and audit tickets
   judges:
   - '32'
   - '35'
@@ -2150,9 +2158,11 @@ components:
   - NEW-45
   - NEW-46
   candidates:
-    primary: Gemini 4 Carbon
-    comparable: 'None genuinely comparable — least-gap: MiMo-V2.6-Pro (not parity)'
-  mature_fallback: Venice Uncensored
+    primary: Gemini 4 Carbon (strict scope; Gemini 4 Neon at thinking_level medium for world geography and travel physics)
+    comparable: Kimi K3.1 Pro
+    fallback: Gemini 4 Neon, DeepSeek V4 Pro 0813, Kimi K3, Muse Wonder, MiMo-V2.6 Pro
+  mature_fallback: DavidAU/Qwen3.5-27B-Gemini3-Pro-High-Reasoning-Compact-Thinking, DavidAU/Qwen3.5-27B-Claude-4.6-OS-INSTRUCT,
+    DavidAU/Qwen2.5-7B-Instruct-1M-Thinking-Claude-Gemini-GPT5.2-DISTILL, Qwen4 35B A3B, Venice Uncensored
 - step: '34'
   name: Voice and Style Check
   database_name: Style Check
@@ -2523,6 +2533,7 @@ components:
   - '19'
   - NEW-32
   - NEW-47
+  - '33'
   category: Building Blocks
   gate_after: Author decides every escalated conflict
   code:

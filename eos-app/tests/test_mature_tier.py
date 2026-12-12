@@ -133,7 +133,7 @@ def test_venice_uncensored_never_judges_text_its_own_model_wrote(W, R, RT):
     dolphin = named(R, "dphn/Dolphin-Mistral-24B-Venice-Edition", "Featherless AI")
     venice = named(R, "Venice Uncensored", "OpenRouter")
     assert venice.ident == dolphin.ident                                # one model, two routes (P8)
-    cont = W.by_step["33"]
+    cont = W.by_step["NEW-40"]                   # Venice-only Mature Fallback (33 has the D104 local lane first)
     refused = {m.key for _, m in experts(cont, R)}
     judge = choose_checker(cont, dolphin, R, RT, mature=True, refused=refused)
     assert judge.ident != dolphin.ident                                 # never Venice on either route
