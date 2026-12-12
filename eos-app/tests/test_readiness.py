@@ -35,7 +35,7 @@ def names(rep, state):
 
 
 def test_every_component_has_a_state(rep):
-    assert rep["counts"] == {"ready": 140, "code": 6}
+    assert rep["counts"] == {"ready": 141, "code": 6}
 
 
 def test_media_components_run_now_their_models_have_ids(rep):
@@ -81,8 +81,9 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
     # Character Polish does too (D89); 99 once the
     # Character Voice Guide does too (D90); 98 once
     # Name Check moves off Gemini 4 Carbon onto the experience line (D91); 97, 11 of them in every
-    # chapter, once Polish does too (D92); 98, 12 of them in every chapter, with the new Dialogue on the experience line (D97)
-    assert len(stopped) == 98 and sum(c.step in per_chapter for c in stopped) == 12
+    # chapter, once Polish does too (D92); 98, 12 of them in every chapter, with the new Dialogue on the experience line (D97);
+    # 99 once the on-demand Passage Composer joins that line too (D99), still 12 in every chapter
+    assert len(stopped) == 99 and sum(c.step in per_chapter for c in stopped) == 12
     assert [len(rep["outage"][p]) for p in ("OpenRouter", "Featherless AI", "Comfy Cloud")] == [0, 0, 5]
     # media is called on Comfy Cloud first (the Author, 2026-11-25), so these have no expert elsewhere; Sound Effects
     # falls back to ElevenLabs SFX v3 (the Author, 2026-11-27)
@@ -106,8 +107,9 @@ def test_one_provider_going_down_is_counted_component_by_component(W, R, RT, rep
     # Character Sheet did too, D87; Character Notes, D88, was never on them but now survives on Qwen4 35B A3B; 26 once Character Polish left
     # them, D89: it survives on Qwen4 35B A3B; 25 once the Character Voice Guide did too, D90;
     # Name Check, D91, was never on them but now survives on Qwen4 35B A3B; 24 once Polish left them, D92;
-    # the Dialogue, D98, leads on Claude Fable 5.2, so it adds one stopped component and no rescued one)
-    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 98 - 24
+    # the Dialogue, D98, leads on Claude Fable 5.2, so it adds one stopped component and no rescued one;
+    # the Passage Composer, D99, does the same)
+    assert len(stopped_by_outage(W, reg, RT, "Concentrate AI")) <= 99 - 24
 
 
 def test_open_items_are_named(rep, W):
@@ -119,4 +121,4 @@ def test_open_items_are_named(rep, W):
     assert "No route for mature material" not in text
     assert ("Mature tier: 62 models, 63 routes (Featherless AI 61, OpenRouter 2), fitted to 212 subgenres · "
             "40 fine-tune bases recorded, never called") in text
-    assert "Concentrate AI: 98 components (12 of them run in every chapter)" in text
+    assert "Concentrate AI: 99 components (12 of them run in every chapter)" in text

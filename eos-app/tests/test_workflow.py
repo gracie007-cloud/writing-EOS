@@ -28,15 +28,15 @@ def raw():
 
 # ---------- the registry ----------
 
-def test_all_146_components_load(W):
-    assert len(W.components) == 146
-    assert len({c.step for c in W.components}) == 146
-    assert len({c.name for c in W.components}) == 146
+def test_all_147_components_load(W):
+    assert len(W.components) == 147
+    assert len({c.step for c in W.components}) == 147
+    assert len({c.name for c in W.components}) == 147
 
 
-def test_flow_order_is_1_to_139_and_word_count_has_none(W):
+def test_flow_order_is_1_to_140_and_word_count_has_none(W):
     orders = sorted(c.flow_order for c in W.components if c.flow_order is not None)
-    assert orders == list(range(1, 140))
+    assert orders == list(range(1, 141))
     assert W.by_step["PROP-02"].flow_order is None
 
 

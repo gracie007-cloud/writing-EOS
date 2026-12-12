@@ -154,7 +154,7 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
         "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "13", "15", "19", "20", "20.1", "22.5", "23", "24", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
             "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38", "36",
-            "NEW-42", "NEW-43", "35", "CD-05", "CD-03a", "CD-03b", "27.5", "CD-08", "CD-09", "CD-11", "CD-10", "37", "32", "NEW-45"}
+            "NEW-42", "NEW-43", "35", "CD-05", "CD-03a", "CD-03b", "27.5", "CD-08", "CD-09", "CD-11", "CD-10", "37", "32", "NEW-45", "NEW-46"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -1189,6 +1189,30 @@ def test_dialogue_is_a_new_prose_writer_between_the_briefs_and_first_draft(W, R,
     lead = experts(d, R)[0][1]
     for s in ("33", "34"):
         assert "NEW-45" in W.by_step[s].judges and choose_checker(W.by_step[s], lead, R, RT).name != lead.name
+    assert same_model_report(W, R) == STEPPED_PAST
+
+
+def test_the_passage_composer_is_a_new_on_demand_prose_writer_after_first_draft(W, R, RT):
+    # the restructured Scene Excerpt Composer page (2026-12-12, D99): a new on-demand component, Passage Composer
+    # (NEW-46), a separate agent and contract from First Draft on the same experience line (Claude Fable 5.2,
+    # comparable Kimi K3.1 Pro); it sits right after First Draft, whose prose plan it composes against, outside the
+    # chapter loop; the genre categories route it as the page's matrix does (Grok 4.7 for dark, Claude Fable 5.2 for
+    # literary, Claude Sonnet 5.5 for commercial); the page's dark lane is the Mature Fallback on record; the
+    # Continuity Check and the Voice and Style Check judge it on other models (P8)
+    from eos_app.workflow import chapter_loop
+    pc, draft = W.by_step["NEW-46"], W.by_step["32"]
+    assert pc.writes_prose and pc.runs == "on_demand" and pc.flow_order == draft.flow_order + 1
+    assert pc not in chapter_loop(W) and {"32", "NEW-45", "30", "CD-10", "19"} <= set(pc.needs)
+    assert [m.name for m in writer_models(pc, R, RT)][:2] == ["Claude Fable 5.2", "Kimi K3.1 Pro"]
+    assert [choose_writer(pc, R, RT, category=c).name for c in "ABCF"] == [
+        "Grok 4.7", "Claude Fable 5.2", "Claude Sonnet 5.5", "Claude Fable 5.2"]
+    dark = writer_models(pc, R, RT, category="A", mature=True)
+    assert dark and all(mature_ok(m, RT) for m in dark)
+    assert [m.strip() for m in pc.mature_fallback.split(",")][:3] == ["Grok 4.7", "Mistral Large 4",
+                                                                      "DeepSeek V4 Pro 0813"]
+    lead = experts(pc, R)[0][1]
+    for s in ("33", "34"):
+        assert "NEW-46" in W.by_step[s].judges and choose_checker(W.by_step[s], lead, R, RT).name != lead.name
     assert same_model_report(W, R) == STEPPED_PAST
 
 

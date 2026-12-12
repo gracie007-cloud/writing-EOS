@@ -621,6 +621,20 @@ components:
     - creative delta and fidelity check
     - scene packet and dialogue mode
     - realization rubric and manuscript gate
+  NEW-46:
+    needs:
+    - '32'
+    - '30'
+    - '27'
+    - '28'
+    - '29'
+    - NEW-42
+    - NEW-45
+    - '19'
+    - CD-10
+    code:
+    - excerpt contract and composition mode
+    - excerpt state delta and fidelity test
   '33':
     needs:
     - '32'
@@ -633,6 +647,7 @@ components:
     - '37'
     - '38'
     - NEW-45
+    - NEW-46
   '34':
     needs:
     - '32'
@@ -644,6 +659,7 @@ components:
     - '38.3'
     - NEW-05b
     - NEW-45
+    - NEW-46
   NEW-44:
     needs:
     - '32'
