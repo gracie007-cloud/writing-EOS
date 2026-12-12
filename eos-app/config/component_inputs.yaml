@@ -510,6 +510,12 @@ components:
   '22.5':
     needs:
     - '21.2'
+    - '19'
+    - '13'
+    - '3'
+    code:
+    - chapter architecture and state delta
+    - quality gates, removal test and anti-formula lock
   '23':
     needs:
     - '13.4'

@@ -1266,6 +1266,24 @@ def test_the_book_assembly_is_the_book_constructor_opening_finishing(W, R, RT):
     assert book.mature_fallback == W.by_step["36"].mature_fallback   # the page names no dark lane
 
 
+def test_the_chapter_brief_is_the_chapter_generator_on_the_think_line(W, R, RT):
+    # the restructured Chapter Generator page (2026-12-12, D102): the Chapter Brief (22.5) is the Chapter Architecture
+    # & Beat Integration Engine, the first per-chapter step once the outline is approved. It compiles beats, never
+    # prose. GPT-6.2 Sol leads with the page's comparable Gemini 4 Neon and fallback GPT-6.1 Sol, then the earlier
+    # comparable DeepSeek V4 Pro 0813, Amazon Ergo (the page's ZDR open-weight lane, so it survives a Concentrate AI
+    # outage) and MiniMax M4; its dark lane leads with the page's low-refusal pair
+    from eos_app.workflow import chapter_loop
+    brief = W.by_step["22.5"]
+    assert brief in chapter_loop(W) and brief.runs == "per_chapter" and not brief.writes_prose
+    assert brief.needs == ["21.2", "19", "13", "3"]
+    assert brief.code == ["chapter architecture and state delta", "quality gates, removal test and anti-formula lock"]
+    assert [(m.name, m.provider) for m in writer_models(brief, R, RT)] == [
+        ("GPT-6.2 Sol", "Concentrate AI"), ("Gemini 4 Neon", "Concentrate AI"), ("GPT-6.1 Sol", "Concentrate AI"),
+        ("DeepSeek V4 Pro 0813", "Concentrate AI"), ("Amazon Ergo", "OpenRouter"), ("MiniMax M4", "Concentrate AI")]
+    assert [m.strip() for m in brief.mature_fallback.split(",")][:2] == ["Mistral Large 4", "GLM-5.3-FlashX-Legal"]
+    assert {"22.5"} <= set(W.by_step["24"].needs)                # Cast Picks still reads the brief
+
+
 def test_scene_plan_is_the_plot_scene_brief_on_the_think_line(W, R, RT):
     # the restructured Plot Scene Brief page (2026-12-11, D94): Scene Plan stays on GPT-6.2 Sol with the page's
     # comparable Gemini 4 Neon and fallback GPT-6.1 Sol ahead of the earlier line; Amazon Ergo keeps a route off

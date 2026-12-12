@@ -1795,14 +1795,20 @@ components:
   jev: advises
   needs:
   - '21.2'
+  - '19'
+  - '13'
+  - '3'
   category: Building Blocks
+  code:
+  - chapter architecture and state delta
+  - quality gates, removal test and anti-formula lock
   candidates:
-    primary: GPT-6.2 Sol (or GPT-6.2 Astra for flagship scenes)
-    comparable: DeepSeek V4 Pro 0813
-    fallback: GPT-6.1 Sol, MiniMax M4
-  mature_fallback: DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking, DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP,
-    DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking, DavidAU/gemma-3-12b-it-vl-GLM-4.7-Flash-INSTRUCT-Thinking-Hybrid-Heretic-Uncensored,
-    DavidAU/Qwen3.5-9B-Claude-4.6-HighIQ-THINKING-HERETIC-UNCENSORED
+    primary: GPT-6.2 Sol (1.05M context; GPT-6.1 Sol for intricate multi-subplot and twist chapters)
+    comparable: Gemini 4 Neon
+    fallback: GPT-6.1 Sol, DeepSeek V4 Pro 0813, Amazon Ergo, MiniMax M4
+  mature_fallback: Mistral Large 4, GLM-5.3-FlashX-Legal, DavidAU/Qwen3.5-40B-Claude-4.6-Opus-Deckard-Heretic-Uncensored-Thinking,
+    DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, DavidAU/Qwen3.5-27B-Claude-4.6-OS-Auto-Variable-Heretic-Uncensored-Thinking,
+    DavidAU/gemma-3-12b-it-vl-GLM-4.7-Flash-INSTRUCT-Thinking-Hybrid-Heretic-Uncensored, DavidAU/Qwen3.5-9B-Claude-4.6-HighIQ-THINKING-HERETIC-UNCENSORED
 - step: '24'
   name: Cast Picks
   database_name: Character Selector (Chapter)
