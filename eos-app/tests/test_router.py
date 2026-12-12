@@ -159,11 +159,11 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
             "e-n-v-y/L3.3-Electra-R1-70b-Elarablated-v0.1")}   # D100, the page's dark lane in its order
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76) and Arc Beats (D77) and Cast Picks (D80) and Character Type (D81) and Inner Life (D83) and Personality Type (D84) and Character State (D85) and Character Profile (D86) and Character Sheet (D87) and Character Notes (D88) and Character Polish (D89) and the Character Voice Guide (D90) and Polish (D92) and First Draft and Dialogue (D97, D98)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76) and Arc Beats (D77) and Cast Picks (D80) and Character Type (D81) and Inner Life (D83) and Personality Type (D84) and Character State (D85) and Character Profile (D86) and Character Sheet (D87) and Character Notes (D88) and Character Polish (D89) and the Character Voice Guide (D90) and Polish (D92) and First Draft and Dialogue (D97, D98) and the Passage Composer (D99) and the Book Constructor (D101)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
         "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "13", "15", "19", "20", "20.1", "22.5", "23", "24", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
             "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38", "36",
-            "NEW-42", "NEW-43", "35", "CD-05", "CD-03a", "CD-03b", "27.5", "CD-08", "CD-09", "CD-11", "CD-10", "37", "32", "NEW-45", "NEW-46"}
+            "NEW-42", "NEW-43", "35", "CD-05", "CD-03a", "CD-03b", "27.5", "CD-08", "CD-09", "CD-11", "CD-10", "37", "32", "NEW-45", "NEW-46", "NEW-48"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -427,7 +427,9 @@ def test_target_audience_has_a_live_comp_check_and_a_post_draft_recheck(W, R, RT
                                                                           ("Gemini 4 Carbon", "Concentrate AI"),
                                                                           ("Kimi K3.1 Pro", "Concentrate AI")]
     # the re-check runs on every book once the last chapter is summarized, first in Finishing, on the 1M-context lane
-    assert (recheck.name, recheck.runs, recheck.phase, recheck.needs) == ("Audience Re-check", "sequence", "M", ["36.5"])
+    # and on the Book Constructor's assembled book (D101)
+    assert (recheck.name, recheck.runs, recheck.phase, recheck.needs) == ("Audience Re-check", "sequence", "M",
+                                                                         ["36.5", "NEW-48"])
     assert recheck.flow_order == W.by_step["NEW-12"].flow_order - 1
     assert [m.name for m in writer_models(recheck, R, RT)] == ["Gemini 4 Carbon", "Kimi K3.1 Pro", "MiniMax M4", "Hy4"]
     # the sales family reads the updated Reader Contract
@@ -1243,6 +1245,25 @@ def test_the_chapter_feel_check_is_the_per_chapter_emotional_critique_before_the
         assert lead.name == "Claude Fable 5.2" and choose_checker(feel, lead, R, RT).name == "Kimi K3.1 Pro"
     assert W.by_step["17"].phase == "I" and W.by_step["17"].judges == W.by_step["18"].judges
     assert [m.strip() for m in feel.mature_fallback.split(",")][:2] == ["Mistral Large 4", "Grok 4.7"]
+
+
+def test_the_book_assembly_is_the_book_constructor_opening_finishing(W, R, RT):
+    # the restructured Book Constructor page (2026-12-12, D101): a new systems-integration step, Book Assembly
+    # (NEW-48), first in Finishing once every chapter is locked and summarized. The Audience Re-check and the code-only
+    # Assemble and Export (PROP-01) read the book it built; it never rewrites prose and stops for the Author on every
+    # escalated conflict. GPT-6.2 Sol leads with the page's comparable Gemini 4 Neon and fallback GPT-6.1 Sol
+    from eos_app.workflow import chapter_loop
+    book = W.by_step["NEW-48"]
+    assert (book.name, book.phase, book.runs, book.flow_order) == ("Book Assembly", "M", "sequence", 118)
+    assert book not in chapter_loop(W) and not book.is_evaluation and not book.writes_prose
+    assert W.by_step["NEW-13.2"].flow_order == 119 and W.by_step["NEW-13.2"].needs == ["36.5", "NEW-48"]
+    assert "NEW-48" in W.by_step["PROP-01"].needs
+    assert {"36.5", "36", "37", "19", "NEW-47"} <= set(book.needs)
+    assert book.gate_after == "Author decides every escalated conflict"
+    assert book.code == ["state propagation and entry gates", "book package and conflict escalation"]
+    assert [m.name for m in writer_models(book, R, RT)] == ["GPT-6.2 Sol", "Gemini 4 Neon", "GPT-6.1 Sol",
+                                                            "Gemini 4 Carbon", "DeepSeek V4 Pro 0813"]
+    assert book.mature_fallback == W.by_step["36"].mature_fallback   # the page names no dark lane
 
 
 def test_scene_plan_is_the_plot_scene_brief_on_the_think_line(W, R, RT):

@@ -47,6 +47,7 @@ components:
   NEW-13.2:
     needs:
     - '36.5'
+    - NEW-48
   '4':
     needs:
     - '3'
@@ -785,9 +786,21 @@ components:
     needs:
     - NEW-12
     - NEW-06
+  NEW-48:
+    needs:
+    - '36.5'
+    - '36'
+    - '37'
+    - '19'
+    - NEW-32
+    - NEW-47
+    code:
+    - state propagation and entry gates
+    - book package and conflict escalation
   PROP-01:
     needs:
     - NEW-05a
+    - NEW-48
     code:
     - assembly
     - export
