@@ -32,8 +32,8 @@ def report(issues=(), **kw):
 
 def test_both_passes_carry_the_ledger_and_the_sums():
     W = load_components()
-    for step in ("30", "33"):
-        assert W.by_step[step].code == [MATH, LABEL]
+    assert W.by_step["30"].code == [MATH, LABEL]
+    assert W.by_step["33"].code[:2] == [MATH, LABEL]      # plus the D105 merger label
     assert {"22.5", "NEW-04"} <= set(W.by_step["30"].needs)
     assert {"30", "NEW-04", "NEW-45"} <= set(W.by_step["33"].needs)
     assert "33" in W.by_step["NEW-48"].needs

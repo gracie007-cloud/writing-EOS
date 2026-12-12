@@ -655,6 +655,7 @@ components:
     code:
     - dates, ages, elapsed time, travel math and entity IDs
     - temporal assertions, story-order ledger and audit tickets
+    - blind reconstruction, conflict merger and evidence tickets
     judges:
     - '32'
     - '35'

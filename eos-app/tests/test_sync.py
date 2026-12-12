@@ -47,10 +47,9 @@ def test_the_export_uses_the_databases_own_columns_and_words(rows):
                           "and travel physics)",
         "Comparable Open-Weight": "Kimi K3.1 Pro",
         "Fallback Model": "Gemini 4 Neon, DeepSeek V4 Pro 0813, Kimi K3, Muse Wonder, MiMo-V2.6 Pro",
-        "Mature Fallback": "DavidAU/Qwen3.5-27B-Gemini3-Pro-High-Reasoning-Compact-Thinking, "
-                           "DavidAU/Qwen3.5-27B-Claude-4.6-OS-INSTRUCT, "
-                           "DavidAU/Qwen2.5-7B-Instruct-1M-Thinking-Claude-Gemini-GPT5.2-DISTILL, Qwen4 35B A3B, "
-                           "Venice Uncensored"}   # D104
+        "Mature Fallback": "Qwen4 35B A3B, DavidAU/Qwen2.5-7B-Instruct-1M-Thinking-Claude-Gemini-GPT5.2-DISTILL, "
+                           "DavidAU/Qwen3.5-27B-Gemini3-Pro-High-Reasoning-Compact-Thinking, Hy4 Flash, "
+                           "DavidAU/Qwen3.5-27B-Claude-4.6-OS-INSTRUCT, Venice Uncensored"}   # D104, D105
     assert row(rows, "PROP-02")["Frontier Model"] == "Deterministic tooling — no LLM"
 
 

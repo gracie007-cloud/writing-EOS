@@ -2150,6 +2150,7 @@ components:
   code:
   - dates, ages, elapsed time, travel math and entity IDs
   - temporal assertions, story-order ledger and audit tickets
+  - blind reconstruction, conflict merger and evidence tickets
   judges:
   - '32'
   - '35'
@@ -2161,8 +2162,8 @@ components:
     primary: Gemini 4 Carbon (strict scope; Gemini 4 Neon at thinking_level medium for world geography and travel physics)
     comparable: Kimi K3.1 Pro
     fallback: Gemini 4 Neon, DeepSeek V4 Pro 0813, Kimi K3, Muse Wonder, MiMo-V2.6 Pro
-  mature_fallback: DavidAU/Qwen3.5-27B-Gemini3-Pro-High-Reasoning-Compact-Thinking, DavidAU/Qwen3.5-27B-Claude-4.6-OS-INSTRUCT,
-    DavidAU/Qwen2.5-7B-Instruct-1M-Thinking-Claude-Gemini-GPT5.2-DISTILL, Qwen4 35B A3B, Venice Uncensored
+  mature_fallback: Qwen4 35B A3B, DavidAU/Qwen2.5-7B-Instruct-1M-Thinking-Claude-Gemini-GPT5.2-DISTILL, DavidAU/Qwen3.5-27B-Gemini3-Pro-High-Reasoning-Compact-Thinking,
+    Hy4 Flash, DavidAU/Qwen3.5-27B-Claude-4.6-OS-INSTRUCT, Venice Uncensored
 - step: '34'
   name: Voice and Style Check
   database_name: Style Check
