@@ -17,6 +17,12 @@ components:
     code:
     - word count estimate
     - word counter, budget ranges and variance reconciliation
+  NEW-50:
+    needs:
+    - '1'
+    code:
+    - market dossier and evidence ledger
+    - research safeguards and confidence grades
   '0.5':
     needs: []
   '38.5':

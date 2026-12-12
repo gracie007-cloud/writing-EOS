@@ -35,7 +35,7 @@ def names(rep, state):
 
 
 def test_every_component_has_a_state(rep):
-    assert rep["counts"] == {"ready": 145, "code": 5}   # D107: the Word Count Estimator calls a model; D108: the Media Director
+    assert rep["counts"] == {"ready": 146, "code": 5}   # D107: the Word Count Estimator calls a model; D108: the Media Director; D109: Market Research
 
 
 def test_media_components_run_now_their_models_have_ids(rep):

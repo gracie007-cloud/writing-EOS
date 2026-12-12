@@ -185,7 +185,8 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
             "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38", "36",
             "NEW-42", "NEW-43", "35", "CD-05", "CD-03a", "CD-03b", "27.5", "CD-08", "CD-09", "CD-11", "CD-10", "37", "32", "NEW-45", "NEW-46", "NEW-48",
             "PROP-02",   # D107: the Word Count Estimator's local pipeline lane
-            "NEW-49", "40", "NEW-08", "42", "41"}   # D108: the Media Director and its text sub-roles (41 on Polish's lane)
+            "NEW-49", "40", "NEW-08", "42", "41",   # D108: the Media Director and its text sub-roles (41 on Polish's lane)
+            "NEW-50"}   # D109: Market Research on its local lane
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
