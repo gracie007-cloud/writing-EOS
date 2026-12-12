@@ -606,6 +606,8 @@ components:
     - prose plan and phase order
     - style risk scanner
     - creative delta and fidelity check
+    - scene packet and dialogue mode
+    - realization rubric and manuscript gate
   '33':
     needs:
     - '32'

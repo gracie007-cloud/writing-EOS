@@ -150,11 +150,11 @@ def test_every_evaluation_component_has_a_mature_fallback_or_an_open_slot(W):
             "DavidAU/Qwen3.6-27B-Fable-Fusion-711-Uncensored-Heretic-NM-DAU-MTP, Mistral Large 4")}   # D91
     # the Author's dark lanes (2026-12-05): Idea Intake, Note Taker, Story Pitch, Brainstorm and the five brief writers
     # carry a Mature Fallback too, and the Plot Selector, Target Audience and its re-check (2026-12-06, D44, D46, D47)
-    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76) and Arc Beats (D77) and Cast Picks (D80) and Character Type (D81) and Inner Life (D83) and Personality Type (D84) and Character State (D85) and Character Profile (D86) and Character Sheet (D87) and Character Notes (D88) and Character Polish (D89) and the Character Voice Guide (D90) and Polish (D92)
+    # and Story Setup, the Genre Pack Builder and Synopsis (D48, D49, D50) and the Story Dossier and Story Bible (D53, D54) and the Style Card, Theme Selector and Fiction Tropes (D56, D57, D58) and Worldbuilding and World Picks (D59) and the Outline and the Function Map (D60, D61) and Outline Ledgers (D63) and the Story Advisor (D66) and the Narrative Blueprint (D68) and Act Structure (D70) and the Character Changes Log (D71) and Character Arc (D76) and Arc Beats (D77) and Cast Picks (D80) and Character Type (D81) and Inner Life (D83) and Personality Type (D84) and Character State (D85) and Character Profile (D86) and Character Sheet (D87) and Character Notes (D88) and Character Polish (D89) and the Character Voice Guide (D90) and Polish (D92) and First Draft (D97)
     assert {c.step for c in W.components if c.mature_fallback and not c.is_evaluation} == {
         "0.5", "1", "1.1", "2", "4.1", "5", "9", "10", "11", "13", "15", "19", "20", "20.1", "22.5", "23", "24", "27", "28", "38.5", "29", "31", "NEW-13", "NEW-13.2",
             "25", "NEW-14", "NEW-30", "NEW-31", "NEW-32", "NEW-34", "NEW-38", "36",
-            "NEW-42", "NEW-43", "35", "CD-05", "CD-03a", "CD-03b", "27.5", "CD-08", "CD-09", "CD-11", "CD-10", "37"}
+            "NEW-42", "NEW-43", "35", "CD-05", "CD-03a", "CD-03b", "27.5", "CD-08", "CD-09", "CD-11", "CD-10", "37", "32"}
     assert not any(c.mature_fallback for c in W.components if c.makes_media)
 
 
@@ -1154,6 +1154,20 @@ def test_first_draft_is_the_prose_architect_on_its_registry_line(W, R, RT):
     lead = experts(draft, R)[0][1]
     for s in ("33", "34"):
         assert "32" in W.by_step[s].judges and choose_checker(W.by_step[s], lead, R, RT).name != lead.name
+    assert same_model_report(W, R) == STEPPED_PAST
+
+
+def test_first_draft_is_the_dramatic_realization_engine_with_its_dark_lane_on_record(W, R, RT):
+    # the restructured First Draft page (2026-12-12, D97): the same line (Claude Fable 5.2, comparable Kimi K3.1 Pro);
+    # the page's dark lane (Grok 4.7, Mistral Large 4, Electra-70B, Goetia v1.7) is its Mature Fallback for the
+    # record, while prose still routes mature text by genre category and the mature tier, uncensored models only
+    draft = W.by_step["32"]
+    assert choose_writer(draft, R, RT).name == "Claude Fable 5.2"
+    assert [m.strip() for m in draft.mature_fallback.split(",")][:2] == ["Grok 4.7", "Mistral Large 4"]
+    assert "scene packet and dialogue mode" in draft.code and "realization rubric and manuscript gate" in draft.code
+    dark = writer_models(draft, R, RT, category="A", mature=True)
+    assert dark and all(mature_ok(m, RT) for m in dark)
+    assert "Grok 4.7" not in [m.name for m in dark]          # on Concentrate AI, so never a mature route
     assert same_model_report(W, R) == STEPPED_PAST
 
 

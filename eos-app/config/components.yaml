@@ -2056,10 +2056,13 @@ components:
   - prose plan and phase order
   - style risk scanner
   - creative delta and fidelity check
+  - scene packet and dialogue mode
+  - realization rubric and manuscript gate
   candidates:
     primary: Claude Fable 5.2 (or Claude Opus 5.5 / Claude Sonnet 5.5)
     comparable: Kimi K3.1 Pro
     fallback: Qwen4-Max, MiMo-V2.6 Pro, MiniMax M4, Qwen4 35B A3B (local)
+  mature_fallback: Grok 4.7, Mistral Large 4, e-n-v-y/L3.3-Electra-R1-70b-Elarablated-v0.1, Naphula/Goetia-26B-A4B-v1.7
 - step: '33'
   name: Continuity Check
   database_name: Chronology Check 2
